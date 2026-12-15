@@ -1,0 +1,92 @@
+.surface {
+  --ink: var(--vp-c-text-1);
+  --muted: var(--vp-c-text-2);
+  --line: var(--vp-c-divider);
+  --accent: var(--vp-c-brand-1);
+  --paper: var(--vp-c-bg);
+  background: var(--paper);
+  color: var(--ink);
+  letter-spacing: -.025em;
+  padding-inline: max(5vw, (100vw - 1240px) / 2);
+}
+.surface :where(header, nav, .brand) { display: flex; align-items: center; gap: 28px }
+.surface header { min-height: 84px; border-bottom: 1px solid var(--line); font-size: 14px; font-weight: 500 }
+.surface header .VPNavBarSearch { flex-grow: 0; padding: 0 }
+.surface .brand { margin-right: auto; gap: 8px; font-size: 23px; letter-spacing: -.06em; font-weight: 650 }
+.surface .brand img { width: 32px }
+.dark .brand img { filter: invert(1) }
+.surface .theme { padding: 10px; margin-inline: -10px }
+.surface :is(nav a, .theme, .source, footer a):hover { color: var(--accent) }
+.surface .download, .surface .start { display: inline-block; border-radius: 7px; padding: 10px 16px; background: var(--ink); color: var(--paper); font-weight: 550 }
+.surface .intro { display: grid; grid-template-columns: 44fr 56fr; align-items: center; gap: 5%; padding-block: clamp(54px, 6vw, 98px); border-bottom: 1px solid var(--line) }
+.surface h1 { font-size: clamp(54px, 6.6vw, 95px); line-height: .99; font-weight: 550; letter-spacing: -.075em; margin-bottom: 22px }
+.surface h1 em { color: var(--accent); font-family: Georgia, serif; font-weight: 400; letter-spacing: -.065em }
+.surface .intro p { max-width: 41ch; font-size: clamp(17px, 1.4vw, 20px); line-height: 1.55; color: var(--muted); margin-bottom: 32px }
+.surface .start { padding: 14px 22px; background: var(--accent); color: var(--paper) }
+.surface :is(.start, .download):hover { background: #56daa6; color: #10261f }
+.surface .source { margin-left: 24px; font-size: 15px }
+.surface figure { container-type: inline-size; min-width: 0 }
+.surface .stage {
+  position: relative;
+  aspect-ratio: 1.19;
+  border-radius: 20px;
+  overflow: hidden;
+  color-scheme: light;
+  background: repeating-linear-gradient(137deg, transparent 0 3px, #8882 3px 4px),
+    linear-gradient(137deg,var(--vp-c-bg-alt) 50%,var(--line) 50%);
+  border: 1px solid var(--line);
+}
+.surface .desktop, .surface .phone {
+  position: absolute;
+  background: #fff;
+  color: #171717;
+  box-shadow: 0 3cqw 7cqw #0003, 0 0 0 1px #0001;
+  border-radius: 2cqw;
+  font-size: 2.35cqw;
+  line-height: 1.4;
+  letter-spacing: -.02em;
+}
+.surface .desktop { width: 74%; left: 7%; top: 12% }
+.surface .chrome { display: grid; place-items: center; height: 6cqw; font-size: .85em; border-bottom: 1px solid #eee; color: #58625d }
+.surface .chrome b { position: absolute; left: 3cqw; width: 1.35cqw; height: 1.35cqw; border-radius: 50%; background: #bbb; box-shadow: 2.3cqw 0 #ccc, 4.6cqw 0 #ddd }
+.surface .workspace { padding: 5cqw 6cqw }
+.surface .desktop .workspace { width: 81% }
+.surface .project { font-weight: 600; font-size: 1.8em; letter-spacing: -.055em }
+.surface .progress { background: #9bada935; border-radius: 1em; margin: 1em 0 .45em; overflow: hidden }
+.surface .progress span { display: block; background: #20c995; height: .42em }
+.surface output { display: block; opacity: .75; margin-bottom: 1.4em; font-size: .85em }
+.surface .workspace label { display: flex; align-items: center; gap: .7em; padding-block: .8em; border-top: 1px solid #909a952e; cursor: pointer }
+.surface .workspace input { appearance: auto; accent-color: #09916b; width: 1.2em; height: 1.2em; cursor: pointer }
+.surface input:checked + span { text-decoration: line-through; opacity: .68 }
+.surface .phone { right: 7%; bottom: 8%; width: 32%; aspect-ratio: .54; background: #191919; border: .8cqw solid #393939; border-radius: 5cqw; color: white; font-size: 1.95cqw }
+.surface .phone .chrome { font-size: 0; border: none }
+.surface .phone b { left: 50%; transform: translateX(-50%); width: 8cqw; height: 2cqw; border-radius: 2cqw; box-shadow: none; background: #070d0b }
+.surface .phone .workspace { padding: 3cqw 2.4cqw }
+.surface .phone label { padding-block: 1.1em }
+.surface h2 { font-size: clamp(30px, 3vw, 46px); line-height: 1.2; font-weight: 550; letter-spacing: -.055em; margin-bottom: 10px }
+.surface small { font-size: 15px; color: var(--muted) }
+@media(max-width: 1020px) {
+  .surface .download { display: none }
+}
+@media(max-width: 900px) {
+  .surface .intro { grid-template-columns: minmax(0, 1fr); gap: 36px }
+  .surface .intro h1 { font-size: clamp(56px, 12vw, 84px) }
+  .surface figure { width: min(100%, 620px); margin: auto }
+  .surface :is(header, nav) { gap: 18px }
+}
+@media(max-width: 620px) {
+  .surface header { min-height: 68px }
+  .surface .brand { font-size: 18px; gap: 4px }
+  .surface .brand img { width: 23px }
+  .surface header nav a:nth-child(n+3) { display: none }
+  .surface :is(header, nav) { gap: 12px }
+  .surface .source { margin-left: 12px }
+  .surface .start { padding-inline: 14px }
+}
+@media(max-width: 390px) {
+  .surface header .DocSearch-Button { width: 32px }
+  .surface header, .surface header nav { gap: 8px }
+  .surface header .brand { font-size: 16px }
+  .surface header .brand img { width: 19px }
+  .surface header { font-size: 13px }
+}

@@ -1,0 +1,114 @@
+{
+  "updated": "2026-12-15T13:17:39.609Z",
+  "stars": 112,
+  "surface": [
+    {
+      "tag": "v0.4.0",
+      "date": "2026-12-14",
+      "counts": {
+        "Linux": 2,
+        "macOS": 8,
+        "Windows": 7
+      }
+    },
+    {
+      "tag": "v0.3.1",
+      "date": "2026-12-14",
+      "counts": {
+        "Linux": 2,
+        "macOS": 1,
+        "Windows": 2
+      }
+    },
+    {
+      "tag": "v0.3.0",
+      "date": "2026-12-13",
+      "counts": {
+        "Linux": 19,
+        "macOS": 2,
+        "Windows": 1
+      }
+    },
+    {
+      "tag": "v0.1.1",
+      "date": "2026-12-12",
+      "counts": {
+        "Linux": 5,
+        "macOS": 2,
+        "Windows": 2
+      }
+    },
+    {
+      "tag": "v0.1.0",
+      "date": "2026-12-12",
+      "counts": {
+        "Linux": 2,
+        "macOS": 1,
+        "Windows": 1
+      }
+    }
+  ],
+  "go": [
+    {
+      "tag": "v0.3.0",
+      "date": "2026-12-14",
+      "counts": {
+        "iOS simulator": 0,
+        "Android": 4
+      }
+    },
+    {
+      "tag": "v0.2.0",
+      "date": "2026-12-13",
+      "counts": {
+        "Android": 3
+      }
+    },
+    {
+      "tag": "v0.1.1",
+      "date": "2026-12-12",
+      "counts": {
+        "Android": 1
+      }
+    }
+  ],
+  "downloads": {
+    "surfacephp/surface": 56,
+    "surfacephp/text-to-speech": 2,
+    "surfacephp/terminal": 1,
+    "surfacephp/syntax-highlight": 1,
+    "surfacephp/speech": 1,
+    "surfacephp/shortcuts": 2,
+    "surfacephp/share": 1,
+    "surfacephp/secure-storage": 1,
+    "surfacephp/screenshots": 2,
+    "surfacephp/rich-editor": 1,
+    "surfacephp/qr-scanner": 2,
+    "surfacephp/push": 1,
+    "surfacephp/photos": 1,
+    "surfacephp/permissions": 2,
+    "surfacephp/notifications": 2,
+    "surfacephp/nfc": 2,
+    "surfacephp/network": 1,
+    "surfacephp/native-maps": 2,
+    "surfacephp/math": 1,
+    "surfacephp/location": 2,
+    "surfacephp/haptics": 1,
+    "surfacephp/force-update": 2,
+    "surfacephp/files": 1,
+    "surfacephp/emoji-picker": 1,
+    "surfacephp/editor": 1,
+    "surfacephp/device": 1,
+    "surfacephp/contacts": 2,
+    "surfacephp/clipboard": 2,
+    "surfacephp/charts": 1,
+    "surfacephp/camera": 2,
+    "surfacephp/calendar": 2,
+    "surfacephp/ble": 2,
+    "surfacephp/biometrics": 1,
+    "surfacephp/background-tasks": 2
+  },
+  "contributors": [
+    "ihxnnxs"
+  ]
+}

@@ -1,0 +1,64 @@
+:root {
+  --vp-c-bg: #fcfcfc;
+  --vp-c-bg-alt: #f4f4f4;
+  --vp-c-bg-soft: #f2f2f2;
+  --vp-c-text-1: #171717;
+  --vp-c-text-2: #5b5b5b;
+  --vp-c-divider: #dedede;
+  --vp-c-brand-1: #00734c;
+  --vp-c-brand-2: #005e3e;
+  --vp-c-brand-3: #00734c;
+  --vp-c-brand-soft: #139c6514;
+  --vp-sidebar-bg-color: var(--vp-c-bg);
+  --vp-code-color: var(--vp-c-brand-1);
+  --vp-code-block-bg: var(--vp-c-bg-alt);
+}
+.dark {
+  --vp-c-bg: #121212;
+  --vp-c-bg-alt: #1c1c1c;
+  --vp-c-bg-soft: #232323;
+  --vp-c-bg-elv: #202020;
+  --vp-c-text-1: #f6f6f6;
+  --vp-c-text-2: #bdbdbd;
+  --vp-c-divider: #333;
+  --vp-c-brand-1: #71e5ae;
+  --vp-c-brand-2: #aaf3d1;
+  --vp-c-brand-3: #35ba80;
+  --vp-c-brand-soft: #50db9e19;
+}
+.Layout { --vp-nav-height: 0px }
+.Layout .VPNav { display: none }
+@media (min-width: 960px) {
+  .Layout:has(.VPContent.has-sidebar) {
+    display: grid;
+    grid-template-columns: 224px minmax(0, 1fr);
+    width: min(90%, 1240px);
+    margin-inline: auto;
+  }
+  .Layout .VPSidebar {
+    grid-area: 1 / 1;
+    position: sticky;
+    top: 0;
+    align-self: start;
+    max-height: 100dvh;
+    width: 100%;
+    padding: 30px 14px 30px 0;
+  }
+  .Layout .VPSidebar .curtain { display: none }
+  .Layout .VPContent.has-sidebar { grid-area: 1 / 2; padding: 0 }
+  .Layout > span[tabindex="-1"] { position: absolute }
+  .Layout .VPDoc .aside-container { position: sticky; top: 24px; padding-top: 0; height: calc(100dvh - 24px) }
+  .Layout .VPDoc .aside-curtain { display: none }
+  .Layout .VPLocalNav { display: none }
+}
+.Layout .vp-doc h1 { font-size: clamp(34px, 4vw, 50px); line-height: 1.1; letter-spacing: -.06em; margin-bottom: 28px }
+.Layout .vp-doc h2 { letter-spacing: -.04em; font-size: 26px; margin-top: 40px }
+.vp-doc p, .vp-doc li { color: var(--vp-c-text-2) }
+.vp-doc strong { color: var(--vp-c-text-1) }
+.Layout .vp-doc div[class*="language-"] { border: 1px solid var(--vp-c-divider); border-radius: 12px; margin: 22px 0 }
+.Layout .vp-doc div[class*="language-"] button.copy { opacity: 1 }
+.Layout .vp-doc div[class*="language-"] .lang { display: none }
+.VPSidebarItem.level-1 > .item { padding: 3px 10px; border-radius: 6px }
+.VPSidebarItem.level-1.is-active > .item { background: var(--vp-c-brand-soft) }
+.Layout .vp-doc th { background: var(--vp-c-bg-alt); white-space: nowrap }
+.Layout .vp-doc td { min-width: 120px; vertical-align: top }

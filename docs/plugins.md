@@ -1,0 +1,188 @@
+# SurfacePHP plugins
+
+Official plugins are optional, MIT-licensed Composer packages. The 23 native
+plugins ship their own platform implementations. Another 10 packages expose
+typed PHP APIs and select native NSH features at build time: `push`, `speech`,
+`photos`, `editor`, `rich-editor`, `terminal`, `charts`, `emoji-picker`,
+`math` and `syntax-highlight`. Each has a separate repository.
+
+## Offline installation in private candidate SDKs
+
+For a development SDK containing `packages/` (not the published 0.1.1 ZIP),
+`surface new` copies the catalog into the ignored `.surface/packages/`
+directory. Composer mirrors only the packages you select into `vendor/`.
+Composer 2 and PHP 8.4.1+ are development dependencies.
+
+```sh
+surface new hello
+cd hello
+COMPOSER_DISABLE_NETWORK=1 composer require surfacephp/device
+surface check .
+```
+
+The embedded SDK supplies `surfacephp/surface`. Package versions follow
+Surface Go's exact constraints; each package also records its pinned Git
+revision. Developers do not need credentials for the individual repositories.
+On a fresh clone, copy `packages/` from the matching SDK into `.surface/`
+before `composer install`. The lock file contains project-relative paths.
+
+For a local Linux candidate, start from a recursive checkout, build the
+embedded runtime, then run:
+
+```sh
+export CARGO_BUILD_JOBS=1
+bash scripts/build-plugins.sh linux
+bash scripts/build-linux-sdk.sh
+python3 scripts/stage-official-plugins.py dist/surface-sdk-release linux-x64
+python3 scripts/package-sdk-release.py dist/surface-sdk-release linux-x64 dist/private
+python3 tests/sdk-release.py dist/surface-sdk-release dist/private
+SURFACE_ANDROID_OUTPUT="$PWD/dist/surface-go.apk" bash apps/surface-go/build-android.sh x86_64 arm64-v8a
+python3 tests/private-artifacts.py dist/private/surface-sdk-linux-x64.zip dist/surface-go.apk
+```
+
+See the [private beta acceptance record](private-beta-audit.md) for per-package
+evidence and outstanding hardware checks.
+
+## Shared plugin skeleton
+
+From a recursive SDK checkout, use the pinned
+[plugin skeleton](https://github.com/SurfacePHP/plugin-skeleton):
+
+```sh
+composer plugin:new -- example-device --android
+composer plugin:new -- example-widget --feature editor
+composer plugin:adopt -- plugins/*
+composer plugin:check
+composer plugin:sync -- plugins/* --sdk '^1.0'
+```
+
+Creation refuses existing directories. Adapt the generated PHP API to your
+component or service. The Android example includes a working ping operation.
+`plugin:adopt` previews shared defaults for existing packages. Add `--write`
+to fill missing or wildcard PHP and SDK requirements and add missing ignore
+rules. Repeating the command on migrated packages makes no changes.
+`plugin:check` validates all checked-out packages or the paths you pass.
+`plugin:sync` previews an SDK requirement change; add `--write` to apply it.
+It does not regenerate implementations. Update the skeleton submodule once
+to share new checks and templates across the SDK checkout.
+
+After `composer install --working-dir=apps/surface-go`, run
+`python3 tests/plugin-packages.py dist/surface-sdk-dev/surface` to check
+the installed feature bindings against the full SDK catalog.
+
+## Native plugins
+
+The Device plugin is maintained independently. For local SDK development,
+place its checkout at `plugins/device/` before running
+`scripts/build-plugins.sh` or `tests/plugins.sh`.
+
+```json
+{
+  "name": "surfacephp/device",
+  "extra": {
+    "surfacephp": {
+      "plugin": "device"
+    }
+  }
+}
+```
+
+The application developer installs only the packages they need. Packaging
+discovers installed packages from Composer's installed metadata, and
+includes only the corresponding native libraries. The project SDK and
+native plugin artifacts are separate; an application that does not install
+Device must not contain its native library.
+
+## Optional runtime features
+
+Desktop SDKs ship a minimal app runner and a full development runner.
+`surface build` selects Core for projects with no requested NSH extensions.
+Linux builds with a source checkout, Android source builds and iOS project
+builds compile just the selected extensions. Other desktop builds select
+the full runner when any extension is requested.
+`surface run` and Surface Go retain the full catalog.
+Set `SURFACE_SOURCE_ROOT` to use a matching checkout from an installed Linux
+SDK. An Android template inherits its source APK's feature set. To include
+missing features set `SURFACE_ANDROID_FORCE_SOURCE=1`.
+Set `SURFACE_FULL_RUNTIME=1` to build with all runtime features.
+
+Standalone plugins use their own native backends. Installing `surfacephp/camera`,
+for example, enables `Surface\Camera\Camera` without linking NSH Camera.
+To call `Nsh::call('Camera.available')` directly, explicitly request `camera`.
+Packages named `surfacephp/<feature>` without a plugin ID enable that feature.
+Projects and packages can declare features in `composer.json`:
+
+```json
+{"extra":{"surfacephp":{"features":["charts","speech"]}}}
+```
+
+Supported names: `clipboard`, `files`, `haptics`, `notifications`, `network`,
+`camera`, `location`, `photos`, `push`, `share`, `speech`,
+`editor`, `rich-editor`, `charts`, `terminal`, `highlight`, `math`, `emoji-picker`.
+Run `python3 scripts/native-features.py <project>` to inspect the selection.
+Check the packaged binary's `--nsh-api` before relying on optional components.
+`files` enables Picker and FileDialog. The Photos package requests both
+`photos` and `files` for library access and `Photos::pick()` respectively.
+The separate `surfacephp/files` plugin is not required. `network` includes the network kind
+in `Platform.info`. Core retains editing operations like paste, URL handling,
+local app storage and the layout and platform information needed by the UI.
+
+## QR scanner
+
+Install `surfacephp/qr-scanner` from the private plugin checkout and rebuild
+the Android app. The Android builder adds the camera permission and SHA-256
+verified ZXing Core only when requested by an installed plugin.
+`Surface\QrScanner\QrScanner::scan()` returns a `NativeRequest` resolving
+to a string or `null` on cancellation. Use `scan(includeBarcodes: true)`
+for barcodes as well. Surface Go pairing uses QR only.
+
+## Application API
+
+```php
+use Surface\Device\Device;
+
+$info = Device::info();
+```
+
+Plugin authors use the core `Surface\Native` bridge; application
+developers normally use the typed PHP API of their selected plugin.
+
+## Native ABI v1
+
+Linux and Android plugins use a small C ABI. Every native plugin exposes:
+
+```c
+uint32_t surface_plugin_abi_version(void);
+const char *surface_plugin_id(void);
+char *surface_plugin_call(const char *operation, const char *json_payload);
+void surface_plugin_free(char *response);
+```
+
+The response is UTF-8 JSON with either `{"ok":true,"value":...}` or
+`{"ok":false,"error":"..."}`. Plugin-owned response memory is freed by the
+plugin, and the host keeps the loaded library alive while using its
+functions.
+
+Native plugins are trusted application code, not a sandbox for arbitrary
+downloaded code. The runtime loads explicitly packaged libraries from the
+configured plugin directory. Android packages the relevant `.so` in each
+ABI's native-library directory. Production distribution must use the
+platform's signing and application permissions.
+
+The host supports immediate responses and asynchronous request handles.
+PHP uses the same `NativeRequest` interface on all platforms:
+
+```php
+use Surface\Biometrics\Biometrics;
+
+Biometrics::authenticate()->then(
+    fn (bool $authenticated) => $status->set($authenticated ? 'Authenticated' : 'Cancelled'),
+    fn (Throwable $error) => $status->set($error->getMessage()),
+);
+```
+
+The Android implementation registers only selected Composer plugin classes
+and manifest permissions. iOS/tvOS link selected implementations statically.
+Linux, Windows and macOS load packaged native libraries. See
+[platform capabilities](plugin-platforms.md) for available operations and
+verification status.

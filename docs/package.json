@@ -1,0 +1,14 @@
+{
+  "private": true,
+  "scripts": {
+    "dev": "vitepress dev",
+    "build": "vitepress build",
+    "preview": "vitepress preview",
+    "deploy": "npm run build && npx --yes wrangler@4.173.1 deploy"
+  },
+  "dependencies": {
+    "@lucide/vue": "^1.92.0",
+    "vitepress": "^1.6.4",
+    "vue": "^3.5.47"
+  }
+}

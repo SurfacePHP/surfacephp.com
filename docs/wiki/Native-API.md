@@ -1,0 +1,294 @@
+# Native API
+
+## Mobile safe area
+
+On iOS and Android, `App::run($root)` keeps native content inside the system
+insets by default. Insets follow rotation and are added outside your layout's
+own padding. Desktop layout is unchanged.
+
+Use `App::run($root, safeArea: false)` for edge-to-edge content or if your
+layout already handles the insets. This does not hide the system bars.
+
+`App::run($root, avoidKeyboard: true)` reserves the larger of the bottom
+inset and the on-screen keyboard height on mobile. It resizes the root;
+use a scroll container for content that may no longer fit.
+
+### Adaptive layouts (unreleased)
+
+```php
+use Surface\App;
+use Surface\Text;
+
+App::run(static function (): Text {
+    $screen = App::screen();
+    return new Text('layout', $screen?->breakpoint() ?? 'Starting');
+}, avoidKeyboard: true, autoScale: true);
+```
+
+Reading `App::screen()` subscribes until the next `App::run()`. It returns
+`null` before the first measurement. Changes dispatch a `Surface\Screen`
+PSR-14 event and rebuild the root. See `examples/adaptive/app.php`.
+
+- `width`, `height`, `safeArea`, `keyboardHeight` are logical points;
+  `keyboardDuration` is milliseconds. `availableHeight(true)` accounts for
+  the keyboard. `landscape()` compares window dimensions, not sensor rotation.
+- `breakpoint()` uses available width: compact below 600, medium from 600,
+  expanded from 840, large from 1200. `scaled(16)` scales a measurement
+  against a 390-point design, clamped to 0.8–1.3×.
+- `autoScale: true` applies that ratio once to the entire native content tree,
+  including text, spacing and controls. It defaults to `false`. The layout
+  viewport shrinks or grows inversely, so a full-width row still fits.
+  Insets and keyboard avoidance remain in window points. Use plain dimensions
+  instead of calling `scaled()` again. `uiScale` is the content multiplier,
+  distinct from device pixel density (`scale`) and accessibility `fontScale`.
+  For manual layouts divide window distances by `uiScale` after subtracting
+  the relevant insets. OS-owned controls and separate windows are independent.
+- `horizontalSizeClass`, `verticalSizeClass`, `scale`, `fontScale`, `dark`,
+  `rtl`, `screenReader`, `reduceMotion` and `lifecycle` reflect NSH state.
+  `reservedRegions` contains reported `division` or `occlusion` rectangles;
+  an empty list does not establish whether the device folds.
+
+### Foldable displays
+
+On Android, `$screen->foldingFeatures` reports
+`Surface\FoldingFeature` objects from the optional system Window Extensions
+library. The list is empty when the provider is unavailable or no feature
+intersects the current window. A posture change can trigger a new screen
+event without a resize.
+
+```php
+$screen = App::screen();
+foreach ($screen?->foldingFeatures ?? [] as $feature) {
+    if ($feature->separating && $feature->vertical()) {
+        $leftPane = max(0, $feature->x - $screen->safeArea['left']) / $screen->uiScale;
+        $gap = $feature->width / $screen->uiScale;
+    }
+}
+```
+
+`type` is `fold` or `hinge`, `state` is `flat` or `halfOpened`. Coordinates
+`x`, `y`, `width`, `height` are window points. A flat, continuous fold does
+not split content. A hinge or half-open fold also appears in `reservedRegions`
+as an `occlusion` (physical gap) or `division` (zero-thickness line).
+
+Pass `Screen::presentation('light', orientations: ['portrait'])` as `attributes`
+on `NavPage` or `Dialog` to set status bar and orientation preferences.
+On `NavPage`, `'popOnBack' => false` lets a `backPress`
+handler decide when to remove the page. `dismiss` reports a native pop.
+`popOnSwipe` controls swipe navigation.
+
+`Screen::dismissKeyboard()` and `Screen::announce($message)` queue native calls.
+Primitives accept `accessible`, `accessibilityLabel`, `accessibilityHint` and
+`accessibilityElementsHidden`. `Screen::keepAwake(bool)` targets Android and
+iOS. `Screen::navigationBar(bool $visible)` and `Screen::immersive(bool $enabled)`
+target Android only. Call these from event handlers, not on every render.
+Pass `then: fn($value, ?string $error) => ...` to handle unsupported platforms.
+Window commands run on the platform UI thread. A successful request does
+not guarantee the OS will keep a bar hidden.
+
+### Adaptive panes and system windows
+
+```php
+use Surface\AdaptivePane;
+use Surface\App;
+use Surface\Text;
+
+App::run(static fn() => AdaptivePane::layout(
+    'mail', new Text('list', 'Inbox'), new Text('message', 'Message'),
+    showDetail: false,
+));
+```
+
+Use `AdaptivePane::layout()` at the safe-area root. A separating fold takes
+priority: panes sit on opposite sides of the first usable hinge, with its
+width or height reserved. At 600 available points and up, tablets and wide
+windows show both panes. Narrow windows show one, selected by `showDetail`.
+`App::screen()` reports `tablet`, `multiWindow` and `pictureInPicture`.
+Android reports multi-window mode including PiP; on iPad a smaller window
+than the display is reported as windowed. The OS controls split-screen
+placement. This does not create additional application instances.
+
+`Surface\SystemWindow` methods accept a final optional completion
+`function ($value, ?string $error): void`. Unsupported operations return
+an error. See `examples/window/app.php`.
+
+| Method | Android | iOS / iPadOS |
+| --- | --- | --- |
+| `brightness(0.3)` / `brightness(null)` | Window override / system default | Display brightness / restore; restored while inactive |
+| `preventScreenshots(true)` | `FLAG_SECURE` | Unsupported |
+| `privacyShield(true)` | `FLAG_SECURE` | Opaque cover while inactive or captured; does not prevent still screenshots |
+| `pictureInPicture(16, 9)` | Request activity PiP on supported devices | Unsupported for arbitrary app UI |
+| `gestureExclusion($rectangles)` | Up to 32 window-point rectangles (`x`, `y`, `width`, `height`); `[]` clears. OS limits apply. | Unsupported |
+| `homeIndicatorAutoHidden(true)` | Unsupported | Request auto-hide on the root controller |
+
+On Android 14+, subscribe to `backProgress` on one mounted NSH `View`
+to drive a custom predictive back preview. The payload contains `phase`
+(`start`, `move`, `cancel`, `end`), `progress` (0–1) and nullable `edge`.
+This replaces the native stack preview while subscribed. Commit navigation
+on `backPress` or `dismiss`, not on progress.
+
+NSH primitives such as `View` and `Text` accept `accessibilityRole`,
+`accessibilityDescription`, `accessibilityLiveRegion` (`none`, `polite`,
+`assertive`) and `accessibilityState`. State keys include `disabled`,
+`selected`, `busy`, `expanded`, `invalid`, `hasPopup`, `current`, `checked`
+and `pressed`. The last two also accept `"mixed"`.
+
+## NSH components
+
+Use explicit width, height and flex utilities for native controls. NSH 0.9
+ignores `appearance-none` and `appearance-auto`. Browser `field-sizing`
+and CSS resize handles are not supported by the native renderer.
+
+Styling is NSH Tailwind classes on the standard `class` node property; there is
+no style-resolver layer. Use `Surface\Nsh` to render NSH components without
+a dedicated SurfacePHP wrapper:
+
+```php
+use Surface\Nsh;
+use Surface\Text;
+
+new Nsh(
+    'save',                     // stable node id
+    'Button',                   // exact upstream NSH export name, case-sensitive
+    attributes: ['disabled' => false],
+    children: [new Text('save-label', 'Save')],
+    class: 'rounded-md bg-blue-600 text-white px-4 py-2',
+    handlers: ['press' => fn () => print('Saved')],
+);
+```
+
+`component` is passed through verbatim; `attributes` is forwarded as a JSON
+object; `class` is resolved by NSH; `children` and named `slots` contain
+regular `Node`s; handlers receive the event JSON value. The runtime's
+`--nsh-api` command lists available components and their props, slots and
+events. See `docs/architecture.md` for the remaining restrictions on
+native handles and component-specific imperative methods.
+
+SurfacePHP targets NSH 0.9.0. Native navigation uses `NavStack`, `NavPage`
+and `Dialog`; virtualized collections use `List`. NSH Tailwind
+container queries, design-token arbitrary values and font smoothing
+are available through native classes.
+
+Use `sharedElement` or `sharedBounds` on native `View` nodes to identify
+matching views across commits. `Dialog` supports the `autoFocus` attribute.
+
+The development runtime registers 118 components and 187 native service methods,
+plus 120 component-specific methods exposed through component references.
+The catalog also enumerates 50 native classes (212 members) and 35 modules
+(211 functions). All 39 Base render callback properties
+accept PHP closures. Use `surface --nsh-api` to inspect the API catalog.
+Services are asynchronous:
+
+```php
+Nsh::call('Platform.info', then: function (mixed $value, ?string $error) {
+    if ($error === null) {
+        print($value['os']);
+    }
+});
+```
+
+`surface --nsh-api` also lists service names.
+
+Native classes, module exports and callbacks are accessible from PHP:
+
+```php
+Nsh::module('Os', 'platform', then: fn ($platform) => print($platform));
+NshClass::create('ToastManager', then: function ($manager, $error) {
+    if ($error === null) {
+        $manager->call('push', ['notice', ['text' => 'Hello']]);
+        $manager->call('len', then: fn ($count) => print($count));
+    }
+});
+```
+
+Use `NshClass::dispose()` on handles that are no longer needed.
+`examples/nsh-native.php` demonstrates Canvas, animated values and
+Motion. See `nsh-backend/README.md` for animation and GPU bindings.
+
+Use an element's PHP node ID to reference its currently mounted native view:
+
+```php
+Nsh::ref('search')->focus();
+Nsh::ref('results')->scrollTo(0, 200);
+Nsh::ref('search')->measure(fn ($bounds, $error) => print(json_encode($bounds)));
+```
+
+Other registered element methods are available through `NshRef::call()`.
+
+For a component's own imperative API, opt into a component reference:
+
+```php
+new Nsh('editor', 'Editor',
+    attributes: ['defaultValue' => 'Original'],
+    class: 'h-64',
+    componentRef: true,
+);
+Nsh::componentRef('editor')->call('setValue', ['Updated']);
+Nsh::componentRef('editor')->call('value', then: fn ($value) => print($value));
+```
+
+The catalog lists the methods, parameters and return types of each component.
+NSH attaches one reference to a host node: `componentRef: true` selects
+the component API instead of the general element reference.
+
+NSH's native virtualized list renders only the nearby rows:
+
+```php
+new Nsh('results', 'List',
+    attributes: ['estimatedItemSize' => 40],
+    children: array_map(fn ($i) => new Text("row-$i", "Row $i", class: 'h-10'), range(0, 999)),
+    class: 'h-64',
+);
+Nsh::ref('results')->call('scrollToIndex', [900, 0, 0, false]);
+```
+
+To apply a shadcn/tweakcn JSON theme, use `Nsh::call('Theme.set', [$theme])`.
+Pass `null` to restore the default theme.
+
+All 39 registered Base render callback props accept PHP closures returning
+a `Node`. For example, customize the code blocks in a native text view:
+
+```php
+new Nsh('markdown', 'TextView',
+    attributes: ['markdown' => "```php\nHello\n```"],
+    renderers: [
+        'renderCodeBlock' => fn ($block) => new Text('code', $block['code']),
+    ],
+);
+```
+
+Callbacks receive the native JSON argument and, optionally, a second string
+argument containing the mounted ID prefix. Their returned nodes can have
+their own event handlers and are updated with application state.
+
+### Optional native modules
+
+The full runtime links six official `nsh-extra` modules through Rust: Camera,
+Location, Photos, Push, Share and Speech. For a minimal source build, declare
+the [runtime features](../plugins.md#optional-runtime-features) you use.
+Installing a standalone plugin does not also enable its NSH equivalent.
+NSH methods are exposed through
+`Nsh::call()`; availability depends on the platform and system permissions.
+
+```php
+Nsh::call('Camera.available', then: fn ($available) => print((int) $available));
+Nsh::call('Share.show', [['text' => 'Hello from SurfacePHP']]);
+```
+
+Picked files and photos return metadata and Base64 bytes. Location watches
+and speech recognition return session IDs; call their `next` methods to
+receive successive events and `stop` (or `Speech.abort`) to end a session.
+Push registration on Android needs a push-service provider, and iOS requires
+the appropriate signing entitlement. Availability checks do not start
+recording or capture photos.
+
+## Optional plugins
+
+Native plugins are separate MIT Composer packages. Only installed plugins
+are included in production application bundles.
+
+Device, Clipboard, Files, Notifications, Network, Secure Storage, Camera,
+Biometrics, Haptics, Location, Share, Permissions and QR Scanner are available as
+independent packages. OS coverage varies; see
+[platform capabilities](../../docs/plugin-platforms.md) and
+[plugin development](../../docs/plugins.md).
