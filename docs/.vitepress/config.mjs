@@ -16,14 +16,10 @@ function codeTheme(type, foreground, accent, muted) {
     ]
   }
 }
-const guides = [
-  ['Getting started', 'Getting-Started'],
-  ['Native API', 'Native-API'],
-  ['Hybrid & Web Mode', 'Hybrid'],
-  ['Surface Go', 'Surface-Go'],
-  ['Development', 'Development'],
-  ['Roadmap', 'Roadmap']
-].map(([text, slug]) => ({ text, link: `/wiki/${slug}` }))
+const section = (text, pages) => ({
+  text,
+  items: Object.entries(pages).map(([label, link]) => ({ text: label, link }))
+})
 
 export default defineConfig({
   title: 'SurfacePHP',
@@ -58,7 +54,6 @@ export default defineConfig({
       ['meta', { [key.startsWith('og:') ? 'property' : 'name']: key, content }]
     )
   },
-  srcExclude: ['private-beta-audit.md', 'mvp.md', 'release-*.md', 'architecture.md', 'linux-packaging.md', 'web-mode.md'],
   markdown: {
     theme: {
       light: codeTheme('light', '#171717', '#006a47', '#626262'),
@@ -78,15 +73,54 @@ export default defineConfig({
   },
   themeConfig: {
     search: { provider: 'local' },
+    editLink: {
+      pattern: 'https://github.com/SurfacePHP/surfacephp.com/edit/main/docs/:path',
+      text: 'Edit this page on GitHub'
+    },
     sidebar: [
-      { text: 'Essentials', items: [guides[0], guides[3]] },
-      { text: 'Build an app', items: [guides[1], guides[2]] },
-      { text: 'Plugins', items: [
-        { text: 'Catalog', link: '/catalog' },
-        { text: 'Installation', link: '/plugins' },
-        { text: 'Platform support', link: '/plugin-platforms' }
-      ] },
-      { text: 'Project', items: [guides[4], guides[5], { text: 'Releases', link: `${repo}/releases` }] }
+      section('Start here', {
+        'Overview': '/wiki/Home',
+        'Installation': '/guide/install',
+        'Your first app': '/wiki/Getting-Started',
+        'Project structure': '/guide/project'
+      }),
+      section('Native apps', {
+        'Layout & styling': '/guide/layout',
+        'Signals & events': '/guide/signals',
+        'Forms & validation': '/guide/forms',
+        'Navigation': '/guide/navigation',
+        'Lists & identity': '/guide/lists',
+        'Local storage': '/guide/storage',
+        'Responsive screens': '/guide/screens'
+      }),
+      section('Web & mobile', {
+        'Web Mode': '/guide/web',
+        'Hybrid apps': '/wiki/Hybrid',
+        'Surface Go': '/wiki/Surface-Go'
+      }),
+      section('Plugins', {
+        'Install a plugin': '/guide/plugins',
+        'Plugin catalog': '/catalog',
+        'Platform support': '/plugin-platforms',
+        'Build a plugin': '/plugins'
+      }),
+      section('Test & ship', {
+        'Testing': '/guide/testing',
+        'Build & distribute': '/guide/build',
+        'Troubleshooting': '/guide/troubleshooting'
+      }),
+      section('Reference', {
+        'CLI commands': '/guide/cli',
+        'Native API': '/wiki/Native-API',
+        'Component index': '/reference/components',
+        'Native services': '/reference/services',
+        'Modules & classes': '/reference/bindings'
+      }),
+      section('Project', {
+        'Development': '/wiki/Development',
+        'Roadmap': '/wiki/Roadmap',
+        'Releases': `${repo}/releases`
+      })
     ]
   }
 })

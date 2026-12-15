@@ -30,6 +30,7 @@ const repo = 'https://github.com/SurfacePHP/surface'
         <strong>Community</strong>
         <a href="/stats">Project stats</a>
         <a :href="repo">GitHub ↗︎</a>
+        <a href="https://github.com/SurfacePHP/surfacephp.com">Website source ↗︎</a>
         <a :href="repo + '/issues'">Report an issue ↗︎</a>
         <a href="https://opencollective.com/surfacephp">Open Collective ↗︎</a>
       </div>

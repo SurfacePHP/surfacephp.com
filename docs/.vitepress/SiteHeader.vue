@@ -11,7 +11,7 @@ const { isDark } = useData()
     <a class="brand" href="/"><img :src="logo" alt="">SurfacePHP</a>
     <VPNavBarSearch />
     <nav aria-label="Main">
-      <a href="/wiki/Getting-Started">Docs</a>
+      <a href="/wiki/Home">Docs</a>
       <a href="/catalog">Plugins</a>
       <a href="/go">Surface Go</a>
       <a href="https://github.com/SurfacePHP/surface">GitHub ↗︎</a>

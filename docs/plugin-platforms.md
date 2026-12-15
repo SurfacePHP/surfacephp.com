@@ -1,4 +1,12 @@
-# Platform plugins
+# Plugin platform support
+
+Check the operation you need before choosing a package. **Verified** means it
+was exercised on that target. **Source** indicates an implementation exists,
+not that it was tested on a physical device. For install commands and examples
+see the [plugin catalog](/catalog).
+
+<details>
+<summary>How the Android hardware checks are run</summary>
 
 For the 13-plugin Android hardware probe, run `composer install` in
 `tests/runtime/android-checks` and build the dual-ABI APK with
@@ -16,6 +24,8 @@ captures Native Maps intents for display, search and directions. These checks
 do not exercise NFC radio I/O. The separate in-app map test opens the native
 dialog, drags, zooms, recenters and closes it. Set `SURFACE_TEST_LIVE_MAP=1`
 to require completed OpenStreetMap tile loads at both zoom levels.
+
+</details>
 
 Optional Composer packages share the PHP request API. Implementation
 availability differs by OS; an unavailable capability fails explicitly

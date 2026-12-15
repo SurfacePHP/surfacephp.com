@@ -60,5 +60,11 @@
 .Layout .vp-doc div[class*="language-"] .lang { display: none }
 .VPSidebarItem.level-1 > .item { padding: 3px 10px; border-radius: 6px }
 .VPSidebarItem.level-1.is-active > .item { background: var(--vp-c-brand-soft) }
+.Layout .VPSidebar .group { padding-block: 14px; width: 100% }
+.Layout .VPSidebarItem.level-1 > .item { padding-block: 1px }
+.Layout .vp-doc .outline-title { font-weight: 600 }
+.Layout .vp-doc :not(pre) > code { overflow-wrap: anywhere }
+.Layout .vp-doc a { text-underline-offset: 3px }
+.Layout .vp-doc .language-php pre, .Layout .vp-doc .language-sh pre { padding-right: 40px }
 .Layout .vp-doc th { background: var(--vp-c-bg-alt); white-space: nowrap }
 .Layout .vp-doc td { min-width: 120px; vertical-align: top }

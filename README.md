@@ -21,6 +21,10 @@ npm run dev
 
 - `docs/.vitepress` contains the Vue pages, shared layout and navigation.
 - `docs/wiki` contains the public guides. Keep existing URLs working.
+- `docs/guide` contains task-based tutorials. To refresh `docs/reference`,
+  run `surface --nsh-api | node scripts/reference.mjs` from the repository
+  root with the Linux 0.4.0 SDK. Update version labels and counts when
+  changing SDK versions.
 - `apps/surface-go/composer.json` pins the plugin versions shown on the site.
   `plugins/` contains the corresponding upstream README files, banners and licenses.
   Review changes to these files as source code: VitePress compiles Markdown as Vue.

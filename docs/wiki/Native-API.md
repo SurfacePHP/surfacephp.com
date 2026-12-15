@@ -1,5 +1,11 @@
 # Native API
 
+Start with [layout and styling](/guide/layout) for the PHP wrappers. For the
+lower-level `Nsh` node, look up exact [component props and events](/reference/components),
+[service names](/reference/services) or [module and class methods](/reference/bindings).
+The reference is generated from the **0.4.0 Linux x64** runtime. Newer development
+features below may not exist in your installed build.
+
 ## Mobile safe area
 
 On iOS and Android, `App::run($root)` keeps native content inside the system
@@ -13,7 +19,7 @@ layout already handles the insets. This does not hide the system bars.
 inset and the on-screen keyboard height on mobile. It resizes the root;
 use a scroll container for content that may no longer fit.
 
-### Adaptive layouts (unreleased)
+### Adaptive layouts
 
 ```php
 use Surface\App;
@@ -290,5 +296,5 @@ are included in production application bundles.
 Device, Clipboard, Files, Notifications, Network, Secure Storage, Camera,
 Biometrics, Haptics, Location, Share, Permissions and QR Scanner are available as
 independent packages. OS coverage varies; see
-[platform capabilities](../../docs/plugin-platforms.md) and
-[plugin development](../../docs/plugins.md).
+[platform capabilities](/plugin-platforms) and
+[plugin development](/plugins).

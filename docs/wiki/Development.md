@@ -36,7 +36,6 @@ LD_LIBRARY_PATH=/path/to/lib target/debug/surface --nsh-api
 
 The official plugins and Surface Go are separate repositories pinned as Git
 submodules. After updating the SDK checkout, run `git submodule update --init --recursive`.
-Access to the private repositories is required while development is private.
 
 Mago provides static analysis, linting and PER-CS formatting.
 `composer analyze` checks SDK types, `composer lint` checks code
@@ -70,16 +69,9 @@ archives, manually run both desktop workflows with `private_plugins` enabled.
 This builds native libraries, stages pinned Composer packages, and tests
 offline installation from the resulting ZIP. Use `surface_go` for Android.
 
-### Private preview installation
+### Testing a release locally
 
-With `gh` authenticated to the private repository, use the [one-line installer](../../README.md#installation).
-From a source checkout, the equivalent command is:
-
-```sh
-sh installer/install.sh --private
-surface new hello
-surface check hello
-```
+For regular app development, use the [public SDK](/guide/install).
 
 Linux and macOS use `~/.local/bin/surface`. For Windows x64 use Git Bash
 and `~/.surfacephp/sdk/surface.cmd`. Download the next release to another

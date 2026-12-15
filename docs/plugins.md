@@ -1,4 +1,8 @@
-# SurfacePHP plugins
+# Build a plugin
+
+To use an existing package, follow [Install a plugin](/guide/plugins).
+For a new native operation, start with the shared skeleton, expose a PHP
+wrapper and verify the operation on each supported platform.
 
 Official plugins are optional, MIT-licensed Composer packages. The 23 native
 plugins ship their own platform implementations. Another 10 packages expose
@@ -6,9 +10,9 @@ typed PHP APIs and select native NSH features at build time: `push`, `speech`,
 `photos`, `editor`, `rich-editor`, `terminal`, `charts`, `emoji-picker`,
 `math` and `syntax-highlight`. Each has a separate repository.
 
-## Offline installation in private candidate SDKs
+## Test a package locally
 
-For a development SDK containing `packages/` (not the published 0.1.1 ZIP),
+With the Linux 0.4.0 SDK,
 `surface new` copies the catalog into the ignored `.surface/packages/`
 directory. Composer mirrors only the packages you select into `vendor/`.
 Composer 2 and PHP 8.4.1+ are development dependencies.
@@ -26,22 +30,7 @@ revision. Developers do not need credentials for the individual repositories.
 On a fresh clone, copy `packages/` from the matching SDK into `.surface/`
 before `composer install`. The lock file contains project-relative paths.
 
-For a local Linux candidate, start from a recursive checkout, build the
-embedded runtime, then run:
-
-```sh
-export CARGO_BUILD_JOBS=1
-bash scripts/build-plugins.sh linux
-bash scripts/build-linux-sdk.sh
-python3 scripts/stage-official-plugins.py dist/surface-sdk-release linux-x64
-python3 scripts/package-sdk-release.py dist/surface-sdk-release linux-x64 dist/private
-python3 tests/sdk-release.py dist/surface-sdk-release dist/private
-SURFACE_ANDROID_OUTPUT="$PWD/dist/surface-go.apk" bash apps/surface-go/build-android.sh x86_64 arm64-v8a
-python3 tests/private-artifacts.py dist/private/surface-sdk-linux-x64.zip dist/surface-go.apk
-```
-
-See the [private beta acceptance record](private-beta-audit.md) for per-package
-evidence and outstanding hardware checks.
+Compare the [platform checks](/plugin-platforms) before declaring support.
 
 ## Shared plugin skeleton
 
@@ -129,7 +118,7 @@ local app storage and the layout and platform information needed by the UI.
 
 ## QR scanner
 
-Install `surfacephp/qr-scanner` from the private plugin checkout and rebuild
+Install [`surfacephp/qr-scanner`](/plugins/qr-scanner) and rebuild
 the Android app. The Android builder adds the camera permission and SHA-256
 verified ZXing Core only when requested by an installed plugin.
 `Surface\QrScanner\QrScanner::scan()` returns a `NativeRequest` resolving

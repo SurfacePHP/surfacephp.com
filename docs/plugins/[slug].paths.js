@@ -11,6 +11,7 @@ export default {
 title: ${JSON.stringify(title)}
 description: ${JSON.stringify(description)}
 sidebar: false
+editLink: false
 outline: 2
 prev: false
 next: false

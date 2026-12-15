@@ -1,7 +1,13 @@
 # Surface Go
 
-Install the Surface Go Android preview client, then start a native PHP
-project on your computer:
+[Download Surface Go](/go) on an Android device. On your computer, install
+the [SDK](/guide/install) and open a [native project](/wiki/Getting-Started).
+Run the commands below **inside the project directory**.
+
+## Pair over USB
+
+Enable USB debugging, connect the phone, and accept the debugging prompt.
+`adb devices` should report the phone as `device`, not `unauthorized`.
 
 ```sh
 adb reverse tcp:8765 tcp:8765
@@ -10,11 +16,29 @@ surface go .
 
 Scan the pairing QR code or enter `http://127.0.0.1:8765` and the printed
 pairing token on the phone.
-For a trusted local Wi-Fi network, use `surface go . --host <LAN-IP>`
-and enter that address instead. The phone renders native NSH snapshots
+Keep the terminal running. If you disconnect the cable, repeat `adb reverse`
+after reconnecting.
+
+## Pair over Wi-Fi
+
+Connect both devices to the same trusted network. Replace the example IP
+with the computer's LAN address:
+
+```sh
+surface go . --host 192.168.1.20
+```
+
+Scan the new QR code or enter the address and token printed by the CLI.
+`127.0.0.1` on the phone refers to the phone itself without USB forwarding.
+
+## Check live reload
+
+Change a visible `Text` label in `app.php` and save. The phone renders native NSH snapshots
 and sends UI events back to the persistent PHP worker on the computer.
 Source changes reload the PHP worker and preserve compatible Signal values
 without rebuilding or reinstalling the preview APK.
+
+## Plugins and limitations
 
 Surface Go includes recent projects, theme settings and 23 Android
 plugins, including `surfacephp/qr-scanner`, and 10 NSH feature packages.
@@ -44,7 +68,7 @@ The desktop terminal identifies failing plugin operations and window
 commands without logging their arguments. A supported API may still
 be unavailable on a specific device or OS.
 
-### iOS development build
+## iOS development build
 
 From a source checkout with the Go and plugin submodules, on macOS with
 Xcode and the simulator PHP runtime built:

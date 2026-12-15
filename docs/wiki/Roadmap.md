@@ -21,7 +21,7 @@ The SDK already includes Native Mode, Web Mode, Surface Go and the official plug
 | Web Mode | System WebView and embedded PHP backend; initial PHP, Laravel and Symfony compatibility |
 | Surface Go | Android QR pairing, manual connection, native preview, live reload, settings and built-in plugins |
 | Plugins | [33 pinned packages](../plugins.md), with [platform-specific limitations](../plugin-platforms.md) |
-| Distribution | [Public 0.3.1 SDK](https://github.com/SurfacePHP/surface/releases/tag/v0.3.1) for Linux x64, Windows x64 and macOS ARM64 |
+| Distribution | [Public 0.4.0 SDK](https://github.com/SurfacePHP/surface/releases/tag/v0.4.0) for Linux x64, Windows x64 and macOS ARM64 |
 | Quality | 42 PHPUnit tests; NSH headless mount checks for 118 components |
 
 The [SDK](https://github.com/SurfacePHP/surface), [Surface Go](https://github.com/SurfacePHP/go) and plugins are public and versioned independently.
