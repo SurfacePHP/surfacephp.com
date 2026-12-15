@@ -1,6 +1,7 @@
 <script setup>
 import { ref } from 'vue'
-import { Copy, Check, Heart, ArrowUpRight } from '@lucide/vue'
+import { Heart, ArrowUpRight } from '@lucide/vue'
+import InstallCommand from './InstallCommand.vue'
 import Explore from './Explore.vue'
 import layeron from '../../resources/branding/layeron-black.svg'
 import { data as stats } from './stats.data.js'
@@ -8,23 +9,8 @@ import { data as stats } from './stats.data.js'
 const { contributors } = stats
 
 const repo = 'https://github.com/SurfacePHP/surface'
-const command = 'curl -fsSL https://surfacephp.com/install | sh'
-const feedback = ref('')
-const code = ref(null)
 const tasks = ['Sketch the interface', 'Connect the API', 'Test on Android', 'Publish release']
 const done = ref(tasks.slice(0, 2))
-let timer
-async function copy() {
-  clearTimeout(timer)
-  try {
-    await navigator.clipboard.writeText(command)
-    feedback.value = 'Copied!'
-  } catch {
-    window.getSelection().selectAllChildren(code.value)
-    feedback.value = 'Select & copy'
-  }
-  timer = setTimeout(() => feedback.value = '', 2000)
-}
 </script>
 
 <template>
@@ -36,12 +22,10 @@ async function copy() {
           <p>Build desktop and mobile apps with native PHP components, or package your existing Laravel or Symfony project.</p>
           <a class="start" href="/wiki/Getting-Started">Get started　→</a>
           <a class="source" :href="repo">View source ↗︎</a>
-          <div class="install">
-            <code ref="code">{{ command }}</code>
-            <button :aria-label="feedback || 'Copy install command'" title="Copy install command" @click="copy">
-              <Check v-if="feedback === 'Copied!'" :size="17" />
-              <Copy v-else :size="17" />
-            </button>
+          <div class="install-options">
+            <InstallCommand method="curl" command="curl -fsSL https://surfacephp.com/install | sh" />
+            <span>or</span>
+            <InstallCommand method="Composer" command="composer global require surfacephp/surface" />
           </div>
         </div>
         <figure aria-label="Interactive task list on desktop and mobile">
@@ -84,11 +68,9 @@ async function copy() {
 </template>
 
 <style scoped>
-.install, .community a, .people { display: flex; align-items: center; gap: 10px }
-.install { width: fit-content; margin-top: 22px; color: var(--muted); font-size: 14px; border: 1px solid var(--line); background: var(--vp-c-bg-alt); border-radius: 9px; padding-left: 14px }
-.install code { overflow-wrap: anywhere; letter-spacing: -.04em }
-.install button { padding: 14px }
-.install button:hover { color: var(--accent) }
+.community a, .people { display: flex; align-items: center; gap: 10px }
+.install-options { width: fit-content; margin-top: 22px; color: var(--muted); font-size: 14px }
+.install-options > span { display: block; text-align: center; font-size: 13px; line-height: 26px }
 .community { display: grid; grid-template-columns: repeat(2, 1fr); gap: 40px; padding-block: 64px; border-top: 1px solid var(--line) }
 .community > div { display: flex; flex-direction: column; align-items: start; gap: 22px }
 .community > div + div { border-left: 1px solid var(--line); padding-left: 10% }

@@ -3,6 +3,23 @@
 Public source for the SurfacePHP website, documentation and plugin directory.
 For the runtime and CLI, see [SurfacePHP/surface](https://github.com/SurfacePHP/surface).
 
+## Install the SurfacePHP SDK
+
+Choose one method to [build your first app](https://surfacephp.com/wiki/Getting-Started).
+The SDK is optional for website contributors.
+
+**Shell (Linux or macOS)**
+
+```sh
+curl -fsSL https://surfacephp.com/install | sh
+```
+
+**Composer (PHP 8.4.1+)**
+
+```sh
+composer global require surfacephp/surface
+```
+
 ## Run locally
 
 Use Node.js 22 or 24 and npm. A checkout of the SDK is not required.
