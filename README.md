@@ -35,8 +35,15 @@ npm run dev
 
 Open a pull request here for site changes. Report SDK bugs in the
 [SDK issue tracker](https://github.com/SurfacePHP/surface/issues).
-Maintainers deploy from `docs/` with `npm run deploy` using an authenticated
-Cloudflare account. Publishing a Git commit alone does not deploy it.
+## CI and deployment
+
+GitHub Actions builds pull requests and checks the generated pages and installer.
+Pushes to `main` also deploy the checked build to `surfacephp-site`. Configure
+`CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` in repository Actions secrets.
+Scope the token to the target account with Workers Scripts: Edit. Without these
+secrets the workflow warns and skips deployment. To deploy after configuring
+secrets, run **Website** manually on `main`. For a local deployment run
+`npm run deploy` from `docs/` with an authenticated Cloudflare account.
 
 ## License
 

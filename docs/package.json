@@ -4,7 +4,8 @@
     "dev": "vitepress dev",
     "build": "vitepress build",
     "preview": "vitepress preview",
-    "deploy": "npm run build && npx --yes wrangler@4.173.1 deploy"
+    "publish:worker": "npx --yes wrangler@4.173.1 deploy",
+    "deploy": "npm run build && npm run publish:worker"
   },
   "dependencies": {
     "@lucide/vue": "^1.92.0",

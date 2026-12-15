@@ -1,6 +1,6 @@
 <script setup>
 import { computed, nextTick, onMounted, ref, watch } from 'vue'
-import { ArrowUpRight, Check, Copy, Plus, Search, Puzzle } from '@lucide/vue'
+import { ArrowUpRight, Check, Copy, Plus, Search, Puzzle, X } from '@lucide/vue'
 import PluginPublisher from './PluginPublisher.vue'
 import PluginBadges from './PluginBadges.vue'
 import { data as packages } from './catalog.data.js'
@@ -68,6 +68,17 @@ async function copy(name) {
   }
 }
 
+const submission = ref(null)
+
+function dismissBackdrop(event) {
+  const dialog = event.currentTarget
+  if ('closedBy' in dialog) return
+  const { left, right, top, bottom } = dialog.getBoundingClientRect()
+  if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) {
+    dialog.close()
+  }
+}
+
 function submit(event) {
   const data = new FormData(event.currentTarget)
   const issue = new URL('https://github.com/SurfacePHP/surface/issues/new')
@@ -86,12 +97,18 @@ function submit(event) {
   <div class="surface">
     <main class="catalog">
       <h1>Plugin <em>catalog.</em></h1>
-      <details>
-        <summary><Plus :size="17" /> Submit a plugin</summary>
+      <button class="submit-plugin" aria-haspopup="dialog" @click="submission.showModal()">
+        <Plus :size="17" /> Submit a plugin
+      </button>
+      <dialog ref="submission" aria-labelledby="submit-title" closedby="any" @click.self="dismissBackdrop">
+        <div class="dialog-heading">
+          <h1 id="submit-title">Submit a plugin</h1>
+          <button type="button" aria-label="Close" @click="submission.close()"><X :size="20" /></button>
+        </div>
         <form @submit.prevent="submit">
-          <p>Review your request on GitHub, then create a public issue. A GitHub account is required. Submissions are reviewed before listing.</p>
+          <p>Sign in to GitHub to review and create a public issue. We review each plugin before listing it.</p>
           <label for="package">Composer package</label>
-          <input required id="package" name="package" placeholder="vendor/package" maxlength="100" pattern="[a-z0-9][a-z0-9._\-]*/[a-z0-9][a-z0-9._\-]*">
+          <input autofocus required id="package" name="package" placeholder="vendor/package" maxlength="100" pattern="[a-z0-9][a-z0-9._\-]*/[a-z0-9][a-z0-9._\-]*">
           <label for="repository">Public repository URL</label>
           <input required id="repository" name="repository" type="url" pattern="https://.+" placeholder="https://github.com/owner/project" maxlength="200">
           <label for="platforms">Supported platforms</label>
@@ -100,7 +117,7 @@ function submit(event) {
           <textarea required id="description" name="description" rows="3" maxlength="350"></textarea>
           <button>Continue to GitHub →</button>
         </form>
-      </details>
+      </dialog>
       <div class="directory" ref="directory" tabindex="-1">
         <aside>
           <strong>Categories</strong>
@@ -168,13 +185,21 @@ function submit(event) {
 .catalog h1 { font-size: clamp(40px, 5vw, 66px); font-weight: 550; line-height: 1.1; letter-spacing: -.06em }
 p { margin: 16px 0; color: var(--muted) }
 p a, li a:hover { color: var(--accent) }
-summary, form button { cursor: pointer; border-radius: 7px; padding: 11px 22px; background: var(--ink); color: var(--paper); width: fit-content; display: flex; align-items: center; gap: 8px }
-details[open] summary svg { transform: rotate(45deg) }
-details { margin: 24px 0 36px }
+.submit-plugin, form button { cursor: pointer; border-radius: 7px; padding: 11px 22px; background: var(--ink); color: var(--paper); width: fit-content; display: flex; align-items: center; gap: 8px }
+.submit-plugin { margin: 24px 0 36px }
 @media (min-width: 740px) {
-  summary { position: absolute; top: 82px; right: 0 }
+  .submit-plugin { position: absolute; top: 82px; right: 0; margin: 0 }
+  .catalog > h1 { margin-bottom: 36px }
 }
-form { max-width: 740px; margin: 24px 0 0 auto; padding: 16px 24px 24px; background: var(--vp-c-bg-alt); border-radius: 12px }
+dialog { margin: auto; width: min(500px, 92vw); max-height: 90dvh; padding: clamp(18px, 4vw, 28px); color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 18px 60px #0003 }
+dialog:modal { overscroll-behavior: contain }
+dialog::backdrop { background: #0008; overflow: hidden; overscroll-behavior: contain }
+.dialog-heading { display: flex; align-items: center; justify-content: space-between }
+.dialog-heading h1 { margin: 0; font-size: 26px; letter-spacing: -.04em }
+.dialog-heading button { display: grid; place-items: center; width: 40px; height: 40px; margin: -6px; border-radius: 8px }
+.dialog-heading button:hover { background: var(--vp-c-bg-alt) }
+dialog p { margin-top: 10px; font-size: 14px; line-height: 1.5 }
+dialog textarea { display: block; resize: vertical }
 label { display: block; font-weight: 500; margin: 16px 0 6px }
 input, textarea, select { width: 100%; background: var(--paper); border: 1px solid var(--line); padding: 12px; border-radius: 10px; font: inherit }
 :is(input, textarea, select, li a):focus-visible { outline: 2px solid var(--accent) }
