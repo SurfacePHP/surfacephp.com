@@ -7,6 +7,9 @@
     "publish:worker": "npx --yes wrangler@4.173.1 deploy",
     "deploy": "npm run build && npm run publish:worker"
   },
+  "overrides": {
+    "vite": "6.4.6"
+  },
   "dependencies": {
     "@lucide/vue": "^1.92.0",
     "vitepress": "^1.6.4",

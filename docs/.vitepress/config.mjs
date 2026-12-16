@@ -1,5 +1,6 @@
 import { defineConfig } from 'vitepress'
-import { copyFileSync, readFileSync } from 'node:fs'
+import { createHash } from 'node:crypto'
+import { copyFileSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 
 const repo = 'https://github.com/SurfacePHP/surface'
@@ -27,6 +28,22 @@ export default defineConfig({
   appearance: true,
   cleanUrls: true,
   buildEnd({ outDir }) {
+    // VitePress embeds its theme, platform and build-specific page map in every page.
+    const index = readFileSync(join(outDir, 'index.html'), 'utf8')
+    const hashes = []
+    for (const [, attributes, body] of index.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) {
+      if (!/id="check-(dark-mode|mac-os)"/.test(attributes) && !body.startsWith('window.__VP_HASH_MAP__=')) continue
+      hashes.push(`'sha256-${createHash('sha256').update(body).digest('base64')}'`)
+    }
+    if (hashes.length !== 3) throw new Error('Review VitePress inline scripts before publishing')
+    const policy = [
+      "default-src 'self'", "base-uri 'none'", "object-src 'none'", "frame-ancestors 'none'",
+      "form-action 'self'", `script-src 'self' ${hashes.join(' ')}`, "style-src 'self' 'unsafe-inline'",
+      "img-src 'self' data: https://github.com https://avatars.githubusercontent.com",
+      "font-src 'self' data:", "worker-src 'self' blob:"
+    ].join('; ')
+    const headers = readFileSync(new URL('../public/_headers', import.meta.url), 'utf8')
+    writeFileSync(join(outDir, '_headers'), headers.replace('/*\n', `/*\n  Content-Security-Policy: ${policy}\n`))
     copyFileSync(new URL('../../installer/install.sh', import.meta.url), join(outDir, 'install'))
   },
   transformPageData(page) {
