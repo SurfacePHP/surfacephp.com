@@ -1,6 +1,6 @@
 import { defineConfig } from 'vitepress'
 import { createHash } from 'node:crypto'
-import { copyFileSync, readFileSync, writeFileSync } from 'node:fs'
+import { copyFileSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 
 const repo = 'https://github.com/SurfacePHP/surface'
@@ -36,12 +36,27 @@ export default defineConfig({
       hashes.push(`'sha256-${createHash('sha256').update(body).digest('base64')}'`)
     }
     if (hashes.length !== 3) throw new Error('Review VitePress inline scripts before publishing')
+    const styles = new Set()
+    for (const file of readdirSync(outDir, { recursive: true })) {
+      if (!file.endsWith('.html')) continue
+      const html = readFileSync(join(outDir, file), 'utf8')
+      for (const [, style] of html.matchAll(/\sstyle="([^"]*)"/g)) {
+        if (style && !/^(?:position:relative;|--vp-vh:0px;|width:\d+(?:\.\d+)?%;|(?:--shiki-(?:light|dark)(?:-font-style)?:(?:#[\da-fA-F]{6}|italic);)+)$/.test(style)) {
+          throw new Error(`Review inline style on ${file}: ${style}`)
+        }
+        styles.add(`'sha256-${createHash('sha256').update(style).digest('base64')}'`)
+      }
+    }
     const policy = [
       "default-src 'self'", "base-uri 'none'", "object-src 'none'", "frame-ancestors 'none'",
-      "form-action 'self'", `script-src 'self' ${hashes.join(' ')}`, "style-src 'self' 'unsafe-inline'",
+      "form-action 'self'", `script-src 'self' ${hashes.join(' ')}`,
+      // VueUse temporarily disables transitions when switching color mode.
+      "style-src 'self' 'sha256-skqujXORqzxt1aE0NNXxujEanPTX6raoqSscTV/Ww/Y='",
+      `style-src-attr 'unsafe-hashes' ${[...styles].sort().join(' ')}`,
       "img-src 'self' data: https://github.com https://avatars.githubusercontent.com",
       "font-src 'self' data:", "worker-src 'self' blob:"
     ].join('; ')
+    if (policy.length > 1950) throw new Error('CSP exceeds Cloudflare header line budget')
     const headers = readFileSync(new URL('../public/_headers', import.meta.url), 'utf8')
     writeFileSync(join(outDir, '_headers'), headers.replace('/*\n', `/*\n  Content-Security-Policy: ${policy}\n`))
     copyFileSync(new URL('../../installer/install.sh', import.meta.url), join(outDir, 'install'))

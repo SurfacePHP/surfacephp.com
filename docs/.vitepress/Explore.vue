@@ -1,9 +1,12 @@
 <script setup>
-import { ref } from 'vue'
+import { onMounted, ref } from 'vue'
 import { ArrowUpRight, Camera, ScanLine, Bell, MapPin, ChartColumn, Fingerprint, CalendarDays, Terminal, Bluetooth, Monitor } from '@lucide/vue'
 import mark from '../../resources/branding/mark.svg'
 
 const gain = ref(68)
+// Apply variable animation styles via Vue's CSSOM bindings after hydration.
+const mounted = ref(false)
+onMounted(() => { mounted.value = true })
 const plugins = [
   ['camera', 'Camera', Camera], ['qr-scanner', 'QR Scanner', ScanLine],
   ['notifications', 'Notifications', Bell], ['native-maps', 'Maps', MapPin],
@@ -25,7 +28,7 @@ const levels = Array.from({ length: 55 }, (_, i) =>
         <div class="visual">
           <div class="wave">
             <div class="bars" aria-hidden="true">
-              <i v-for="(level, i) in levels" :key="i" :style="{ height: `${4 + level * gain}%`, animationDelay: `${-i * 83}ms` }"></i>
+              <i v-for="(level, i) in levels" :key="i" :style="mounted ? { height: `${4 + level * gain}%`, animationDelay: `${-i * 83}ms` } : undefined"></i>
             </div>
             <label>Gain <input type="range" v-model.number="gain"><output>{{ gain }}%</output></label>
           </div>
@@ -50,7 +53,7 @@ const levels = Array.from({ length: 55 }, (_, i) =>
         <p>Pick a package to see its PHP API and installation command.</p>
         <div class="visual">
           <div class="icons">
-            <a v-for="([slug, name, icon], index) in plugins" :key="slug" :href="`/plugins/${slug}`" :aria-label="name" :title="name" :style="{ '--delay': `${index * 800 - 7200}ms` }">
+            <a v-for="([slug, name, icon], index) in plugins" :key="slug" :href="`/plugins/${slug}`" :aria-label="name" :title="name" :style="mounted ? { '--delay': `${index * 800 - 7200}ms` } : undefined">
               <component :is="icon" :size="25" :stroke-width="1.6" />
             </a>
           </div>
