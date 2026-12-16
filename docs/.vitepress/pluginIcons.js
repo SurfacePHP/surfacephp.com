@@ -2,10 +2,11 @@ import {
   Clock, Fingerprint, Bluetooth, CalendarDays, Camera, ChartColumn, Clipboard,
   Contact, Smartphone, SquareCode, Smile, Files, Download, Vibrate, Locate,
   MapPin, Wifi, Nfc, Bell, KeyRound, Images, Send, ScanLine, FileText, Crop,
-  LockKeyhole, Share2, Zap, Mic, Highlighter, Terminal, Volume2, Sigma
+  LockKeyhole, Share2, Zap, Mic, Highlighter, Terminal, Volume2, Sigma, Megaphone
 } from '@lucide/vue'
 
 export const icons = {
+  admob: Megaphone,
   'background-tasks': Clock, biometrics: Fingerprint, ble: Bluetooth,
   calendar: CalendarDays, camera: Camera, charts: ChartColumn, clipboard: Clipboard,
   contacts: Contact, device: Smartphone, editor: SquareCode, 'emoji-picker': Smile,

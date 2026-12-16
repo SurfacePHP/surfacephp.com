@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs'
 const read = path => readFileSync(new URL(`../../${path}`, import.meta.url), 'utf8')
 const groups = {
   'Device': 'background-tasks ble device force-update haptics network nfc permissions shortcuts',
-  'Media': 'camera photos qr-scanner screenshots speech text-to-speech',
+  'Media': 'admob camera photos qr-scanner screenshots speech text-to-speech',
   'Interface': 'charts editor emoji-picker math rich-editor syntax-highlight terminal',
   'Data': 'calendar clipboard contacts files location native-maps',
   'Security': 'biometrics secure-storage',
@@ -12,7 +12,9 @@ const groups = {
 
 export function plugins() {
   const { repositories } = JSON.parse(read('apps/surface-go/composer.json'))
-  return Object.entries(repositories[0].options.versions).map(([name, version]) => {
+  // Published packages that require a custom app build are not bundled in Surface Go.
+  const standalone = { 'surfacephp/admob': '0.2.0' }
+  return Object.entries({ ...standalone, ...repositories[0].options.versions }).map(([name, version]) => {
     const slug = name.split('/')[1]
     const source = read(`plugins/${slug}/README.md`)
     const title = source.match(/alt="SurfacePHP (.*?)"/)?.[1]

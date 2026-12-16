@@ -33,6 +33,7 @@ and never simulates success.
 
 | Plugin | Android | Linux | Windows | macOS | iOS/iPadOS | tvOS |
 | --- | --- | --- | --- | --- | --- | --- |
+| [AdMob](/plugins/admob) | Banner, interstitial and rewarded verified on emulator | Unavailable | Unavailable | Unavailable | All three formats verified in iOS Simulator | Unavailable |
 | Device | Verified | Verified | Verified | Source | Source | Source |
 | QR Scanner | QR and barcodes (ZXing) | Unavailable | Unavailable | Unavailable | AVFoundation (unverified) | Unavailable |
 | Clipboard | Implemented | Wayland/X11 | Read/write verified; RDP clipboard contention observed | NSPasteboard | UIKit | Unavailable |

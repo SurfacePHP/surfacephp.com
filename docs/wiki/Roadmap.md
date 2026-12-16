@@ -2,10 +2,9 @@
 
 ## Release scope through 1.0
 
-Freeze the official catalog at **33 packages**: 23 native plugins and 10 NSH
-feature packages. Finish existing APIs, platform implementations, packaging,
-documentation and tests before adding more plugins. Additional packages are
-post-1.0 work. Development builds and published artifacts have different coverage.
+Keep the Surface Go bundle at **33 packages**: 23 native plugins and 10 NSH
+feature packages. The [plugin catalog](/catalog) also lists standalone packages
+such as [AdMob](/plugins/admob), which require a separate app build.
 
 ## Development branch
 
