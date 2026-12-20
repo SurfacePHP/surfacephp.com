@@ -3,7 +3,7 @@ import { ref } from 'vue'
 import { Heart, ArrowUpRight } from '@lucide/vue'
 import InstallCommand from './InstallCommand.vue'
 import Explore from './Explore.vue'
-import layeron from '../../resources/branding/layeron-black.svg'
+import Sponsors from './Sponsors.vue'
 import { data as stats } from './stats.data.js'
 
 const { contributors } = stats
@@ -59,7 +59,7 @@ const done = ref(tasks.slice(0, 2))
         </div>
         <div>
           <h2>Sponsors</h2>
-          <a class="funding" href="https://layeron.dev"><img :src="layeron" width="46" height="46" alt="">Layeron</a>
+          <Sponsors class="funding" />
           <a class="join" href="https://opencollective.com/surfacephp/donate"><Heart :size="17" /> Become a sponsor</a>
         </div>
       </section>
@@ -78,7 +78,6 @@ const done = ref(tasks.slice(0, 2))
 .people { flex-wrap: wrap }
 .people img { border-radius: 50% }
 .funding { font-size: 26px; letter-spacing: -.05em; font-weight: 600 }
-.dark .funding img { filter: invert(1) }
 .join { margin-top: auto; border-radius: 8px; padding: 10px 16px; font-size: 15px; background: var(--vp-c-brand-soft); color: var(--accent) }
 .join:hover { background: var(--accent); color: var(--paper) }
 @media(max-width: 650px) {

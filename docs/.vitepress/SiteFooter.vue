@@ -1,6 +1,6 @@
 <script setup>
 import logo from '../../resources/branding/mark.svg'
-import layeron from '../../resources/branding/layeron-black.svg'
+import Sponsors from './Sponsors.vue'
 
 const repo = 'https://github.com/SurfacePHP/surface'
 </script>
@@ -10,7 +10,8 @@ const repo = 'https://github.com/SurfacePHP/surface'
     <div class="columns">
       <div class="identity">
         <a class="brand" href="/"><img :src="logo" alt="">SurfacePHP</a>
-        <a class="sponsor" href="https://layeron.dev">Funded by <img :src="layeron" alt=""><strong>Layeron</strong></a>
+        <span>Funded by</span>
+        <Sponsors />
       </div>
       <div>
         <strong>Build</strong>
@@ -51,9 +52,7 @@ footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 14px
 .columns > div { display: flex; flex-direction: column; align-items: start; gap: 10px }
 .brand, strong { color: var(--ink) }
 .columns > div > strong { margin-bottom: 8px; font-weight: 600 }
-.sponsor, .base { display: flex; align-items: center }
-.sponsor img { width: 24px; margin: 0 4px 0 8px }
-.dark .sponsor img { filter: invert(1) }
+.base { display: flex; align-items: center }
 .base { border-top: 1px solid var(--line); padding-block: 24px; gap: 24px; font-size: 13px; flex-wrap: wrap }
 .base a:last-child { margin-left: auto }
 @media (max-width: 820px) {
