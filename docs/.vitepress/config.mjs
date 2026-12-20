@@ -71,8 +71,9 @@ export default defineConfig({
     const title = `${pageData.title} | SurfacePHP`
     const description = pageData.description || siteData.description
     const go = pageData.relativePath === 'go.md'
-    const image = `${origin}/${go ? 'surface-go' : 'surfacephp'}-og.png`
-    const alt = go ? 'Surface Go — Live preview of a PHP app on Android.' :
+    const studio = pageData.relativePath === 'studio.md'
+    const image = `${origin}/${studio ? 'studio' : go ? 'surface-go' : 'surfacephp'}-og.png`
+    const alt = studio ? 'Surface Studio, the local dashboard for SurfacePHP.' : go ? 'Surface Go — Live preview of a PHP app on Android.' :
       'SurfacePHP — Take PHP beyond the browser. Desktop and mobile views of a task list.'
     const tags = {
       'og:type': 'website', 'og:site_name': 'SurfacePHP', 'og:url': url,

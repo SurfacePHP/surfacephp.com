@@ -3,7 +3,7 @@ import logo from '../../resources/branding/mark.svg'
 import './home.css'
 import { useData } from 'vitepress'
 import { VPNavBarSearch } from 'vitepress/theme'
-const { isDark } = useData()
+const { isDark, page } = useData()
 </script>
 
 <template>
@@ -13,6 +13,7 @@ const { isDark } = useData()
     <nav aria-label="Main">
       <a href="/wiki/Home">Docs</a>
       <a href="/catalog">Plugins</a>
+      <a href="/studio" :aria-current="page.relativePath === 'studio.md' ? 'page' : undefined">Studio</a>
       <a href="/go">Surface Go</a>
       <a href="https://github.com/SurfacePHP/surface">GitHub ↗︎</a>
     </nav>

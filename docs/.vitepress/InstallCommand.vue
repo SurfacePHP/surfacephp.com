@@ -2,7 +2,7 @@
 import { onUnmounted, ref, useId } from 'vue'
 import { Check, Copy } from '@lucide/vue'
 
-const props = defineProps({ method: String, command: String })
+const props = defineProps({ method: String, command: String, label: String })
 const id = useId()
 const code = ref(null)
 const feedback = ref('')
@@ -31,7 +31,7 @@ onUnmounted(() => clearTimeout(timer))
   <div class="install">
     <code ref="code" :id="id" @command="copy">{{ command }}</code>
     <button type="button" command="--copy" :commandfor="id" @click="fallback"
-      :aria-label="`Copy ${method} install command`" :title="`Copy ${method} install command`">
+      :aria-label="label || `Copy ${method} install command`" :title="label || `Copy ${method} install command`">
       <Check v-if="feedback === 'Copied!'" aria-hidden="true" :size="17" />
       <Copy v-else aria-hidden="true" :size="17" />
     </button>

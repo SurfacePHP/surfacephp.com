@@ -15,6 +15,7 @@ const repo = 'https://github.com/SurfacePHP/surface'
       <div>
         <strong>Build</strong>
         <a href="/wiki/Getting-Started">Getting started</a>
+        <a href="/studio">Surface Studio</a>
         <a href="/wiki/Native-API">Native API</a>
         <a href="/wiki/Hybrid">Web & Hybrid</a>
         <a href="/go">Surface Go</a>
