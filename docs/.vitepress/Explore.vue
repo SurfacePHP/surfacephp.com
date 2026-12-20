@@ -19,7 +19,7 @@ const levels = Array.from({ length: 55 }, (_, i) =>
 </script>
 
 <template>
-  <section class="explore">
+  <section class="explore" id="explore">
     <h2>Explore the SDK</h2>
     <div class="tiles">
       <article class="wide">
@@ -59,6 +59,20 @@ const levels = Array.from({ length: 55 }, (_, i) =>
           </div>
         </div>
       </article>
+      <article class="wide product" id="studio-preview">
+        <h3><a href="/studio">Surface Studio <ArrowUpRight /></a></h3>
+        <p>Manage projects and run builds locally or on GitHub Actions.</p>
+        <div class="visual preview">
+          <img src="/studio/Overview.webp" alt="Surface Studio project overview" loading="lazy">
+        </div>
+      </article>
+      <article class="product">
+        <h3><a href="/dev-client">Dev Client <ArrowUpRight /></a></h3>
+        <p>See PHP changes as you save on Android or in the iOS Simulator.</p>
+        <div class="visual preview client-shot">
+          <img src="/dev-client.webp" alt="Dev Client pairing by QR code or server address" loading="lazy">
+        </div>
+      </article>
     </div>
   </section>
 </template>
@@ -68,6 +82,16 @@ const levels = Array.from({ length: 55 }, (_, i) =>
 .tiles { margin-top: 34px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 20px }
 article { grid-column: span 5; display: flex; flex-direction: column; border-radius: 20px; border: 1px solid var(--line); background: var(--vp-c-bg-alt); position: relative; padding: clamp(20px, 2.6vw, 38px); overflow: hidden }
 .wide { grid-column: span 7 }
+#studio-preview { scroll-margin-top: 100px }
+.product { padding-bottom: 0 }
+.visual.preview { align-items: start; min-height: 224px; mask-image: none; padding-top: 8px }
+.preview img { position: absolute; width: 100%; border-radius: 12px 12px 0 0; border: 1px solid var(--line) }
+.preview { position: relative; overflow: hidden }
+.client-shot img { width: min(100%, 260px); border: 5px solid #283139; border-radius: 26px 26px 0 0 }
+@media (prefers-reduced-motion: no-preference) {
+  .preview img { transition: transform .25s ease-out }
+  .product:is(:hover, :focus-within) img { transform: translateY(-6px) }
+}
 h3 a { display: flex; justify-content: space-between; align-items: center; font-size: 26px; font-weight: 550; letter-spacing: -.05em }
 h3 a::after { content: ""; position: absolute; inset: 0 }
 h3 svg { color: var(--accent) }
