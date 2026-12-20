@@ -1,6 +1,6 @@
 # CLI commands
 
-This reference follows `surface --help` from Linux SDK 0.4.0. Run it locally
+Run `surface --help` locally
 to check which targets your launcher supports. In the examples, `hello` is a
 project directory; use `.` when already inside it.
 
@@ -32,6 +32,23 @@ single session. `check` is a [headless smoke test](/guide/testing).
 `--nsh-api` prints the installed runtime catalog, independent of your project.
 On Linux, `--disable-gpu` selects software rendering for native `run` or `build`.
 
+## Surface Studio
+
+| Command | Result |
+| --- | --- |
+| `surface studio` | Start the local dashboard and open it in your browser |
+| `surface studio --no-open` | Start the server without opening a browser |
+
+Use an [SDK with Studio](/studio#install). See [Surface Studio](/wiki/Surface-Studio)
+to import a project, follow a build or configure MCP.
+
+## Development builds
+
+With a [compatible SDK](/wiki/Dev-Client), run `surface build --dev . --platform android`
+on Linux or `surface build --dev . --platform ios` on macOS. Install the
+result on your test device or simulator. `surface dev .` starts the same
+preview server as `surface go .`.
+
 ## Preview or deploy to Android
 
 | Command | Where PHP runs |
@@ -58,8 +75,8 @@ The first command produces a Linux directory. Use `--format` to choose a
 | Command | Purpose |
 | --- | --- |
 | `surface --version` | Print the active version |
-| `surface update --check` | Check for a release without installing |
-| `surface update` | Install an available update |
-| `surface update --rollback` | Restore the previous SDK when available |
+| `surface upgrade --check` | Check for a release without installing |
+| `surface upgrade` | Update the standalone SDK and bundled Studio |
+| `surface upgrade --rollback` | Restore the previous SDK when available |
 
 After an update, rerun `surface check` before rebuilding a distributable.

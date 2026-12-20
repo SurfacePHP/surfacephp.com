@@ -11,6 +11,20 @@ Try `~/.local/bin/surface --version` on Linux or macOS. If it works, add
 `Get-Command surface -All` and check the extracted launcher's directory.
 For Composer installations, use `composer global config bin-dir --absolute`.
 
+## Studio does not open
+
+If `surface studio` is unknown, check `surface --version` and the launcher
+path. Download the [SDK with Studio](/studio#install) and run its launcher
+from the extracted folder. A global Composer command may point elsewhere.
+
+If the server starts but the browser stays closed, open
+[127.0.0.1:8731](http://127.0.0.1:8731/). Closing the tab leaves the server
+running. Stop it with **Ctrl+C** in the original terminal before restarting.
+
+If a build stays queued, stop any active **Run locally** or **Surface Go**
+task. For remote builds, check that the workflow exists on both the default
+and selected branches. See [GitHub Actions setup](/wiki/Surface-Studio#build-on-github-actions).
+
 ## PHP cannot load a class
 
 - **`Surface\App`**: run `surface run .` from the project, not `php app.php`.

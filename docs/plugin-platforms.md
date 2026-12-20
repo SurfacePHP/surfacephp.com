@@ -1,5 +1,19 @@
 # Plugin platform support
 
+<script setup>
+import PlatformMatrix from './.vitepress/PlatformMatrix.vue'
+</script>
+
+Select a platform to filter the catalog or a plugin to read its requirements.
+**Yes** means a published package has an implementation for at least one
+operation. **Dev** marks a target of an unreleased package. A dash means
+support is unavailable or undocumented. iOS includes iPadOS where supported.
+Hardware, OS versions and service providers can limit individual operations.
+
+<PlatformMatrix />
+
+## Operation details
+
 Check the operation you need before choosing a package. **Verified** means it
 was exercised on that target. **Source** indicates an implementation exists,
 not that it was tested on a physical device. For install commands and examples
@@ -49,7 +63,7 @@ and never simulates success.
 | Permissions | Declared permissions | Unavailable | Pending | OS-specific | Camera, microphone, contacts, notifications | Unavailable |
 
 Additional mobile packages (development builds). The table describes Android
-API 33+ behavior. See the [iOS backend matrix](../platform/apple/plugins/README.md)
+API 33+ behavior. See the [iOS backend matrix](https://github.com/SurfacePHP/surface/blob/main/platform/apple/plugins/README.md)
 for differences including Bluetooth identifiers, background scheduling,
 NFC entitlements, dynamic shortcuts and screenshot protection.
 

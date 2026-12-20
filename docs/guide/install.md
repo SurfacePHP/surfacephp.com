@@ -6,11 +6,15 @@ compiler to run the starter app from a prebuilt SDK.
 
 ## Choose a build
 
-| Host | Archive for SDK 0.4.0 | Launcher |
+For the local dashboard, [download the SDK with Studio](/studio#install)
+and follow the [Studio guide](/wiki/Surface-Studio). While Studio is in
+preview, the stable SDK and default shell installer may not include it.
+
+| Host | Latest stable SDK | Launcher |
 | --- | --- | --- |
-| Linux x86-64 | [Linux x64](https://github.com/SurfacePHP/surface/releases/download/v0.4.0/surface-sdk-linux-x64.zip) | `./surface` |
-| Apple silicon | [macOS ARM64](https://github.com/SurfacePHP/surface/releases/download/v0.4.0/surface-sdk-macos-arm64.zip) | `./surface` |
-| Windows x86-64 | [Windows x64](https://github.com/SurfacePHP/surface/releases/download/v0.4.0/surface-sdk-windows-x64.zip) | `.\surface.cmd` |
+| Linux x86-64 | [Linux x64](https://github.com/SurfacePHP/surface/releases/latest/download/surface-sdk-linux-x64.zip) | `./surface` |
+| Apple silicon | [macOS ARM64](https://github.com/SurfacePHP/surface/releases/latest/download/surface-sdk-macos-arm64.zip) | `./surface` |
+| Windows x86-64 | [Windows x64](https://github.com/SurfacePHP/surface/releases/latest/download/surface-sdk-windows-x64.zip) | `.\surface.cmd` |
 
 These targets describe the computer running the CLI. To preview on an
 Android device, install [Surface Go](/go) on the phone as well.
@@ -55,15 +59,19 @@ surface --version
 surface --help
 ```
 
-The first command prints a line such as `SurfacePHP 0.4.0`. The second lists
+The first command prints the active SDK version. The second lists
 what your platform supports. If the version differs from the one you just
 installed, check `type -a surface` or `Get-Command surface -All` for another launcher.
 
 ## Upgrade or roll back
 
-Run `surface update --check` to inspect the release channel. For a standalone
-SDK, `surface update` installs a newer build; `surface update --rollback`
-restores the previous SDK if one is available. These operations do not roll
-back changes to your project's `composer.lock`.
+Stop Studio with **Ctrl+C** first. For a standalone SDK, run
+`surface upgrade --check` to inspect the release channel. `surface upgrade`
+updates the SDK and bundled Studio together. `surface upgrade --rollback`
+restores the previous installation if available. Project files and Studio
+data stay in place.
+
+For Linux packages, use your package manager or install the newer package.
+For AppImage, replace the executable with the new download.
 
 Continue to [your first app](/wiki/Getting-Started).

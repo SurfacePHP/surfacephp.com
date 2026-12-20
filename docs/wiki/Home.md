@@ -1,5 +1,5 @@
 ---
-title: SurfacePHP documentation
+title: Overview
 description: Choose native PHP components, wrap a website, or combine both. Learn to test, preview and package your app.
 ---
 
@@ -14,9 +14,11 @@ templates and JavaScript.
 | I want to… | Start here |
 | --- | --- |
 | Build a new interface in PHP | [Run your first app](./Getting-Started.md) |
+| Run projects and manage builds in a local dashboard | [Open Surface Studio](./Surface-Studio.md) |
 | Package Laravel, Symfony or plain PHP | [Wrap a website](/guide/web) |
 | Mix a native shell with web screens | [Create a Hybrid project](./Hybrid.md) |
 | Try a project on an Android phone | [Pair Surface Go](./Surface-Go.md) |
+| Preview your own native plugins on mobile | [Pair Surface Dev Client](./Dev-Client.md#pair-your-device) |
 | Access the camera, clipboard or device | [Install a plugin](/guide/plugins) |
 
 ## How a native app works

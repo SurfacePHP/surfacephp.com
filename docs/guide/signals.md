@@ -38,7 +38,7 @@ tree is being built. Wrap an explicit argument in `fn () => …` instead.
 | Checkbox | `bool` | `$enabled->set(...)` |
 | Slider | `int` or `float` | `fn ($n) => $volume->set(round($n))` |
 
-The default slider and progress range is 0–100. When changing the range,
+The default slider and progress range is 0-100. When changing the range,
 set `min` and `max` on **both** nodes and choose a valid initial value.
 
 ## State across edits

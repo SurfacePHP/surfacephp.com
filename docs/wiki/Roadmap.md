@@ -25,7 +25,7 @@ The SDK already includes Native Mode, Web Mode, Surface Go and the official plug
 
 The [SDK](https://github.com/SurfacePHP/surface), [Surface Go](https://github.com/SurfacePHP/go) and plugins are public and versioned independently.
 
-## 0.1.1 — Initial installable preview
+## 0.1.1 - Initial installable preview
 
 - [x] Publish private Linux SDK archive, installer manifest and release index.
 - [x] Build private Linux, Windows and macOS SDK artifacts with installer manifests in GitHub Actions ([desktop CI](https://github.com/SurfacePHP/surface/actions/runs/48238711730), [Apple CI](https://github.com/SurfacePHP/surface/actions/runs/48234215737)).
@@ -36,7 +36,7 @@ The [SDK](https://github.com/SurfacePHP/surface), [Surface Go](https://github.co
 
 **Gate:** an invited developer can install the SDK, create an app and preview it on Android using published artifacts.
 
-## 0.3.0 — Core, PHP, Web and Hybrid
+## 0.3.0 - Core, PHP, Web and Hybrid
 
 ### Platform verification
 
@@ -74,7 +74,7 @@ The [SDK](https://github.com/SurfacePHP/surface), [Surface Go](https://github.co
 
 **Gate:** existing PHP products can be packaged with native capabilities and hybrid navigation using documented APIs.
 
-## 0.4.0 — Mobile developer experience
+## 0.4.0 - Mobile developer experience
 
 - [x] Verify Linux Web Mode session restoration, CSRF, Livewire and Symfony UX Live Components, multipart uploads and CSV/PDF downloads.
 - [x] Exercise Laravel Livewire and Symfony UX in Android x86_64 WebView, including persistent login and CSV/PDF exports.
@@ -98,7 +98,7 @@ The [SDK](https://github.com/SurfacePHP/surface), [Surface Go](https://github.co
 
 **Gate:** developers can use the same PHP preview workflow on supported Android and iOS devices, without rebuilding the client for ordinary PHP edits.
 
-## 0.8.0 — Private beta
+## 0.8.0 - Private beta
 
 [Local acceptance record and open checks for all 33 plugins](../private-beta-audit.md)
 
@@ -111,7 +111,7 @@ The [SDK](https://github.com/SurfacePHP/surface), [Surface Go](https://github.co
 
 **Gate:** invited developers can build, preview, package and update a sample app using the documented workflow.
 
-## 0.9.0 — Public beta
+## 0.9.0 - Public beta
 
 - [ ] Publish repositories, documentation, SDK downloads and versioned Composer packages.
 - [ ] Complete security review and cross-platform regression testing.
@@ -121,7 +121,7 @@ The [SDK](https://github.com/SurfacePHP/surface), [Surface Go](https://github.co
 
 **Gate:** external developers can install and evaluate the beta through the normal distribution channels, with no unresolved release-blocking defects.
 
-## 1.0.0 — Stable
+## 1.0.0 - Stable
 
 - [ ] Finalize PHP API, CLI, native protocol and plugin compatibility guarantees.
 - [ ] Validate signed production packaging and distribution on supported targets.

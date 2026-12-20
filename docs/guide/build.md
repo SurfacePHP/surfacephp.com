@@ -1,5 +1,9 @@
 # Build & distribute
 
+For a graphical workflow, [build a ZIP locally](/wiki/Surface-Studio#build-a-desktop-zip)
+or [build for another OS on GitHub Actions](/wiki/Surface-Studio#build-on-github-actions)
+from Surface Studio.
+
 The commands below use the Linux x64 SDK. Start in the directory containing
 the [counter project](/wiki/Getting-Started). Install any locked Composer
 dependencies in the app before packaging it.

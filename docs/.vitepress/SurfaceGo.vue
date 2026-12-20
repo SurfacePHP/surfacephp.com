@@ -1,9 +1,10 @@
 <script setup>
 import { ref } from 'vue'
-import { Download, ArrowRight, ScanLine, Terminal, RefreshCw } from '@lucide/vue'
+import { Download, ScanLine, Terminal, RefreshCw } from '@lucide/vue'
 import mark from '../../resources/branding/mark.svg'
+import ProductTitle from './ProductTitle.vue'
+import { data as downloads } from './go.data.js'
 
-const release = 'https://github.com/SurfacePHP/go/releases/download/v0.3.0/'
 const message = ref('Hello, PHP!')
 const usb = ref(true)
 </script>
@@ -13,14 +14,14 @@ const usb = ref(true)
     <main>
       <section class="hero">
         <div>
-          <div class="wordmark"><img :src="mark" alt="">Surface <span>Go</span></div>
-          <h1>Save on desktop.<br><em>See it on Android.</em></h1>
-          <p>Preview a native PHP app on your phone as you edit. Pair once and see changes without rebuilding the APK.</p>
+          <ProductTitle name="Go" />
+          <h1>Save on desktop.<br><em>See it on mobile.</em></h1>
+          <p>Preview your PHP app on Android or in the iOS Simulator. Pair once and see changes as you edit.</p>
           <div class="actions">
-            <a class="start" :href="release + 'surface-go-0.3.0.apk'"><Download :size="18" /> Download APK</a>
-            <a href="#pair">Pair a device <ArrowRight :size="18" /></a>
+            <a class="start" :href="downloads.android"><Download :size="18" /> Android APK</a>
+            <a :href="downloads.ios"><Download :size="18" /> iOS Simulator ZIP</a>
           </div>
-          <a class="releases" href="https://github.com/SurfacePHP/go/releases">v0.3.0 · All releases and checksums ↗︎</a>
+          <a class="releases" href="https://github.com/SurfacePHP/go/releases">All releases and checksums ↗︎</a>
         </div>
         <div class="preview">
           <div class="device" aria-hidden="true">
@@ -28,8 +29,8 @@ const usb = ref(true)
             <strong>{{ message }}</strong>
           </div>
           <div class="editor">
-            <label for="greeting">Try live reload · Edit the text</label>
-            <div>new Text('title', '<input id="greeting" v-model="message" maxlength="22" spellcheck="false">')</div>
+            <label for="greeting">app.php</label>
+            <div>new Text('title', '<input id="greeting" aria-label="Greeting" v-model="message" maxlength="22" spellcheck="false">')</div>
           </div>
         </div>
       </section>
@@ -58,6 +59,7 @@ const usb = ref(true)
             <h3>Edit and save</h3>
             <p>PHP runs on your computer. Your phone renders the native interface and sends taps back to PHP. Compatible signal values survive a reload.</p>
             <a href="/catalog">Browse plugins →</a>
+            <p>Need a native plugin outside Surface Go? <a href="/dev-client">Use Dev Client →</a></p>
           </article>
         </div>
       </section>
@@ -67,11 +69,8 @@ const usb = ref(true)
 
 <style scoped>
 .hero { display: grid; grid-template-columns: 1fr 1fr; gap: 4vw; align-items: center; padding-block: clamp(48px, 6vw, 90px) }
-.wordmark, .actions, .actions a { display: flex; align-items: center; gap: 7px }
-.wordmark { font-size: 24px; font-weight: 650; letter-spacing: -.06em; margin-bottom: 30px }
-.wordmark img { width: 34px }
-.dark .wordmark img { filter: invert(1) }
-.wordmark span, article a, article svg, .actions a:last-child:hover { color: var(--accent) }
+.actions, .actions a { display: flex; align-items: center; gap: 7px }
+article a, article svg, .actions a:last-child:hover { color: var(--accent) }
 .hero h1 { font-size: clamp(45px, 5.25vw, 76px); line-height: 1.07 }
 p { color: var(--muted); line-height: 1.6; margin: 16px 0 22px; text-wrap: pretty }
 .hero p { font-size: 19px; max-width: 42ch }

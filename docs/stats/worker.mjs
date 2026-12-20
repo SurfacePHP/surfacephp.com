@@ -1,15 +1,23 @@
-import { githubStats, packagistStats } from './collect.mjs'
+import { githubStats, packagistStats, studioRelease } from './collect.mjs'
 
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url)
-    if (url.pathname !== '/api/stats' || request.method !== 'GET') {
+    const studio = url.pathname === '/api/studio'
+    if ((!studio && url.pathname !== '/api/stats') || request.method !== 'GET') {
       return env.ASSETS.fetch(request)
     }
-    const key = new Request(`${url.origin}/api/stats`)
+    const key = new Request(url.origin + url.pathname)
     const cached = await caches.default.match(key)
     if (cached) return cached
     try {
+      if (studio) {
+        const response = Response.json(await studioRelease(), {
+          headers: { 'Cache-Control': 'public, max-age=300' }
+        })
+        ctx.waitUntil(caches.default.put(key, response.clone()))
+        return response
+      }
       const [git, packages] = await Promise.allSettled([githubStats(), packagistStats()])
       const unavailable = [git, packages].filter(result => result.status === 'rejected')
       for (const failure of unavailable) console.error(failure.reason.message)
@@ -21,7 +29,7 @@ export default {
       return response
     } catch (error) {
       console.error(error.message)
-      return Response.json({ error: 'Stats unavailable' }, { status: 503 })
+      return Response.json({ error: studio ? 'Downloads unavailable' : 'Stats unavailable' }, { status: 503 })
     }
   }
 }

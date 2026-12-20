@@ -9,6 +9,26 @@ async function json(url) {
 }
 
 const github = 'https://api.github.com/repos/SurfacePHP'
+export function selectStudioRelease(rows) {
+  // Studio first shipped in SDK 0.6.0. Ignore older stable SDKs.
+  const candidates = rows.filter(row => {
+    const version = /^v(\d+)\.(\d+)\.\d+(?:-[\w.-]+)?$/.exec(row.tag_name)
+    return !row.draft && version && (+version[1] > 0 || +version[2] >= 6) &&
+      ['linux-x64', 'windows-x64', 'macos-arm64'].every(target =>
+        row.assets.some(asset => asset.name === `surface-sdk-${target}.zip`))
+  }).sort((a, b) => b.published_at.localeCompare(a.published_at))
+  const release = candidates.find(row => !row.prerelease) || candidates[0]
+  if (!release) throw new Error('No complete SDK release with Studio')
+  return {
+    tag: release.tag_name,
+    prerelease: release.prerelease,
+    files: release.assets.map(asset => asset.name).filter(name => /^[\w.-]+$/.test(name))
+  }
+}
+
+export async function studioRelease() {
+  return selectStudioRelease(await json(`${github}/surface/releases?per_page=100`))
+}
 const platforms = [
   ['Linux', /^surface-sdk-linux-.*\.zip$/],
   ['macOS', /^surface-sdk-macos-.*\.zip$/],

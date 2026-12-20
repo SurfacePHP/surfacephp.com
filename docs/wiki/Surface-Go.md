@@ -1,8 +1,16 @@
 # Surface Go
 
+Surface Go includes a fixed set of plugins. If your app needs its own
+native dependencies, permissions or app ID, use [Surface Dev Client](/dev-client).
+
 [Download Surface Go](/go) on an Android device. On your computer, install
 the [SDK](/guide/install) and open a [native project](/wiki/Getting-Started).
-Run the commands below **inside the project directory**.
+For iOS, download the [Simulator ZIP](/go), extract it and drag the `.app`
+onto a running Xcode simulator. Start `surface go .` on the Mac and enter
+`127.0.0.1:8765` and the printed token manually. The ZIP is for the simulator only.
+
+Use the [Surface Go panel in Studio](./Surface-Studio.md#run-your-first-project)
+or run the commands below **inside the project directory**.
 
 ## Pair over USB
 

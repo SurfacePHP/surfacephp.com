@@ -1,7 +1,7 @@
 ---
 layout: false
 title: Surface Go
-description: Preview native PHP apps on Android with Surface Go. Pair your phone, edit PHP and see changes without rebuilding the APK.
+description: Preview native PHP apps on Android or in the iOS Simulator with Surface Go.
 ---
 
 <script setup>

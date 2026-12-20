@@ -3,11 +3,14 @@ import { computed, nextTick, onMounted, ref, watch } from 'vue'
 import { ArrowUpRight, Check, Copy, Plus, Search, Puzzle, X } from '@lucide/vue'
 import PluginPublisher from './PluginPublisher.vue'
 import PluginBadges from './PluginBadges.vue'
+import PluginPlatforms from './PluginPlatforms.vue'
+import { platforms } from './platforms.js'
 import { data as packages } from './catalog.data.js'
 import { icons } from './pluginIcons.js'
 
 const categories = [...new Set(packages.map(item => item.category))].sort()
 const category = ref('')
+const selected = ref([])
 const search = ref('')
 const reverse = ref(false)
 const pageSize = 12
@@ -20,15 +23,18 @@ let timer
 onMounted(() => {
   const params = new URLSearchParams(location.search)
   search.value = params.get('q') || ''
+  selected.value = platforms.filter(os => params.getAll('platform').includes(os))
   if (categories.includes(params.get('category'))) category.value = params.get('category')
   reverse.value = params.get('sort') === 'desc'
   const requested = Number(params.get('page'))
   if (Number.isInteger(requested) && requested > 0) page.value = Math.min(requested, pageCount.value)
 })
 
-watch([search, category, reverse], () => { page.value = 1 }, { flush: 'sync' })
-watch([search, category, reverse, page], () => {
+watch([search, category, selected, reverse], () => { page.value = 1 }, { flush: 'sync' })
+watch([search, category, selected, reverse, page], () => {
   const url = new URL(location.href)
+  url.searchParams.delete('platform')
+  for (const os of selected.value) url.searchParams.append('platform', os)
   for (const [key, value] of Object.entries({ q: search.value, category: category.value, sort: reverse.value ? 'desc' : '' })) {
     if (value) url.searchParams.set(key, value)
     else url.searchParams.delete(key)
@@ -40,7 +46,8 @@ watch([search, category, reverse, page], () => {
 
 const matches = computed(() => {
   const query = search.value.trim().toLowerCase()
-  return packages.filter(item => `${item.name} ${item.title} ${item.description} ${item.category}`.toLowerCase().includes(query))
+  return packages.filter(item => selected.value.every(os => item.platforms.includes(os)) &&
+    `${item.name} ${item.title} ${item.description} ${item.category}`.toLowerCase().includes(query))
 })
 const results = computed(() => {
   const items = matches.value.filter(item => !category.value || item.category === category.value)
@@ -139,13 +146,19 @@ function submit(event) {
               <input aria-label="Search plugins" v-model="search" type="search" placeholder="Search plugins…">
             </div>
             <select v-model="reverse" aria-label="Sort plugins">
-              <option :value="false">Name A–Z</option>
-              <option :value="true">Name Z–A</option>
+              <option :value="false">Name A-Z</option>
+              <option :value="true">Name Z-A</option>
             </select>
           </div>
+          <fieldset class="platforms">
+            <legend>Platforms</legend>
+            <label v-for="os in platforms" :key="os">
+              <input v-model="selected" type="checkbox" name="platform" :value="os">{{ os }}
+            </label>
+          </fieldset>
           <div class="count">
             <span role="status">{{ results.length }} {{ results.length === 1 ? 'plugin' : 'plugins' }}<template v-if="pageCount > 1"> · Page {{ page }} of {{ pageCount }}</template></span>
-            <button v-if="search || category" @click="search = ''; category = ''">Reset filters</button>
+            <button v-if="search || category || selected.length" @click="search = ''; category = ''; selected = []">Reset filters</button>
           </div>
           <ul>
             <li v-for="item in visible" :key="item.slug">
@@ -157,9 +170,11 @@ function submit(event) {
                 <h2><a :href="`/plugins/${item.slug}`">{{ item.title }} <ArrowUpRight :size="18" /></a></h2>
                 <PluginPublisher :name="item.name" />
                 <p>{{ item.description }}</p>
+                <PluginPlatforms :targets="item.platforms" :preview="!item.version" />
                 <div class="meta">
                   <span>{{ item.category }}</span>
-                  <button :aria-label="`Copy install command for ${item.title}`" :title="`composer require ${item.name}`" @click="copy(item.name)">
+                  <span v-if="!item.version">Details →</span>
+                  <button v-else :aria-label="`Copy install command for ${item.title}`" :title="`composer require ${item.name}`" @click="copy(item.name)">
                     <Check v-if="copied === item.name" :size="15" /><Copy v-else :size="15" />
                     <span aria-live="polite">{{ copied === item.name ? 'Copied' : 'Install' }}</span>
                   </button>
@@ -223,7 +238,12 @@ aside { align-self: start; position: sticky; top: 24px; font-size: 15px }
 .query { position: relative }
 .query svg { position: absolute; top: 16px; left: 16px; color: var(--muted) }
 .query input { padding-left: 46px }
-.count { color: var(--muted); font-size: 14px; margin-block: 18px }
+.count { flex-wrap: wrap; gap: 8px 16px; color: var(--muted); font-size: 14px; margin-block: 18px }
+.platforms { display: flex; flex-wrap: wrap; gap: 8px; border: 0; margin: 18px 0 0; padding: 0; min-width: 0; font-size: 14px }
+.platforms legend { padding: 0; margin-bottom: 8px; font-weight: 550 }
+.platforms label { margin: 0; padding: 7px 12px; border: 1px solid var(--line); border-radius: 8px; display: flex; align-items: center; gap: 7px; cursor: pointer }
+.platforms label:hover, .platforms label:has(:checked) { border-color: var(--accent); color: var(--accent); background: var(--vp-c-brand-soft) }
+.platforms input { width: 15px; height: 15px; accent-color: var(--accent); appearance: auto; padding: 0; cursor: pointer }
 select { appearance: auto }
 form button { margin-top: 16px }
 ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 268px), 1fr)); gap: 18px }
@@ -233,7 +253,7 @@ article:has(a:is(:hover, :focus-visible)) { border-color: var(--accent) }
 .catalog h2 { font-size: 21px; line-height: 1.2; margin: 22px 0 6px; letter-spacing: -.045em }
 h2 a::after { content: ''; position: absolute; inset: 0 }
 article p { font-size: 15px; flex: 1; margin: 10px 0 22px }
-.meta { border-top: 1px solid var(--line); padding-top: 4px; font-size: 13px; color: var(--muted) }
+.meta { border-top: 1px solid var(--line); padding-top: 4px; min-height: 49px; font-size: 13px; color: var(--muted) }
 .meta button { position: relative; display: flex; align-items: center; gap: 6px; min-height: 44px; color: var(--ink) }
 article code { position: relative; user-select: all; overflow-wrap: anywhere }
 @media (max-width: 900px) {
@@ -244,5 +264,9 @@ article code { position: relative; user-select: all; overflow-wrap: anywhere }
   .categories button { width: auto; font-size: 14px; padding: 8px }
   .resources { gap: 18px; font-size: 14px; padding-top: 6px }
 }
-@media (max-width: 480px) { .filters { grid-template-columns: minmax(0, 1fr) 110px; font-size: 14px } }
+@media (max-width: 620px) {
+  .filters { grid-template-columns: minmax(0, 1fr) 116px; font-size: 14px }
+  .platforms { display: grid; grid-template-columns: repeat(3, 1fr); font-size: 13px; gap: 5px }
+  .platforms label { padding: 9px 5px; justify-content: center; gap: 4px }
+}
 </style>

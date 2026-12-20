@@ -2,6 +2,7 @@
 
 Build a desktop counter, change its behavior, and verify it without opening
 a window. These commands use the [installed CLI](/guide/install).
+You can also [run the counter in Surface Studio](./Surface-Studio.md#run-your-first-project).
 
 ## Create a native project
 

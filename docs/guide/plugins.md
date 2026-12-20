@@ -52,8 +52,13 @@ the render closure; every render would start it again.
 ## Ship the change
 
 Packaging reads installed Composer metadata to select native libraries.
+Select multiple platforms in the [catalog](/catalog) to find plugins targeting
+all of them. Check the [platform matrix](/plugin-platforms) for availability
+and limitations before installing.
+
 Rebuild after adding or removing a plugin. [Surface Go](/wiki/Surface-Go)
 includes a fixed set of native implementations; installing a PHP package
 cannot add a missing native library to an existing APK.
+For a custom set of native plugins, use [Surface Dev Client](/dev-client).
 
 Browse [all plugins](/catalog) or read the [plugin author guide](/plugins).

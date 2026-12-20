@@ -4,6 +4,13 @@ import './home.css'
 import { useData } from 'vitepress'
 import { VPNavBarSearch } from 'vitepress/theme'
 const { isDark, page } = useData()
+const links = [
+  ['Docs', '/wiki/Home', /^(wiki|guide|reference)\//],
+  ['Plugins', '/catalog', /^(catalog\.md|plugins[./]|plugin-platforms\.md)/],
+  ['Studio', '/studio', /^studio\.md$/],
+  ['Surface Go', '/go', /^go\.md$/],
+  ['Dev Client', '/dev-client', /^dev-client\.md$/]
+]
 </script>
 
 <template>
@@ -11,10 +18,8 @@ const { isDark, page } = useData()
     <a class="brand" href="/"><img :src="logo" alt="">SurfacePHP</a>
     <VPNavBarSearch />
     <nav aria-label="Main">
-      <a href="/wiki/Home">Docs</a>
-      <a href="/catalog">Plugins</a>
-      <a href="/studio" :aria-current="page.relativePath === 'studio.md' ? 'page' : undefined">Studio</a>
-      <a href="/go">Surface Go</a>
+      <a v-for="[name, href, match] in links" :key="href" :href="href"
+        :aria-current="match.test(page.relativePath) ? (page.relativePath === `${href.slice(1)}.md` ? 'page' : 'location') : undefined">{{ name }}</a>
       <a href="https://github.com/SurfacePHP/surface">GitHub ↗︎</a>
     </nav>
     <button class="theme" aria-label="Dark mode" :aria-pressed="isDark" @click="isDark = !isDark">

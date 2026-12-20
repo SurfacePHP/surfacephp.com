@@ -30,7 +30,7 @@ onMounted(() => {
       <Download :size="13" aria-hidden="true" />
       {{ downloads[name].toLocaleString('en-US') }}<span class="visually-hidden"> downloads on Packagist</span>
     </small>
-    <small>v{{ version }}</small>
+    <small>{{ version ? `v${version}` : 'In development' }}</small>
   </div>
 </template>
 

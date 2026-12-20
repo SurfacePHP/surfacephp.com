@@ -1,4 +1,6 @@
 import {
+  Bug, Link, ScanText, Flame, Radar, ShoppingBag, Activity, Film, Play,
+  RefreshCw, Key, Inbox, UserCheck, Database, CreditCard, PanelsTopLeft,
   Clock, Fingerprint, Bluetooth, CalendarDays, Camera, ChartColumn, Clipboard,
   Contact, Smartphone, SquareCode, Smile, Files, Download, Vibrate, Locate,
   MapPin, Wifi, Nfc, Bell, KeyRound, Images, Send, ScanLine, FileText, Crop,
@@ -6,6 +8,11 @@ import {
 } from '@lucide/vue'
 
 export const icons = {
+  'crash-reporting': Bug, 'deep-links': Link, 'document-scanner': ScanText,
+  firebase: Flame, geofencing: Radar, 'in-app-purchases': ShoppingBag,
+  'live-activities': Activity, 'media-pipeline': Film, 'media-player': Play,
+  'offline-sync': RefreshCw, passkeys: Key, 'share-target': Inbox,
+  'social-auth': UserCheck, sqlite: Database, stripe: CreditCard, widgets: PanelsTopLeft,
   admob: Megaphone,
   'background-tasks': Clock, biometrics: Fingerprint, ble: Bluetooth,
   calendar: CalendarDays, camera: Camera, charts: ChartColumn, clipboard: Clipboard,

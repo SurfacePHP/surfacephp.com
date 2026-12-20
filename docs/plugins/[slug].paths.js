@@ -3,10 +3,10 @@ import { plugins } from '../.vitepress/plugins.mjs'
 export default {
   paths() {
     const all = plugins()
-    return all.map(({ slug, name, title, category, version, description, api, body }) => {
+    return all.map(({ slug, name, title, category, version, description, api, body, platforms }) => {
       const related = all.filter(item => item.slug !== slug && item.category === category).slice(0, 3)
       return {
-        params: { slug, name, category, version, api },
+        params: { slug, name, category, version, api, platforms },
         content: `---
 title: ${JSON.stringify(title)}
 description: ${JSON.stringify(description)}
@@ -27,7 +27,7 @@ ${body}
 
 ## More in ${category}
 
-${related.map(item => `- [${item.title}](/plugins/${item.slug}) — ${item.description}`).join('\n')}
+${related.map(item => `- [${item.title}](/plugins/${item.slug})${item.version ? '' : ' (in development)'} - ${item.description}`).join('\n')}
 `
       }
     })

@@ -40,7 +40,7 @@ PSR-14 event and rebuild the root. See `examples/adaptive/app.php`.
   the keyboard. `landscape()` compares window dimensions, not sensor rotation.
 - `breakpoint()` uses available width: compact below 600, medium from 600,
   expanded from 840, large from 1200. `scaled(16)` scales a measurement
-  against a 390-point design, clamped to 0.8–1.3×.
+  against a 390-point design, clamped to 0.8-1.3×.
 - `autoScale: true` applies that ratio once to the entire native content tree,
   including text, spacing and controls. It defaults to `false`. The layout
   viewport shrinks or grows inversely, so a full-width row still fits.
@@ -129,7 +129,7 @@ an error. See `examples/window/app.php`.
 
 On Android 14+, subscribe to `backProgress` on one mounted NSH `View`
 to drive a custom predictive back preview. The payload contains `phase`
-(`start`, `move`, `cancel`, `end`), `progress` (0–1) and nullable `edge`.
+(`start`, `move`, `cancel`, `end`), `progress` (0-1) and nullable `edge`.
 This replaces the native stack preview while subscribed. Commit navigation
 on `backPress` or `dismiss`, not on progress.
 

@@ -41,7 +41,7 @@ $map = NativeMaps::open(48.85837, 2.29448, 'Tour Eiffel', zoom: 14);
 <details>
 <summary>API notes and limitations</summary>
 
-- `NativeMaps::open(float $latitude, float $longitude, string $label = '', int $zoom = 14)` opens a native map with a marker, drag, double-tap zoom, zoom buttons and recenter. Latitude ±85.05112878, longitude ±180, zoom 2–19. Resolves on opening, not on tile download.
+- `NativeMaps::open(float $latitude, float $longitude, string $label = '', int $zoom = 14)` opens a native map with a marker, drag, double-tap zoom, zoom buttons and recenter. Latitude ±85.05112878, longitude ±180, zoom 2-19. Resolves on opening, not on tile download.
 - `NativeMaps::show(float $latitude, float $longitude, string $label = '')` hands off to an external app.
 - `NativeMaps::directions(float $latitude, float $longitude)`
 - `NativeMaps::search(string $query)`

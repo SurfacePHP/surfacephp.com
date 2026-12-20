@@ -1,13 +1,62 @@
 <script setup>
-import { ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { ArrowUpRight, Download, Hammer, LayoutDashboard, Maximize2, Plug } from '@lucide/vue'
 import InstallCommand from './InstallCommand.vue'
+import ProductTitle from './ProductTitle.vue'
+import { data as snapshot } from './studio.data.js'
 
 const repo = 'https://github.com/SurfacePHP/studio'
-const version = '0.6.0-beta.1'
+const release = ref(snapshot)
 const releases = 'https://github.com/SurfacePHP/surface/releases'
-const base = `${releases}/download/v${version}`
-const upgrade = ref(false)
+const notes = computed(() => release.value ? `${releases}/tag/${release.value.tag}` : releases)
+const base = computed(() => `${releases}/download/${release.value?.tag}`)
+const linuxPackages = computed(() => {
+  const files = release.value?.files || []
+  const packages = []
+  const install = 'Run in Downloads to install the SDK and start Studio.'
+  function add(label, pattern, instructions, command) {
+    const file = files.find(name => pattern.test(name))
+    if (file) packages.push([label, file, instructions, command(file)])
+  }
+  add('AppImage', /-x86_64\.AppImage$/, 'Open a terminal in Downloads. Make the file executable and launch Studio.', file => `chmod +x ${file}\n./${file}`)
+  add('DEB · Debian / Ubuntu', /-x86_64\.deb$/, install, file => `sudo apt install ./${file}\nsurface studio`)
+  add('RPM · Fedora', /-x86_64\.rpm$/, install, file => `sudo dnf install ./${file}\nsurface studio`)
+  add('Arch Linux', /-x86_64\.pkg\.tar\.zst$/, install, file => `sudo pacman -U ./${file}\nsurface studio`)
+  add('Flatpak', /-x86_64\.flatpak$/, 'Run in Downloads. Keep projects in ~/SurfaceProjects so Studio can access them.', file => `flatpak install --user ./${file}\nflatpak run dev.surfacephp.Studio studio`)
+  return packages
+})
+const platforms = computed(() => ({
+  Linux: [
+    ...linuxPackages.value,
+    ['ZIP', 'surface-sdk-linux-x64.zip', 'Extract the archive and open a terminal in the folder containing surface.', './surface studio']
+  ],
+  Windows: [['ZIP', 'surface-sdk-windows-x64.zip', 'Extract the ZIP. Open PowerShell in the folder containing surface.cmd.', '.\\surface.cmd studio']],
+  macOS: [['ZIP', 'surface-sdk-macos-arm64.zip', 'Extract the ZIP. Open Terminal in the folder containing surface.', './surface studio']]
+}))
+const os = ref('')
+const format = ref(0)
+const selected = computed(() => release.value && platforms.value[os.value]?.[os.value === 'Linux' ? format.value : 0])
+onMounted(async () => {
+  if (import.meta.env.DEV) return
+  try {
+    const response = await fetch('/api/studio', { signal: AbortSignal.timeout(10000) })
+    if (!response.ok) return
+    const update = await response.json()
+    const label = platforms.value.Linux[format.value][0]
+    release.value = update
+    format.value = Math.max(0, platforms.value.Linux.findIndex(item => item[0] === label))
+  } catch {
+    // Keep the release embedded at build time when offline.
+  }
+})
+onMounted(() => {
+  const { userAgentData, userAgent, platform, maxTouchPoints } = navigator
+  const system = userAgentData?.platform || platform || userAgent
+  if (userAgentData?.mobile || /Android|iPhone|iPad|iPod|CrOS/i.test(userAgent)) return
+  if (/^Win|Windows/i.test(system)) os.value = 'Windows'
+  else if (/Mac/i.test(system) && maxTouchPoints < 2) os.value = 'macOS'
+  else if (/Linux/i.test(system) && !/arm|aarch64/i.test(platform)) os.value = 'Linux'
+})
 const screens = [
   { name: 'Overview', icon: LayoutDashboard, alt: 'Atlas project with a successful desktop build and project check', text: 'Open a project, run it locally and see how the last build went.' },
   { name: 'Builds', icon: Hammer, alt: 'Build settings for a Linux ZIP on this computer', text: 'Build local changes on your computer or a pushed branch on GitHub Actions.' },
@@ -19,14 +68,14 @@ const active = ref(screens[0])
 <template>
   <main class="surface studio">
     <section class="hero" aria-labelledby="studio-title">
-      <a class="release" :href="`${releases}/tag/v${version}`">Release notes · v{{ version }} <ArrowUpRight :size="15" /></a>
-      <h1 id="studio-title">Surface <em>Studio</em></h1>
+      <ProductTitle name="Studio" />
+      <h1 id="studio-title">Your local <em>dashboard.</em></h1>
       <p>Run your PHP apps, build for desktop and mobile, and read the logs in one local dashboard.</p>
       <div class="actions">
-        <a class="start" href="#install"><Download :size="18" /> Get Studio</a>
+        <a class="start" href="#install"><Download :size="18" /> {{ os ? `Get Studio for ${os}` : 'Get Studio' }}</a>
         <InstallCommand command="surface studio" label="Copy launch command" />
       </div>
-      <div class="meta">Included in the SDK · Free and <a :href="repo">open source</a></div>
+      <div class="meta">Included in the SDK · Free and <a :href="repo">open source</a> · <a :href="notes">Release notes ↗︎</a></div>
     </section>
 
     <div class="gallery">
@@ -49,18 +98,37 @@ const active = ref(screens[0])
 
     <section id="install" aria-labelledby="install-title">
       <div>
-        <h2 id="install-title">Start Studio locally</h2>
-        <p>Studio comes with the SDK beta for Linux x64, Windows x64 and Apple silicon. No account, Composer or Bun required.</p>
-        <a :href="`${releases}/tag/v${version}`">Downloads and Linux packages <ArrowUpRight :size="16" /></a>
+        <h2 id="install-title">Get Surface Studio</h2>
+        <p><strong v-if="release?.prerelease">Preview release. </strong>Each download includes Studio, the SurfacePHP SDK and PHP. No account, Composer or Bun required.</p>
+        <div class="release-links">
+          <a href="/wiki/Surface-Studio">Studio guide →</a>
+          <a :href="notes">All downloads <ArrowUpRight :size="16" /></a>
+          <a v-if="release?.files.includes('SHA256SUMS')" :href="`${base}/SHA256SUMS`">SHA-256 <Download :size="15" /></a>
+        </div>
       </div>
       <div class="quickstart">
-        <div class="methods" role="group" aria-label="Choose installation method">
-          <button :aria-pressed="!upgrade" @click="upgrade = false">New install</button>
-          <button :aria-pressed="upgrade" @click="upgrade = true">Upgrade from 0.5.0</button>
+        <fieldset class="methods">
+          <legend class="sr-only">Operating system</legend>
+          <template v-for="name in Object.keys(platforms)" :key="name">
+            <input :id="`platform-${name}`" v-model="os" type="radio" name="platform" :value="name" class="sr-only">
+            <label :for="`platform-${name}`">{{ name }} <small>{{ name === 'macOS' ? 'Apple silicon' : 'x64' }}</small></label>
+          </template>
+        </fieldset>
+        <div v-if="selected" class="downloads">
+          <template v-if="os === 'Linux'">
+            <label class="sr-only" for="linux-package">Linux package</label>
+            <select id="linux-package" v-model="format">
+              <option v-for="(item, index) in platforms.Linux" :key="item[1]" :value="index">{{ item[0] }}</option>
+            </select>
+          </template>
+          <a class="start" :href="`${base}/${selected[1]}`"><Download :size="18" /> Download {{ os === 'Linux' ? selected[0].split(' · ')[0] : `${os} ZIP` }}</a>
         </div>
-        <InstallCommand :label="upgrade ? 'Copy upgrade command' : 'Copy install command'"
-          :command="upgrade ? `SURFACE_RELEASE_INDEX=${base}/release-index.json surface upgrade ${version}` : `base=${base}\ncurl -fsSL &quot;$base/install.sh&quot; | SURFACE_RELEASE_BASE=&quot;$base&quot; bash`" />
-        <p>Run in Bash or Git Bash on Windows. Open a new terminal and run <code>surface studio</code>. Your browser opens at <code>127.0.0.1:8731</code>.</p>
+        <div v-if="selected" aria-live="polite">
+          <p>{{ selected[2] }} <a v-if="os === 'Windows'" href="https://aka.ms/vs/17/release/vc_redist.x64.exe">Requires Visual C++ x64.</a></p>
+          <InstallCommand :key="selected[1]" :label="`Copy ${os} command`" :command="selected[3]" />
+        </div>
+        <p v-else-if="release">Select a desktop platform to see downloads and launch instructions.</p>
+        <p v-else><a :href="releases">View available downloads on GitHub</a></p>
       </div>
     </section>
 
@@ -75,13 +143,13 @@ const active = ref(screens[0])
         <Hammer />
         <h3>Build for another OS</h3>
         <p>Need a Windows ZIP from Linux? Push your branch, choose Windows in Builds and let GitHub Actions run the job. GitHub’s usage limits apply.</p>
-        <a :href="`${repo}#cross-platform-builds`">Set up GitHub Actions <ArrowUpRight :size="16" /></a>
+        <a href="/wiki/Surface-Studio#build-on-github-actions">Set up GitHub Actions →</a>
       </article>
       <article>
         <Plug />
         <h3>Share a failing build</h3>
         <p>Copy a task report or connect Claude Code, Codex or another MCP client. Access starts read-only. Check logs for secrets before sharing.</p>
-        <a :href="`${repo}#automation`">Connect an agent <ArrowUpRight :size="16" /></a>
+        <a href="/wiki/Surface-Studio#connect-a-coding-agent">Connect an agent →</a>
       </article>
     </section>
   </main>
@@ -90,10 +158,9 @@ const active = ref(screens[0])
 <style scoped>
 .studio { overflow: clip }
 .hero { text-align: center; padding: clamp(2.5rem, 4vw, 4rem) 0 2.5rem }
-.release, .actions, .actions .start, .toolbar, .toolbar div, button, #install a, article a {
+.actions, .actions .start, .toolbar, .toolbar div, button, #install a, article a {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px
 }
-.release { font-size: 14px; font-weight: 550; color: var(--accent); margin-bottom: 18px }
 .hero h1 { font-size: clamp(3rem, 1.4rem + 7dvw, 7.5rem); margin-bottom: 20px; word-spacing: .06em }
 p, figcaption, .meta { color: var(--muted); line-height: 1.58; text-wrap: pretty }
 .hero p { max-width: 48ch; margin: auto; font-size: clamp(1.05rem, .85rem + .65dvw, 1.35rem); text-wrap: balance }
@@ -117,8 +184,18 @@ figcaption { text-align: center; margin-top: 22px }
 #install { grid-template-columns: 4fr 5fr }
 #install p, article p { margin: 14px 0 18px; max-width: 54ch }
 #install a, article a, article > svg { color: var(--accent); font-weight: 550 }
-.methods { display: flex; gap: 4px; margin-bottom: 14px }
-.methods button[aria-pressed=true], .methods button:hover { color: var(--accent); background: var(--vp-c-brand-soft) }
+.release-links { display: flex; gap: 22px; flex-wrap: wrap }
+.methods { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px; margin: 0 0 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--vp-c-bg-alt); min-width: 0 }
+.methods label { text-align: center; padding: 9px 0; cursor: pointer; font-weight: 550; border-radius: 9px; border: 1px solid transparent }
+.methods small { display: block; font-size: .8rem; line-height: 1.4; font-weight: 400 }
+.methods input:checked + label { color: var(--accent); background: var(--paper); border-color: var(--accent) }
+.methods input:focus-visible + label { outline: 2px solid var(--ink); outline-offset: 1px }
+.methods label:hover { color: var(--accent) }
+.downloads { display: flex; gap: 12px; flex-wrap: wrap }
+.downloads select { appearance: auto; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 0 12px; cursor: pointer; font-size: 1rem; color: var(--ink); min-height: 48px; flex: 1 }
+#install .downloads a { color: var(--paper); flex: 1; min-height: 48px; white-space: nowrap; padding: 10px 16px }
+#install .downloads a:hover { color: #10261f }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
 .quickstart { min-width: 0 }
 .quickstart :deep(code) { font-size: .9rem; padding-block: 14px; white-space: pre-wrap }
 .workflow { grid-template-columns: repeat(3, 1fr) }
@@ -138,7 +215,7 @@ h3 { font-size: 1.4rem; font-weight: 550; letter-spacing: -.045em; margin-top: 1
   .actions .start { padding-inline: 12px }
   .actions :deep(.install) { gap: 0; padding-left: 10px }
   .actions :deep(button) { padding: 12px }
-  .methods button { padding-inline: 10px }
+  .downloads { flex-direction: column }
   figure img { border-radius: 0 0 11px 11px }
 }
 </style>

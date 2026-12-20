@@ -74,7 +74,7 @@ for (const [title, entries] of [['Modules', modules], ['Classes', classes]]) {
     bindings += `\n### ${item.name}\n\n${code(item.module)}\n\n` + field('Constants', item.constants ?? [])
     for (const fn of item.functions ?? item.members) {
       const flags = [fn.getter ? 'getter' : fn.kind, fn.async && 'async', fn.dispatchable === false && 'not dispatchable']
-      bindings += `- ${code(signature(fn))} — ${flags.filter(Boolean).join(', ')}\n`
+      bindings += `- ${code(signature(fn))} - ${flags.filter(Boolean).join(', ')}\n`
     }
   }
 }
