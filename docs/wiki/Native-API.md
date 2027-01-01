@@ -288,11 +288,6 @@ recording or capture photos.
 
 ## Optional plugins
 
-Native plugins are separate MIT Composer packages. Only installed plugins
-are included in production application bundles.
-
-Device, Clipboard, Files, Notifications, Network, Secure Storage, Camera,
-Biometrics, Haptics, Location, Share, Permissions and QR Scanner are available as
-independent packages. OS coverage varies; see
-[platform capabilities](/plugin-platforms) and
-[plugin development](/plugins).
+The [catalog](/catalog) lists 100 packages. [Install the plugins](/guide/plugins)
+your app needs, then rebuild for the target OS. Check [platform capabilities](/plugin-platforms)
+before using an operation or [building a plugin](/plugins).

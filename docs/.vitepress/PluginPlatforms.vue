@@ -1,10 +1,9 @@
 <script setup>
-defineProps({ targets: Array, preview: Boolean })
+defineProps({ targets: Array })
 </script>
 
 <template>
   <div class="targets">
-    <span v-if="preview">Targets:</span>
     <span v-for="target in targets" :key="target" class="tag">{{ target }}</span>
   </div>
 </template>

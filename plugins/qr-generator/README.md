@@ -30,7 +30,7 @@ decoder that supports ECI for text, or read raw byte segments for binary data;
 some scanners guess a character set or stop at a NUL.
 
 | Correction level | ASCII or binary, bytes | Non-ASCII UTF-8, bytes |
-| --- | ---: | ---: |
+| --- | --- | --- |
 | L | 2953 | 2952 |
 | M (default) | 2331 | 2330 |
 | Q | 1663 | 1662 |

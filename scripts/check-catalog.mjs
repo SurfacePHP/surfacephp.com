@@ -20,7 +20,7 @@ for (const key of ['main', 'extra']) {
     const html = read(`${dist}/plugins/${slug}.html`)
     const repo = source === 'sdk' ? `surface/tree/v1.0.0/packages/${slug}` : `${slug}/tree/v${version}`
     assert.ok(html.includes(`https://github.com/SurfacePHP/${repo}/src`), slug)
-    assert.ok(html.includes(`surface plugin add ${slug}`), slug)
+    assert.ok(html.replace(/<[^>]*>/g, '').includes(`surface plugin add ${slug}`), slug)
     assert.ok(!html.includes('In development'), slug)
     assert.ok(sitemap.includes(`/plugins/${slug}<`), slug)
   }

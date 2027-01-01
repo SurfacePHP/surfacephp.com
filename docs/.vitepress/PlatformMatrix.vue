@@ -16,8 +16,7 @@ import { platforms } from './platforms.js'
         <th scope="row"><a :href="`/plugins/${plugin.slug}`">{{ plugin.title }}</a></th>
         <td v-for="os in platforms" :key="os">
           <template v-if="!plugin.platforms.includes(os)">-</template>
-          <strong v-else-if="plugin.version">Yes</strong>
-          <span v-else>Dev</span>
+          <strong v-else>Yes</strong>
         </td>
       </tr>
     </tbody>

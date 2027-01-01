@@ -4,10 +4,30 @@ import {
   Clock, Fingerprint, Bluetooth, CalendarDays, Camera, ChartColumn, Clipboard,
   Contact, Smartphone, SquareCode, Smile, Files, Download, Vibrate, Locate,
   MapPin, Wifi, Nfc, Bell, KeyRound, Images, Send, ScanLine, FileText, Crop,
-  LockKeyhole, Share2, Zap, Mic, Highlighter, Terminal, Volume2, Sigma, Megaphone
+  LockKeyhole, Share2, Zap, Mic, Highlighter, Terminal, Volume2, Sigma, Megaphone,
+  Info, Archive, AudioLines, Battery, CalendarCheck, HardDrive, Palette, Timer,
+  Sheet, Table, TimerReset, Radio, Rss, Flag, ListChecks, Search, Globe, MapPinned,
+  Calendar, UserRound, Image, Star, TextCursorInput, Braces, GitMerge, Languages,
+  Map, Coins, Upload, Folder, SlidersHorizontal, Printer, QrCode, Gauge, Repeat,
+  Scan, PenTool, Workflow, Captions, ListTodo, FileDiff, Earth, ListTree,
+  Undo2, Ruler, ExternalLink, ContactRound, AudioWaveform, Cable
 } from '@lucide/vue'
 
 export const icons = {
+  'app-info': Info, archive: Archive, 'audio-recorder': AudioLines, battery: Battery,
+  'business-calendar': CalendarCheck, cache: HardDrive, color: Palette, cron: Timer,
+  csv: Sheet, 'data-grid': Table, debounce: TimerReset, 'event-bus': Radio,
+  'event-stream': Rss, 'feature-flags': Flag, 'form-validator': ListChecks,
+  'fuzzy-search': Search, geo: Globe, geocoding: MapPinned, icalendar: Calendar,
+  identicon: UserRound, 'image-cropper': Image, 'in-app-review': Star,
+  'input-mask': TextCursorInput, 'json-lines': Braces, 'json-merge-patch': GitMerge,
+  localization: Languages, 'map-tiles': Map, money: Coins, multipart: Upload,
+  'path-provider': Folder, pdf: FileText, preferences: SlidersHorizontal, printing: Printer,
+  'qr-generator': QrCode, 'rate-limiter': Gauge, 'retry-policy': Repeat, sensors: Scan,
+  'signature-pad': PenTool, 'state-machine': Workflow, subtitles: Captions,
+  'task-queue': ListTodo, 'text-diff': FileDiff, timezone: Earth, 'tree-view': ListTree,
+  'undo-redo': Undo2, 'unit-converter': Ruler, 'url-launcher': ExternalLink,
+  vcard: ContactRound, wav: AudioWaveform, websocket: Cable,
   'crash-reporting': Bug, 'deep-links': Link, 'document-scanner': ScanText,
   firebase: Flame, geofencing: Radar, 'in-app-purchases': ShoppingBag,
   'live-activities': Activity, 'media-pipeline': Film, 'media-player': Play,
