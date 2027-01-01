@@ -11,7 +11,8 @@ const list = names => names.map(code).join(', ')
 const field = (name, values) => values.length ? `**${name}:** ${list(values)}\n\n` : ''
 const signature = fn => fn.name + (fn.getter || fn.kind === 'getter' ? '' :
   '(' + fn.parameters.map(p => p.name + (p.optional ? '?' : '')).join(', ') + ')')
-const source = 'Linux SDK 0.4.0 · `surface --nsh-api`. An exported name does not guarantee support on every target.'
+console.log({ components: components.length, services: services.length, modules: modules.length, classes: classes.length })
+const source = 'Linux SDK 1.0.0 · `surface --nsh-api`. An exported name does not guarantee support on every target.'
 const groups = {
   layout: ['Layout & windows', /^(View|Window|List|Scroll|Dock|Resizable|Split|Native|Overlay|TitleBar|WebView)/],
   controls: ['Inputs & controls', /^(Button|Calendar|Checkbox|Color|Combobox|Date|Emoji|Input|Number|Otp|Photos|Progress|Radio|Select|Slider|Switch|Time|Toggle)/],
