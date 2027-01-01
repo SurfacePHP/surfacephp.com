@@ -39,8 +39,10 @@ jobs:
             gstreamer1.0-plugins-base libzip4t64 libonig5 libsodium23 libcurl4t64 libicu74
           curl -fsSL --retry 3 https://github.com/SurfacePHP/surface/releases/download/v1.0.0/surface-sdk-linux-x64.zip -o sdk.zip
           echo '39daf7a8ec3eb383272b4b65e9735a6fc2d20f3cab783a57a8ccd0cc328b09f2  sdk.zip' | sha256sum -c -
-          unzip -q sdk.zip -d sdk
-          cli=$(find sdk -type f -name surface -print -quit)
+          mv sdk.zip surface-sdk-linux-x64.zip
+          echo '1.0.0 39daf7a8ec3eb383272b4b65e9735a6fc2d20f3cab783a57a8ccd0cc328b09f2' > install-linux-x64.txt
+          SURFACE_INSTALL_DIR="$PWD/cli" sh installer/install.sh --from "$PWD"
+          cli="$PWD/cli/surface"
           "$cli" --version
           "$cli" --nsh-api | node scripts/reference.mjs
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
