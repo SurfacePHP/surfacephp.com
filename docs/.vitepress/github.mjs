@@ -7,22 +7,7 @@ export function githubCli(path) {
   }))
 }
 
-export async function mobileDownloads(repo) {
-  const path = `repos/SurfacePHP/${repo}/releases?per_page=20`
-  const fallback = `https://github.com/SurfacePHP/${repo}/releases/latest`
-  let releases
-  try {
-    const response = await fetch(`https://api.github.com/${path}`, { signal: AbortSignal.timeout(8000) })
-    if (!response.ok) throw new Error(`GitHub: ${response.status}`)
-    releases = await response.json()
-  } catch {
-    try {
-      releases = githubCli(path)
-    } catch {
-      return { android: fallback, ios: fallback }
-    }
-  }
-  const assets = releases.filter(row => !row.draft && !row.prerelease).flatMap(row => row.assets)
-  const asset = suffix => assets.find(file => file.name.endsWith(suffix))?.browser_download_url || fallback
-  return { android: asset('.apk'), ios: asset('-ios-simulator.app.zip') }
+export function mobileDownloads(repo) {
+  const base = `https://github.com/SurfacePHP/${repo}/releases/download/v1.0.0/surface-${repo}-1.0.0`
+  return repo === 'go' ? { android: `${base}.apk`, ios: `${base}-ios-simulator.app.zip` } : { android: `${base}.apk` }
 }

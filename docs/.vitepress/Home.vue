@@ -18,14 +18,14 @@ const done = ref(tasks.slice(0, 2))
     <main>
       <section class="intro">
         <div>
+          <div class="release"><a href="/wiki/Roadmap">1.0.0 Stable ↗</a> · <a href="/catalog">100 plugins →</a></div>
           <h1>Take PHP<br>beyond the<br><em>browser.</em></h1>
           <p>Build desktop and mobile apps with native PHP components, or package your existing Laravel or Symfony project.</p>
           <a class="start" href="/wiki/Getting-Started">Get started　→</a>
-          <a class="source" :href="repo">View source ↗︎</a>
+          <a class="source" href="/guide/install#choose-a-build">Get SDK + Studio ↓</a>
           <div class="install-options">
             <InstallCommand method="curl" command="curl -fsSL https://surfacephp.com/install | sh" />
-            <span>or</span>
-            <InstallCommand method="Composer" command="composer global require surfacephp/surface" />
+            <a href="/guide/plugins">Using plugins? Set up the full kit →</a>
           </div>
         </div>
         <figure aria-label="Interactive task list on desktop and mobile">
@@ -70,7 +70,10 @@ const done = ref(tasks.slice(0, 2))
 <style scoped>
 .community a, .people { display: flex; align-items: center; gap: 10px }
 .install-options { width: fit-content; margin-top: 22px; color: var(--muted); font-size: 14px }
-.install-options > span { display: block; text-align: center; font-size: 13px; line-height: 26px }
+.release { color: var(--accent); font-size: 15px; font-weight: 600; margin-bottom: 18px }
+.install-options > a { display: inline-block; margin-top: 10px }
+.release a:hover, .install-options a:hover { text-decoration: underline }
+@media(max-width: 420px) { .surface .source { display: block; margin: 16px 0 0 } }
 .community { display: grid; grid-template-columns: repeat(2, 1fr); gap: 40px; padding-block: 64px; border-top: 1px solid var(--line) }
 .community > div { display: flex; flex-direction: column; align-items: start; gap: 22px }
 .community > div + div { border-left: 1px solid var(--line); padding-left: 10% }

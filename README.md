@@ -14,11 +14,8 @@ The SDK is optional for website contributors.
 curl -fsSL https://surfacephp.com/install | sh
 ```
 
-**Composer (PHP 8.4.1+)**
-
-```sh
-composer global require surfacephp/surface
-```
+For offline installation and [plugin management](https://surfacephp.com/guide/plugins),
+download the [full 1.0.0 kit](https://surfacephp.com/guide/install#choose-a-build).
 
 ## Run locally
 
@@ -40,10 +37,11 @@ npm run dev
 - `docs/wiki` contains the public guides. Keep existing URLs working.
 - `docs/guide` contains task-based tutorials. To refresh `docs/reference`,
   run `surface --nsh-api | node scripts/reference.mjs` from the repository
-  root with the Linux 0.4.0 SDK. Update version labels and counts when
+  root with the Linux 1.0.0 SDK or run **Website** with `reference` enabled. Update version labels and counts when
   changing SDK versions.
-- `apps/surface-go/composer.json` pins the plugin versions shown on the site.
-  `plugins/` contains the corresponding upstream README files, banners and licenses.
+- `plugins/catalog.json` describes the 84 main and 16 extra packages.
+  `apps/surface-go/composer.json` identifies the 33 included in Surface Go.
+  `plugins/` contains release-specific documentation adapted from upstream, banners and licenses.
   Review changes to these files as source code: VitePress compiles Markdown as Vue.
 - `docs/stats` reads aggregate public data from GitHub and Packagist.
   The static fallback keeps the site usable when either service is unavailable.
@@ -55,6 +53,8 @@ Open a pull request here for site changes. Report SDK bugs in the
 ## CI and deployment
 
 GitHub Actions builds pull requests and checks the generated pages and installer.
+On `release/1.0.0`, run **Website** manually to verify the release; enable
+`publish` to deploy after verification. The `reference` export runs independently.
 Pushes to `main` also deploy the checked build to `surfacephp-site`. Configure
 `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` in repository Actions secrets.
 Scope the token to the target account with Workers Scripts: Edit. Without these

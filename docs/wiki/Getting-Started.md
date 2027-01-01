@@ -6,6 +6,10 @@ You can also [run the counter in Surface Studio](./Surface-Studio.md#run-your-fi
 
 ## Create a native project
 
+<span id="install-the-cli"></span>
+
+Start with the [1.0.0 SDK and Studio](/guide/install). Check `surface --version`, then run:
+
 ```sh
 surface init hello --native
 surface run hello
@@ -39,7 +43,7 @@ App::run(fn () => new Column('home', [
 
 Save, click **Increment**, then **Reset**. At zero the reset button becomes
 disabled. If the app does not reload, stop the command and run `surface run hello`
-again. The file watcher needs Python 3 on the Linux SDK.
+again. On Linux, set `SURFACE_WATCH_POLL=1` to force periodic file scans.
 
 ## What changed?
 

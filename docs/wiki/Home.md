@@ -5,6 +5,8 @@ description: Choose native PHP components, wrap a website, or combine both. Lear
 
 # SurfacePHP documentation
 
+**1.0.0 Stable** · [Install SDK and Studio](/guide/install) · [100 plugins](/catalog) · [Release and 1.x support](./Roadmap.md)
+
 SurfacePHP runs PHP inside desktop and mobile applications. Start with a
 native window, or use a system WebView to keep an existing website's routes,
 templates and JavaScript.
@@ -45,10 +47,10 @@ the Android client renders the native UI. Neither path requires a public web ser
 
 ## Look something up
 
-The **0.4.0** reference includes the [CLI](/guide/cli), [118 native components](/reference/components),
-[187 service names](/reference/services) and [module and class signatures](/reference/bindings).
+The **1.0.0** reference includes the [CLI](/guide/cli), [123 native components](/reference/components),
+[256 service names](/reference/services) and [module and class signatures](/reference/bindings).
 Use **Ctrl K** or **⌘ K** to search by component, method or plugin name.
 
 For a different SDK version, compare `surface --version` and `surface --nsh-api`
 with the [release notes](https://github.com/SurfacePHP/surface/releases).
-The [roadmap](./Roadmap.md) also covers work on the development branch.
+The [roadmap](./Roadmap.md) covers 1.x support and migration.

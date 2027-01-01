@@ -4,7 +4,7 @@ editLink: false
 
 # Native services
 
-Linux SDK 0.4.0 · `surface --nsh-api`. An exported name does not guarantee support on every target.
+Linux SDK 1.0.0 · `surface --nsh-api`. An exported name does not guarantee support on every target.
 
 Pass the full, case-sensitive name to `Nsh::call()`. For example, inside a button handler:
 
@@ -19,7 +19,7 @@ methods see [Modules & classes](./bindings).
 
 ## Accessibility
 
-`Accessibility.announce`, `Accessibility.isScreenReaderEnabled`, `Accessibility.isReduceMotionEnabled`, `Accessibility.setAccessibilityFocus`
+`Accessibility.announce`, `Accessibility.isScreenReaderEnabled`, `Accessibility.isReduceMotionEnabled`, `Accessibility.readsActiveDescendants`, `Accessibility.setAccessibilityFocus`
 
 ## AlertDialog
 
@@ -31,7 +31,7 @@ methods see [Modules & classes](./bindings).
 
 ## App
 
-`App.info`, `App.dataDirectory`, `App.nextOpenFiles`
+`App.info`, `App.dataDirectory`, `App.nextSecondInstance`, `App.logFile`, `App.nextOpenFiles`
 
 ## AppSettings
 
@@ -77,21 +77,25 @@ methods see [Modules & classes](./bindings).
 
 `Component.call`
 
+## Desktop
+
+`Desktop.displays`, `Desktop.display`, `Desktop.setMenuBar`, `Desktop.performMenuRole`, `Desktop.launch`, `Desktop.setDockMenu`, `Desktop.applicationMenu`, `Desktop.setApplicationMenu`, `Desktop.popupMenu`, `Desktop.setTray`, `Desktop.launchAtLogin`, `Desktop.setLaunchAtLogin`, `Desktop.registerGlobalShortcut`, `Desktop.unregisterGlobalShortcut`, `Desktop.unregisterAllGlobalShortcuts`
+
 ## Dimensions
 
 `Dimensions.get`
 
 ## Element
 
-`Element.focus`, `Element.blur`, `Element.clearSelection`, `Element.selectAll`, `Element.setSelection`, `Element.insertText`, `Element.setAccessibilityFocus`, `Element.scrollTo`, `Element.scrollToEnd`, `Element.scrollToOffset`, `Element.measure`, `Element.measureScrollPosition`, `Element.textContent`, `Element.reload`, `Element.goBack`, `Element.goForward`, `Element.stopLoading`, `Element.seek`, `Element.transitionTime`, `Element.scrollToIndex`, `Element.zoomTo`, `Element.reveal`
+`Element.focus`, `Element.focusInPlace`, `Element.blur`, `Element.clearSelection`, `Element.selectAll`, `Element.listenMouseMove`, `Element.listenScroll`, `Element.listenWheel`, `Element.setSelection`, `Element.insertText`, `Element.setAccessibilityFocus`, `Element.scrollTo`, `Element.scrollBy`, `Element.scrollToEnd`, `Element.scrollToOffset`, `Element.measure`, `Element.measureScrollPosition`, `Element.textContent`, `Element.layoutRtl`, `Element.reload`, `Element.goBack`, `Element.goForward`, `Element.stopLoading`, `Element.seek`, `Element.transitionTime`, `Element.focusBack`, `Element.focusPast`, `Element.focusBackOrigin`, `Element.cancelPress`, `Element.commitComposition`, `Element.openEditMenu`, `Element.closeEditMenu`, `Element.animateLayout`, `Element.injectJavaScript`, `Element.evaluate`, `Element.postMessage`, `Element.sendInput`, `Element.load`, `Element.command`, `Element.pressAt`, `Element.hoverAt`, `Element.scrollToIndex`, `Element.zoomTo`, `Element.reveal`
 
 ## FileDialog
 
-`FileDialog.open`, `FileDialog.save`, `FileDialog.openPath`, `FileDialog.revealPath`
+`FileDialog.open`, `FileDialog.save`, `FileDialog.openPath`, `FileDialog.revealPath`, `FileDialog.moveToTrash`
 
 ## Fps
 
-`Fps.setFpsEnabled`, `Fps.setFpsMode`
+`Fps.enabled`, `Fps.stats`, `Fps.setFpsEnabled`, `Fps.setFpsMode`
 
 ## Function
 
@@ -107,15 +111,15 @@ methods see [Modules & classes](./bindings).
 
 ## Keyboard
 
-`Keyboard.dismiss`, `Keyboard.getHeight`, `Keyboard.getDuration`
+`Keyboard.dismiss`, `Keyboard.keyLabel`, `Keyboard.getHeight`, `Keyboard.getDuration`
 
 ## Linking
 
-`Linking.openURL`, `Linking.nextURL`, `Linking.getAppURL`, `Linking.setAppURL`
+`Linking.openURL`, `Linking.nextAppURLChange`, `Linking.nextURLFor`, `Linking.nextURL`, `Linking.getAppURL`, `Linking.setAppURL`
 
 ## Locale
 
-`Locale.get`, `Locale.set`
+`Locale.get`, `Locale.set`, `Locale.addTranslations`, `Locale.availableLocales`, `Locale.t`
 
 ## Location
 
@@ -139,7 +143,7 @@ methods see [Modules & classes](./bindings).
 
 ## Platform
 
-`Platform.info`, `Platform.lifecycle`, `Platform.wakeCount`, `Platform.shadersAvailable`
+`Platform.info`, `Platform.inputModality`, `Platform.roundToNearestPixel`, `Platform.setSnapToWindowMargin`, `Platform.lifecycle`, `Platform.wakeCount`, `Platform.shadersAvailable`
 
 ## Push
 
@@ -175,4 +179,8 @@ methods see [Modules & classes](./bindings).
 
 ## WebView
 
-`WebView.isAvailable`, `WebView.inputAvailable`, `WebView.evaluateAvailable`
+`WebView.isAvailable`, `WebView.acceptDownload`, `WebView.cancelDownload`, `WebView.respondResource`, `WebView.inputAvailable`, `WebView.evaluateAvailable`
+
+## Window
+
+`Window.state`, `Window.titleBar`, `Window.set`, `Window.show`, `Window.hide`, `Window.focus`, `Window.close`, `Window.minimize`, `Window.restore`, `Window.setMode`, `Window.setBounds`, `Window.setPlacement`, `Window.center`, `Window.requestAttention`

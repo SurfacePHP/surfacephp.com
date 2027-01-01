@@ -76,6 +76,26 @@ jobs:
           test -s .vitepress/dist/sitemap.xml
           grep -q 'Content-Security-Policy: .*script-src .*sha256-' .vitepress/dist/_headers
           grep -q 'Strict-Transport-Security: max-age=31536000' .vitepress/dist/_headers
+      - name: Compare rendered pages with both released catalogs
+        run: |
+          set -eo pipefail
+          base=https://github.com/SurfacePHP/surface/releases/download/v1.0.0
+          for catalog in main extra; do
+            curl -fsSL --retry 3 "$base/SurfacePHP-catalog-$catalog-1.0.0.zip" -o "$RUNNER_TEMP/$catalog.zip"
+            unzip -p "$RUNNER_TEMP/$catalog.zip" catalog/catalog.json > "$RUNNER_TEMP/$catalog.json"
+          done
+          echo "29474d453427030d4b4718bf3eddb3135d1e0c19439abc699741448e969831a8  $RUNNER_TEMP/main.json" | sha256sum -c -
+          echo "2288211db49a83ab6d56814381bc586e69f41ae1db18be4a2c187ee5971df701  $RUNNER_TEMP/extra.json" | sha256sum -c -
+          echo "33986140a6292e190f2096194c921285b84a0e573502d3af2e93f01d0f5f0ac2  .vitepress/dist/install" | sha256sum -c -
+          node ../scripts/check-catalog.mjs
+      - name: Exercise the catalog on mobile and desktop
+        run: |
+          npm install --prefix "$RUNNER_TEMP/browser" --ignore-scripts --no-audit --no-fund playwright-core@1.56.1
+          cp ../scripts/browser.mjs "$RUNNER_TEMP/browser/"
+          ./node_modules/.bin/vitepress preview --port 4173 &
+          trap 'kill "$!"' EXIT
+          curl --retry 8 --retry-connrefused -fsS http://localhost:4173/ -o /dev/null
+          node "$RUNNER_TEMP/browser/browser.mjs" http://localhost:4173
       - name: Check deployment configuration
         if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || (github.ref == 'refs/heads/release/1.0.0' && inputs.publish))
         env:
@@ -92,3 +112,6 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: npm run publish:worker
+      - name: Verify public catalog
+        if: env.DEPLOY == 'true'
+        run: node "$RUNNER_TEMP/browser/browser.mjs" https://surfacephp.com

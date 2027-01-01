@@ -2,7 +2,7 @@
 
 Use Hybrid when navigation belongs to PHP components but a route, such as
 checkout, already exists in your website. To show only the website, choose
-[Web Mode](/guide/web). The following commands target Linux SDK 0.4.0.
+[Web Mode](/guide/web). The following commands target Linux SDK 1.0.0.
 
 ## Create the shell
 

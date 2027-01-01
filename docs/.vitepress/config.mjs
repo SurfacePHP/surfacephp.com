@@ -29,7 +29,7 @@ const section = (text, pages) => ({
 export default defineConfig({
   title: 'SurfacePHP',
   titleTemplate,
-  description: 'Build desktop and mobile apps in PHP with native components or your existing web framework.',
+  description: 'Build desktop and mobile apps with SurfacePHP 1.0.0 Stable. Get the SDK, Surface Studio and 100 plugins for PHP.',
   appearance: true,
   cleanUrls: true,
   buildEnd({ outDir }) {
@@ -77,7 +77,6 @@ export default defineConfig({
     }
     if (slug.startsWith('plugins/')) {
       page.titleTemplate = ':title - SurfacePHP Plugins'
-      if (!page.params.version) page.description = `In development. ${page.description}`
     }
     if (/^(wiki|guide|reference)\//.test(page.relativePath)) page.titleTemplate = ':title - SurfacePHP Docs'
   },
@@ -119,7 +118,7 @@ export default defineConfig({
         const link = tokens[i].attrGet('href')
         if (link.startsWith('../../') || link.startsWith('../platform/') || link.endsWith('private-beta-audit.md')) {
           const path = link.endsWith('private-beta-audit.md') ? 'docs/private-beta-audit.md' : link.replace(/^(\.\.\/)+/, '')
-          tokens[i].attrSet('href', `${repo}/blob/main/${path}`)
+          tokens[i].attrSet('href', `${repo}/blob/v1.0.0/${path}`)
         }
         return render(tokens, i, ...args)
       }
@@ -128,7 +127,7 @@ export default defineConfig({
   themeConfig: {
     search: { provider: 'local' },
     editLink: {
-      pattern: 'https://github.com/SurfacePHP/surfacephp.com/edit/main/docs/:path',
+      pattern: 'https://github.com/SurfacePHP/surfacephp.com/edit/release/1.0.0/docs/:path',
       text: 'Edit this page on GitHub'
     },
     sidebar: [

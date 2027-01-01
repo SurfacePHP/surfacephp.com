@@ -1,26 +1,20 @@
-<p align="center"><img src="docs/banner.svg" alt="SurfacePHP AdMob" width="100%"></p>
-<p align="center"><strong>Show Google AdMob banner, interstitial and rewarded ads on Android and iOS.</strong></p>
-<p align="center"><a href="src/AdMob.php">PHP API</a></p>
+# AdMob
 
-## Installation
+The PHP package installs offline. Gradle and Xcode need the pinned Google
+dependencies in their caches or access to the corresponding repositories.
 
-From your app directory, install [surfacephp/admob](https://packagist.org/packages/surfacephp/admob):
-
-```sh
-composer require surfacephp/admob
-```
-
-Use SurfacePHP 0.5.0 or newer. Build your own app to include the Google Mobile Ads SDK. AdMob is not bundled with Surface Go.
-
-The examples below use Google's test app IDs. An **app ID** contains `~` and is set before building. An **ad unit ID** contains `/` and is passed to a PHP method. Omit the unit ID to request a test ad.
+The plugin declares its Maven dependencies, static XCFrameworks and app
+settings in `composer.json`. The mobile builder reads them automatically.
+Use a custom build. Surface Go cannot load this plugin.
 
 ## Android
 
-On Linux x64, install Android SDK 36, JDK 17 or 21 and Gradle 8.14.5. Put Gradle on your `PATH` or set `GRADLE` to its executable. The builder resolves Google Mobile Ads from Maven.
+On Linux x64 install Android SDK 36, JDK 17 or 21 and Gradle 8.14.5 on PATH (or set `GRADLE`
+to the executable). The first build downloads Google Mobile Ads from Google Maven.
+From your app directory, build a demo using Google's test app ID:
 
-```sh
-export SURFACE_ANDROID_APP_ID=dev.example.ads
-export SURFACE_ANDROID_LABEL=Ads
+```bash
+export SURFACE_ANDROID_APP_ID=dev.example.ads SURFACE_ANDROID_LABEL=Ads
 export SURFACE_ADMOB_APP_ID=ca-app-pub-3940256099942544~3347511713
 surface check . --platform android
 surface build . ../ads.apk --platform android
@@ -28,19 +22,23 @@ surface build . ../ads.apk --platform android
 
 ## iOS
 
-On an Apple silicon Mac with Xcode, PHP 8.4+, Composer and Rust, build for the iOS Simulator. The builder downloads and verifies Google Mobile Ads and User Messaging Platform.
+On an Apple silicon Mac with Xcode, PHP 8.4+, Composer and Rust, run
+`rustup target add aarch64-apple-ios-sim`. From your app directory:
 
-```sh
-rustup target add aarch64-apple-ios-sim
-export SURFACE_APPLE_APP_ID=dev.example.ads
+```bash
 export SURFACE_ADMOB_APP_ID=ca-app-pub-3940256099942544~1458002511
+export SURFACE_APPLE_APP_ID=dev.example.ads
 surface check . --platform ios
 surface build . --platform ios
 ```
 
-## Banner
+The builder downloads and verifies the Google Mobile Ads and User Messaging
+Platform frameworks.
 
-Resolve any required consent choices before initialization. The plugin does not present a consent form. With Composer's autoloader and the SurfacePHP event loop active:
+## PHP
+
+Resolve applicable consent choices before initialization. The plugin does
+not display a consent form. Use the normal project autoloader and event loop.
 
 ```php
 use Surface\AdMob\AdMob;
@@ -51,11 +49,10 @@ AdMob::initialize()->then(static function () use ($error) {
 }, $error);
 ```
 
-Reserve 50 points or dp at the bottom for the 320×50 banner. Call `AdMob::hideBanner()` to remove it.
-
-## Interstitial and rewarded ads
-
-After initialization, call `AdMob::interstitial()` at a natural break. For a rewarded ad, let the user opt in with a button. Both requests resolve when the ad closes. Grant the reward only if `earned` is true.
+Reserve 50 points/dp at the bottom for the 320×50 overlay. Call
+`AdMob::hideBanner()` to remove it. Android removes it when the host stops.
+Call `AdMob::interstitial()` at a natural break or `AdMob::rewarded()` from
+an opt-in button. Both requests resolve on dismissal:
 
 ```php
 AdMob::rewarded()->then(static function (array $result) {
@@ -65,4 +62,31 @@ AdMob::rewarded()->then(static function (array $result) {
 }, $error);
 ```
 
-For production, replace the test app ID and pass the corresponding platform's ad unit ID to `banner()`, `interstitial()` or `rewarded()`.
+Omitting the unit ID always requests a Google demo ad. For production,
+replace the build-time app ID (`~`) and pass each platform's own ad unit ID
+(`/`) to `banner`, `interstitial` or `rewarded`.
+
+## Errors and migration from 0.x
+
+Keep the same PHP calls. Rebuild the native app after updating the package.
+An invalid unit ID throws `InvalidArgumentException`. Handle asynchronous errors
+with the second `then()` callback. The app ID and the ad unit ID are distinct.
+Initialization and ad loads time out after 45 seconds; a fullscreen presentation
+without a dismissal callback times out after another 225 seconds. These errors
+allow a new request and never grant a reward. Only one fullscreen operation can
+be pending. Android and iOS remove the banner and cancel unfinished ad loads
+when the app enters the background. A displayed fullscreen ad still reports
+its own dismissal. There is no desktop backend.
+
+The first reward callback must have a nonblank type and a positive, finite
+amount. Malformed rewards reject on dismissal. Duplicates, callbacks after
+termination, and late responses to an earlier load cannot grant a reward.
+The SDK tests `tests/admob-callbacks.php` and `tests/apple-callbacks.php
+--package admob` exercise both native adapters with inert providers and a
+manual clock. They do not contact the ad network.
+
+For a manual check use the test app IDs above, omit all unit IDs, and wait for
+`initialize()` to complete before loading an ad. Verify the test banner appears
+and disappears with `hideBanner()`, close the test interstitial, and compare
+early dismissal and completion of the opt-in rewarded test. Never click ads as
+part of a test. Repeat with the network disabled and check the error callback.

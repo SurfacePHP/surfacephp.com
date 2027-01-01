@@ -4,38 +4,27 @@ To use an existing package, follow [Install a plugin](/guide/plugins).
 For a new native operation, start with the shared skeleton, expose a PHP
 wrapper and verify the operation on each supported platform.
 
-Official plugins are optional, MIT-licensed Composer packages. The 23 native
-plugins ship their own platform implementations. Another 10 packages expose
-typed PHP APIs and select native NSH features at build time: `push`, `speech`,
-`photos`, `editor`, `rich-editor`, `terminal`, `charts`, `emoji-picker`,
-`math` and `syntax-highlight`. Each has a separate repository.
+The [1.0.0 catalog](/catalog) includes 100 plugins: 50 in the SDK source tree
+and 50 in independent repositories. A plugin can supply a PHP library, expose
+a native backend or select an NSH feature at build time.
 
 ## Test a package locally
 
-With the Linux 0.4.0 SDK,
-`surface new` copies the catalog into the ignored `.surface/packages/`
-directory. Composer mirrors only the packages you select into `vendor/`.
-Composer 2 and PHP 8.4.1+ are development dependencies.
+Use a [full SDK kit](/guide/install) to try an existing package:
 
 ```sh
 surface new hello
 cd hello
-COMPOSER_DISABLE_NETWORK=1 composer require surfacephp/device
+surface plugin add device
 surface check .
 ```
-
-The embedded SDK supplies `surfacephp/surface`. Package versions follow
-Surface Go's exact constraints; each package also records its pinned Git
-revision. Developers do not need credentials for the individual repositories.
-On a fresh clone, copy `packages/` from the matching SDK into `.surface/`
-before `composer install`. The lock file contains project-relative paths.
 
 Compare the [platform checks](/plugin-platforms) before declaring support.
 
 ## Shared plugin skeleton
 
 From a recursive SDK checkout, use the pinned
-[plugin skeleton](https://github.com/SurfacePHP/plugin-skeleton):
+[plugin skeleton](https://github.com/SurfacePHP/plugin-skeleton/tree/v1.0.0):
 
 ```sh
 composer plugin:new -- example-device --android
@@ -56,7 +45,7 @@ It does not regenerate implementations. Update the skeleton submodule once
 to share new checks and templates across the SDK checkout.
 
 After `composer install --working-dir=apps/surface-go`, run
-`python3 tests/plugin-packages.py dist/surface-sdk-dev/surface` to check
+`php tests/plugin-packages.php dist/surface-sdk-dev/surface` to check
 the installed feature bindings against the full SDK catalog.
 
 ## Native plugins
@@ -108,7 +97,7 @@ Projects and packages can declare features in `composer.json`:
 Supported names: `clipboard`, `files`, `haptics`, `notifications`, `network`,
 `camera`, `location`, `photos`, `push`, `share`, `speech`,
 `editor`, `rich-editor`, `charts`, `terminal`, `highlight`, `math`, `emoji-picker`.
-Run `python3 scripts/native-features.py <project>` to inspect the selection.
+Run `php scripts/plugins.php features <project>` to inspect the selection.
 Check the packaged binary's `--nsh-api` before relying on optional components.
 `files` enables Picker and FileDialog. The Photos package requests both
 `photos` and `files` for library access and `Photos::pick()` respectively.

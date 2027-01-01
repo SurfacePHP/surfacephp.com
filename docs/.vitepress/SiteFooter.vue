@@ -32,15 +32,15 @@ const repo = 'https://github.com/SurfacePHP/surface'
       <div>
         <strong>Community</strong>
         <a href="/stats">Project stats</a>
-        <a :href="repo">GitHub ↗︎</a>
-        <a href="https://github.com/SurfacePHP/surfacephp.com">Website source ↗︎</a>
+        <a :href="repo + '/tree/v1.0.0'">GitHub ↗︎</a>
+        <a href="https://github.com/SurfacePHP/surfacephp.com/tree/release/1.0.0">Website source ↗︎</a>
         <a :href="repo + '/issues'">Report an issue ↗︎</a>
         <a href="https://opencollective.com/surfacephp">Open Collective ↗︎</a>
       </div>
     </div>
     <div class="base">
       <span>© {{ new Date().getFullYear() }} SurfacePHP</span>
-      <a :href="repo + '/blob/main/LICENSE'">MIT License</a>
+      <a :href="repo + '/blob/v1.0.0/LICENSE'">MIT License</a>
       <a href="#top">Back to top ↑</a>
     </div>
   </footer>

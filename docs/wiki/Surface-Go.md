@@ -48,7 +48,7 @@ without rebuilding or reinstalling the preview APK.
 
 ## Plugins and limitations
 
-Surface Go includes recent projects, theme settings and 23 Android
+Surface Go 1.0.0 includes [33 packages](/catalog?collection=go): 23 native
 plugins, including `surfacephp/qr-scanner`, and 10 NSH feature packages.
 Install any PHP APIs you use in the project on the development computer.
 PHP workers execute on the development
@@ -58,7 +58,7 @@ client build. Local project assets are not yet transported to the client.
 Connections are token-authenticated but unencrypted; use USB or a trusted
 local network.
 
-### Compatibility in development builds
+### Compatibility in 1.0.0
 
 The SDK chooses a shared preview protocol from `Surface-Preview-Protocol`
 and returns `Surface-SDK-Version`. Clients advertise optional renderer

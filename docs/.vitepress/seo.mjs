@@ -3,7 +3,7 @@ import { join } from 'node:path'
 import { Resvg } from '@resvg/resvg-js'
 
 export const descriptions = {
-  catalog: 'Browse SurfacePHP plugins by category and operating system. Compare Android, iOS, Linux, macOS, Windows and tvOS support and find Composer install commands.',
+  catalog: 'Browse 100 SurfacePHP plugins. Filter by platform, category, main catalog, extra catalog or Surface Go. Find PHP examples and install commands.',
   plugins: 'Create a SurfacePHP plugin, expose a PHP API, register native implementations and test your package before submitting it to the catalog.',
   'plugin-platforms': 'Compare native SurfacePHP plugin support across six operating systems. Check hardware requirements, provider dependencies and platform limitations.',
   'guide/build': 'Package PHP apps for desktop and Android. Choose a Linux distribution format, prepare application metadata and test a portable build.',
@@ -13,7 +13,7 @@ export const descriptions = {
   'guide/layout': 'Arrange native PHP components with rows and columns, control spacing and apply styles to a desktop or mobile interface.',
   'guide/lists': 'Render dynamic lists in SurfacePHP and use stable component IDs to keep actions attached to the right item.',
   'guide/navigation': 'Switch between native screens in PHP and handle navigation state and back actions in a SurfacePHP app.',
-  'guide/plugins': 'Install a native plugin with Composer, check platform support and include the package in a SurfacePHP application.',
+  'guide/plugins': 'Configure the main and extra catalogs, add a plugin with the SurfacePHP CLI and update managed dependencies.',
   'guide/project': 'Explore a native SurfacePHP project, from the app.php entry point to Composer dependencies and SDK files.',
   'guide/screens': 'Adapt a SurfacePHP layout to different window sizes and mobile screens using responsive PHP components.',
   'guide/signals': 'Keep state across renders with SurfacePHP signals. Connect a slider to a progress indicator and handle native events in PHP.',

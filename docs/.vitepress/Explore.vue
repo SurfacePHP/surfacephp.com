@@ -49,8 +49,8 @@ const levels = Array.from({ length: 55 }, (_, i) =>
         </div>
       </article>
       <article class="wide">
-        <h3><a href="/catalog">Plugins <ArrowUpRight /></a></h3>
-        <p>Pick a package to see its PHP API and installation command.</p>
+        <h3><a href="/catalog">100 plugins <ArrowUpRight /></a></h3>
+        <p>Filter by platform, explore PHP examples and copy install commands.</p>
         <div class="visual">
           <div class="icons">
             <a v-for="([slug, name, icon], index) in plugins" :key="slug" :href="`/plugins/${slug}`" :aria-label="name" :title="name" :style="mounted ? { '--delay': `${index * 800 - 7200}ms` } : undefined">
@@ -61,7 +61,7 @@ const levels = Array.from({ length: 55 }, (_, i) =>
       </article>
       <article class="wide product" id="studio-preview">
         <h3><a href="/studio">Surface Studio <ArrowUpRight /></a></h3>
-        <p>Manage projects and run builds locally or on GitHub Actions.</p>
+        <p>Manage projects, add plugins and run local builds from the SDK.</p>
         <div class="visual preview">
           <img src="/studio/Overview.webp" alt="Surface Studio project overview" loading="lazy">
         </div>

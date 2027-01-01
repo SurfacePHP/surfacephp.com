@@ -30,9 +30,9 @@ export async function studioRelease() {
   return selectStudioRelease(await json(`${github}/surface/releases?per_page=100`))
 }
 const platforms = [
-  ['Linux', /^surface-sdk-linux-.*\.zip$/],
-  ['macOS', /^surface-sdk-macos-.*\.zip$/],
-  ['Windows', /^surface-sdk-windows-.*\.zip$/],
+  ['Linux', /^(?:surface-sdk|SurfacePHP-[\d.]+)-linux-.*\.zip$/],
+  ['macOS', /^(?:surface-sdk|SurfacePHP-[\d.]+)-macos-.*\.zip$/],
+  ['Windows', /^(?:surface-sdk|SurfacePHP-[\d.]+)-windows-.*\.zip$/],
   ['Android', /\.apk$/],
   ['iOS simulator', /-ios-simulator\.app\.zip$/]
 ]

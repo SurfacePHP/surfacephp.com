@@ -1,0 +1,602 @@
+{
+    "admob": {
+        "title": "AdMob",
+        "description": "Google Mobile Ads for SurfacePHP on Android and iOS.",
+        "version": "1.0.0",
+        "source": "plugin"
+    },
+    "app-info": {
+        "title": "App Info",
+        "description": "Name, version, build, data directory.",
+        "version": "1.0.0",
+        "source": "sdk"
+    },
+    "archive": {
+        "title": "Archive",
+        "description": "ZIP creation, inspection and extraction.",
+        "version": "1.0.0",
+        "source": "sdk"
+    },
+    "audio-recorder": {
+        "title": "Audio Recorder",
+        "description": "Foreground microphone recording, pause, resume, cancel.",
+        "version": "1.0.0",
+        "source": "sdk"
+    },
+    "background-tasks": {
+        "title": "Background Tasks",
+        "description": "Schedule a job on Android and collect completed job IDs when your app resumes.",
+        "version": "1.0.0",
+        "source": "plugin"
+    },
+    "battery": {
+        "title": "Battery",
+        "description": "Level and charging state.",
+        "version": "1.0.0",
+        "source": "sdk"
+    },
+    "biometrics": {
+        "title": "Biometrics",
+        "description": "Ask the system to verify the user before unlocking a private screen.",
+        "version": "1.0.0",
+        "source": "plugin"
+    },
+    "ble": {
+        "title": "Bluetooth LE",
+        "description": "Find nearby Bluetooth devices and exchange bytes over GATT.",
+        "version": "1.0.0",
+        "source": "plugin"
+    },
+    "business-calendar": {
+        "title": "Business Calendar",
+        "description": "Working dates and holiday-aware deadlines.",
+        "version": "1.0.0",
+        "source": "sdk"
+    },
+    "cache": {
+        "title": "Cache",
+        "description": "Expiration and eviction.",
+        "version": "1.0.0",
+        "source": "sdk"
+    },
+    "calendar": {
+        "title": "Calendar",
+        "description": "Open the system calendar with a new event ready for review.",
+        "version": "1.0.0",
+        "source": "plugin"
+    },
+    "camera": {
+        "title": "Camera",
+        "description": "Capture a JPEG with the system camera and save it in your app’s private storage.",
+        "version": "1.0.0",
+        "source": "plugin"
+    },
+    "charts": {
+        "title": "Charts",
+        "description": "Turn PHP arrays into native bar and line charts.",
+        "version": "1.0.0",
+        "source": "plugin"
+    },
+    "clipboard": {
+        "title": "Clipboard",
+        "description": "Copy and paste plain text through the system clipboard.",
+        "version": "1.0.0",
+        "source": "plugin"
+    },
+    "color": {
+        "title": "Color",
+        "description": "Accessible foreground selection and sRGB color mixing.",
+        "version": "1.0.0",
+        "source": "sdk"
+    },
+    "contacts": {
+        "title": "Contacts",
+        "description": "Let the user choose a phone number or create a contact without reading their address book.",
+        "version": "1.0.0",
+        "source": "plugin"
+    },
+    "crash-reporting": {
+        "title": "Crash Reporting",
+        "description": "Opt-in Sentry reporting on Android and iOS for native crashes and handled PHP exceptions.",
+        "version": "1.0.0",
+        "source": "extra"
+    },
+    "cron": {
+        "title": "Cron",
+        "description": "Numeric cron schedules and bounded next-run lookup.",
+        "version": "1.0.0",
+        "source": "sdk"
+    },
+    "csv": {
+        "title": "CSV",
+        "description": "Import and export tabular data.",
+        "version": "1.0.0",
+        "source": "sdk"
+    },
+    "data-grid": {
+        "title": "Data Grid",
+        "description": "Filtered sortable pages for table models.",
+        "version": "1.0.0",
+        "source": "sdk"
+    },
+    "debounce": {
+        "title": "Debounce",
+        "description": "Coalesce rapid input changes by key.",
+        "version": "1.0.0",
+        "source": "sdk"
+    },
+    "deep-links": {
+        "title": "Deep Links",
+        "description": "Receive mobile and desktop links and validate OAuth callbacks.",
+        "version": "1.0.0",
+        "source": "extra"
+    },
+    "device": {
+        "title": "Device",
+        "description": "Read the platform and CPU architecture without collecting device identifiers.",
+        "version": "1.0.0",
+        "source": "plugin"
+    },
+    "document-scanner": {
+        "title": "Document Scanner",
+        "description": "Document scanning with optional OCR via Android ML Kit and iOS VisionKit.",
+        "version": "1.0.0",
+        "source": "extra"
+    },
+    "editor": {
+        "title": "Code Editor",
+        "description": "Edit source code or compare two revisions in a native view.",
+        "version": "1.0.0",
+        "source": "plugin"
+    },
+    "emoji-picker": {
+        "title": "Emoji Picker",
+        "description": "Let users search for an emoji and select it in a native picker.",
+        "version": "1.0.0",
+        "source": "plugin"
+    },
+    "event-bus": {
+        "title": "Event Bus",
+        "description": "Prioritized in-process events with one-shot listeners.",
+        "version": "1.0.0",
+        "source": "sdk"
+    },
+    "event-stream": {
+        "title": "Event Stream",
+        "description": "Incremental Server-Sent Events decoding.",
+        "version": "1.0.0",
+        "source": "sdk"
+    },
+    "feature-flags": {
+        "title": "Feature Flags",
+        "description": "Local percentage rollouts and per-user overrides.",
+        "version": "1.0.0",
+        "source": "sdk"
+    },
+    "files": {
+        "title": "Files",
+        "description": "Pick a document or read a large file one chunk at a time.",
+        "version": "1.0.0",
+        "source": "plugin"
+    },
+    "firebase": {
+        "title": "Firebase",
+        "description": "Firebase Cloud Messaging for SurfacePHP on Android and iOS.",
+        "version": "1.0.0",
+        "source": "extra"
+    },
+    "force-update": {
+        "title": "Force Update",
+        "description": "Check the installed build against your minimum supported version.",
+        "version": "1.0.0",
+        "source": "plugin"
+    },
+    "form-validator": {
+        "title": "Form Validator",
+        "description": "Field-level validation errors for PHP forms.",
+        "version": "1.0.0",
+        "source": "sdk"
+    },
+    "fuzzy-search": {
+        "title": "Fuzzy Search",
+        "description": "Ranked Unicode subsequence search for command palettes.",
+        "version": "1.0.0",
+        "source": "sdk"
+    },
+    "geo": {
+        "title": "Geo",
+        "description": "Distance, bearing, polyline and polyline6.",
+        "version": "1.0.0",
+        "source": "sdk"
+    },
+    "geocoding": {
+        "title": "Geocoding",
+        "description": "Search and reverse geocoding.",
+        "version": "1.0.0",
+        "source": "sdk"
+    },
+    "geofencing": {
+        "title": "Geofencing",
+        "description": "Region entry and exit events via Google Play Services and Core Location.",
+        "version": "1.0.0",
+        "source": "extra"
+    },
+    "haptics": {
+        "title": "Haptics",
+        "description": "Give a tap or confirmation a short physical response.",
+        "version": "1.0.0",
+        "source": "plugin"
+    },
+    "icalendar": {
+        "title": "iCalendar",
+        "description": "Export timed events as UTF-8 iCalendar files.",
+        "version": "1.0.0",
+        "source": "sdk"
+    },
+    "identicon": {
+        "title": "Identicon",
+        "description": "Deterministic SVG placeholder avatars.",
+        "version": "1.0.0",
+        "source": "sdk"
+    },
+    "image-cropper": {
+        "title": "Image Cropper",
+        "description": "Pixel rectangle to PNG.",
+        "version": "1.0.0",
+        "source": "sdk"
+    },
+    "in-app-purchases": {
+        "title": "In-App Purchases",
+        "description": "StoreKit and Google Play Billing for SurfacePHP.",
+        "version": "1.0.0",
+        "source": "extra"
+    },
+    "in-app-review": {
+        "title": "In-App Review",
+        "description": "Request a prompt or open the listing.",
+        "version": "1.0.0",
+        "source": "sdk"
+    },
+    "input-mask": {
+        "title": "Input Mask",
+        "description": "Reversible Unicode masks for text inputs.",
+        "version": "1.0.0",
+        "source": "sdk"
+    },
+    "json-lines": {
+        "title": "JSON Lines",
+        "description": "Stream JSON Lines from arbitrary byte chunks.",
+        "version": "1.0.0",
+        "source": "sdk"
+    },
+    "json-merge-patch": {
+        "title": "JSON Merge Patch",
+        "description": "Calculate and apply JSON Merge Patch updates.",
+        "version": "1.0.0",
+        "source": "sdk"
+    },
+    "live-activities": {
+        "title": "Live Activities",
+        "description": "ActivityKit progress on iOS and ongoing Android progress notifications.",
+        "version": "1.0.0",
+        "source": "extra"
+    },
+    "localization": {
+        "title": "Localization",
+        "description": "Local translations with fallback and integer plurals.",
+        "version": "1.0.0",
+        "source": "sdk"
+    },
+    "location": {
+        "title": "Location",
+        "description": "Get one foreground location fix without background tracking.",
+        "version": "1.0.0",
+        "source": "plugin"
+    },
+    "map-tiles": {
+        "title": "Map Tiles",
+        "description": "Web Mercator XYZ tile coordinates and bounds.",
+        "version": "1.0.0",
+        "source": "sdk"
+    },
+    "math": {
+        "title": "Math",
+        "description": "Render TeX equations on their own or inside Markdown.",
+        "version": "1.0.0",
+        "source": "plugin"
+    },
+    "media-pipeline": {
+        "title": "Media Pipeline",
+        "description": "Prepare app-private photos and videos for upload with SurfacePHP.",
+        "version": "1.0.0",
+        "source": "extra"
+    },
+    "media-player": {
+        "title": "Media Player",
+        "description": "Streaming audio and video for SurfacePHP on mobile and desktop.",
+        "version": "1.0.0",
+        "source": "extra"
+    },
+    "money": {
+        "title": "Money",
+        "description": "Exact decimal amounts and fair integer splits.",
+        "version": "1.0.0",
+        "source": "sdk"
+    },
+    "multipart": {
+        "title": "Multipart",
+        "description": "Build binary multipart form-data requests.",
+        "version": "1.0.0",
+        "source": "sdk"
+    },
+    "native-maps": {
+        "title": "Native Maps",
+        "description": "Show an interactive OpenStreetMap marker or open directions in a maps app.",
+        "version": "1.0.0",
+        "source": "plugin"
+    },
+    "network": {
+        "title": "Network",
+        "description": "Check the active connection before starting a transfer.",
+        "version": "1.0.0",
+        "source": "plugin"
+    },
+    "nfc": {
+        "title": "NFC",
+        "description": "Inspect a nearby tag or read and replace NDEF text.",
+        "version": "1.0.0",
+        "source": "plugin"
+    },
+    "notifications": {
+        "title": "Notifications",
+        "description": "Post an immediate local notification through the operating system.",
+        "version": "1.0.0",
+        "source": "plugin"
+    },
+    "offline-sync": {
+        "title": "Offline Sync",
+        "description": "Persistent offline records and incremental synchronization for SurfacePHP.",
+        "version": "1.0.0",
+        "source": "extra"
+    },
+    "passkeys": {
+        "title": "Passkeys",
+        "description": "Passkeys via Android Credential Manager and Apple AuthenticationServices.",
+        "version": "1.0.0",
+        "source": "extra"
+    },
+    "path-provider": {
+        "title": "Path Provider",
+        "description": "Data, cache and temporary directories.",
+        "version": "1.0.0",
+        "source": "sdk"
+    },
+    "pdf": {
+        "title": "PDF",
+        "description": "Paginated text reports.",
+        "version": "1.0.0",
+        "source": "sdk"
+    },
+    "permissions": {
+        "title": "Permissions",
+        "description": "Check a runtime permission or ask the user to grant it.",
+        "version": "1.0.0",
+        "source": "plugin"
+    },
+    "photos": {
+        "title": "Photos",
+        "description": "Choose images from the system picker or browse the photo library.",
+        "version": "1.0.0",
+        "source": "plugin"
+    },
+    "preferences": {
+        "title": "Preferences",
+        "description": "Persistent per-profile values.",
+        "version": "1.0.0",
+        "source": "sdk"
+    },
+    "printing": {
+        "title": "Printing",
+        "description": "System PDF print dialog.",
+        "version": "1.0.0",
+        "source": "sdk"
+    },
+    "push": {
+        "title": "Push Notifications",
+        "description": "Check for a push provider and handle remote notification events.",
+        "version": "1.0.0",
+        "source": "plugin"
+    },
+    "qr-generator": {
+        "title": "QR Generator",
+        "description": "Matrix and SVG output.",
+        "version": "1.0.0",
+        "source": "sdk"
+    },
+    "qr-scanner": {
+        "title": "QR Scanner",
+        "description": "Scan QR codes and barcodes locally with the device camera.",
+        "version": "1.0.0",
+        "source": "plugin"
+    },
+    "rate-limiter": {
+        "title": "Rate Limiter",
+        "description": "Sliding-window admission with retry timing.",
+        "version": "1.0.0",
+        "source": "sdk"
+    },
+    "retry-policy": {
+        "title": "Retry Policy",
+        "description": "Capped exponential backoff and HTTP retry decisions.",
+        "version": "1.0.0",
+        "source": "sdk"
+    },
+    "rich-editor": {
+        "title": "Rich Text Editor",
+        "description": "Edit a structured document in a native rich text view.",
+        "version": "1.0.0",
+        "source": "plugin"
+    },
+    "screenshots": {
+        "title": "Screenshots",
+        "description": "Capture your app window as a PNG or block screenshots on sensitive screens.",
+        "version": "1.0.0",
+        "source": "plugin"
+    },
+    "secure-storage": {
+        "title": "Secure Storage",
+        "description": "Store small secrets using the platform’s protected storage.",
+        "version": "1.0.0",
+        "source": "plugin"
+    },
+    "sensors": {
+        "title": "Sensors",
+        "description": "Accelerometer and gyroscope samples.",
+        "version": "1.0.0",
+        "source": "sdk"
+    },
+    "share": {
+        "title": "Share",
+        "description": "Send text or private files to another app through the system share sheet.",
+        "version": "1.0.0",
+        "source": "plugin"
+    },
+    "share-target": {
+        "title": "Share Target",
+        "description": "Receive Android shares and iOS Share Extension imports.",
+        "version": "1.0.0",
+        "source": "extra"
+    },
+    "shortcuts": {
+        "title": "Shortcuts",
+        "description": "Put frequent actions on the Android launcher.",
+        "version": "1.0.0",
+        "source": "plugin"
+    },
+    "signature-pad": {
+        "title": "Signature Pad",
+        "description": "Record pointer strokes and export a signature as SVG.",
+        "version": "1.0.0",
+        "source": "sdk"
+    },
+    "social-auth": {
+        "title": "Social Auth",
+        "description": "Google sign-in on Android and Sign in with Apple on iOS for SurfacePHP.",
+        "version": "1.0.0",
+        "source": "extra"
+    },
+    "speech": {
+        "title": "Speech Recognition",
+        "description": "Transcribe speech with the device’s recognition service.",
+        "version": "1.0.0",
+        "source": "plugin"
+    },
+    "sqlite": {
+        "title": "SQLite",
+        "description": "Transactional SQLite document collections for mobile and desktop.",
+        "version": "1.0.0",
+        "source": "extra"
+    },
+    "state-machine": {
+        "title": "State Machine",
+        "description": "Explicit state transitions for finite UI flows.",
+        "version": "1.0.0",
+        "source": "sdk"
+    },
+    "stripe": {
+        "title": "Stripe",
+        "description": "Stripe PaymentSheet, Google Pay and Apple Pay for SurfacePHP.",
+        "version": "1.0.0",
+        "source": "extra"
+    },
+    "subtitles": {
+        "title": "Subtitles",
+        "description": "Generate WebVTT and SubRip caption tracks.",
+        "version": "1.0.0",
+        "source": "sdk"
+    },
+    "syntax-highlight": {
+        "title": "Syntax Highlighting",
+        "description": "Display highlighted source code without executing it.",
+        "version": "1.0.0",
+        "source": "plugin"
+    },
+    "task-queue": {
+        "title": "Task Queue",
+        "description": "In-memory FIFO jobs with expiring leases and delayed retries.",
+        "version": "1.0.0",
+        "source": "sdk"
+    },
+    "terminal": {
+        "title": "Terminal",
+        "description": "Display terminal output and handle keyboard input in a native view.",
+        "version": "1.0.0",
+        "source": "plugin"
+    },
+    "text-diff": {
+        "title": "Text Diff",
+        "description": "Minimal line edits for revision previews.",
+        "version": "1.0.0",
+        "source": "sdk"
+    },
+    "text-to-speech": {
+        "title": "Text to Speech",
+        "description": "Read text aloud with the device’s installed voices.",
+        "version": "1.0.0",
+        "source": "plugin"
+    },
+    "timezone": {
+        "title": "Timezone",
+        "description": "Schedule across DST changes.",
+        "version": "1.0.0",
+        "source": "sdk"
+    },
+    "tree-view": {
+        "title": "Tree View",
+        "description": "Flatten hierarchical data for expandable lists.",
+        "version": "1.0.0",
+        "source": "sdk"
+    },
+    "undo-redo": {
+        "title": "Undo Redo",
+        "description": "Bounded undo and redo history for editor state.",
+        "version": "1.0.0",
+        "source": "sdk"
+    },
+    "unit-converter": {
+        "title": "Unit Converter",
+        "description": "Convert length, mass, volume, temperature and speed.",
+        "version": "1.0.0",
+        "source": "sdk"
+    },
+    "url-launcher": {
+        "title": "URL Launcher",
+        "description": "Request an external URL handler.",
+        "version": "1.0.0",
+        "source": "sdk"
+    },
+    "vcard": {
+        "title": "vCard",
+        "description": "Read and write a single text contact in vCard 4.0.",
+        "version": "1.0.0",
+        "source": "sdk"
+    },
+    "wav": {
+        "title": "WAV",
+        "description": "Read and write canonical PCM16 WAV buffers.",
+        "version": "1.0.0",
+        "source": "sdk"
+    },
+    "websocket": {
+        "title": "WebSocket",
+        "description": "Poll-driven client.",
+        "version": "1.0.0",
+        "source": "sdk"
+    },
+    "widgets": {
+        "title": "Widgets",
+        "description": "Home screen text widgets for Android and iOS.",
+        "version": "1.0.0",
+        "source": "extra"
+    }
+}

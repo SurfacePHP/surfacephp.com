@@ -4,7 +4,7 @@ description: Start Surface Studio, run a PHP project, build a desktop ZIP locall
 
 # Surface Studio
 
-Surface Studio is a free, [open-source](https://github.com/SurfacePHP/studio)
+Surface Studio 1.0.0 is a free, [open-source](https://github.com/SurfacePHP/studio/tree/v1.0.0)
 dashboard that runs on your computer. You can create an app, test it and
 download a desktop build without an account.
 
@@ -28,8 +28,8 @@ For a ZIP, extract the entire archive and open a terminal beside the launcher:
 | Linux x64 or Apple silicon Mac | `./surface studio` |
 | Windows x64 (PowerShell) | `.\surface.cmd studio` |
 
-For Linux packages and AppImage, follow the [instructions for your format](/studio#install).
-With Flatpak, keep projects in `~/SurfaceProjects` so the sandbox can access them.
+For a [full kit](/guide/install#choose-a-build), follow `START-HERE.md` in the
+extracted folder instead. The kit includes the main plugin catalog.
 
 Studio opens [127.0.0.1:8731](http://127.0.0.1:8731/) in your browser.
 Use `surface studio --no-open` to open the page yourself. Keep the terminal
@@ -49,8 +49,8 @@ terminal to stop it.
 4. Stop the task before you build. Studio runs one local task at a time.
 
 Only open projects you trust. Checks and builds execute code as your user.
-Installing plugins from **Plugins** requires Composer on `PATH` and changes
-the project files directly.
+Installing from **Plugins** changes project files directly. Configure the
+[plugin catalogs](/guide/plugins) in the same shell before starting Studio.
 
 ![Studio overview showing a successful project check and desktop build](/studio/Overview.webp)
 
@@ -75,6 +75,12 @@ Packaging requires `zip` on Linux, `tar.exe` on Windows or `ditto` on macOS.
 ![Studio build settings with local and GitHub Actions options](/studio/Builds.webp)
 
 ## Build on GitHub Actions
+
+::: warning 1.0.0 release
+Use **This computer** for 1.0.0. The remote workflow requires a separately
+signed `SHA256SUMS.sig`, which is unavailable for this release. Keep signature
+verification enabled. The instructions below apply to signed channels.
+:::
 
 To make a Windows ZIP from Linux, for example, select **Windows** as the
 target and **GitHub Actions** as the build location. The runner builds the

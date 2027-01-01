@@ -10,6 +10,14 @@ import { icons } from './pluginIcons.js'
 
 const categories = [...new Set(packages.map(item => item.category))].sort()
 const category = ref('')
+const collections = {
+  all: ['All', () => true],
+  main: ['Main catalog', item => item.source !== 'extra'],
+  extra: ['Extra catalog', item => item.source === 'extra'],
+  sdk: ['Built into SDK', item => item.source === 'sdk'],
+  go: ['Surface Go', item => item.go]
+}
+const collection = ref('all')
 const selected = ref([])
 const search = ref('')
 const reverse = ref(false)
@@ -23,6 +31,7 @@ let timer
 onMounted(() => {
   const params = new URLSearchParams(location.search)
   search.value = params.get('q') || ''
+  if (Object.hasOwn(collections, params.get('collection'))) collection.value = params.get('collection')
   selected.value = platforms.filter(os => params.getAll('platform').includes(os))
   if (categories.includes(params.get('category'))) category.value = params.get('category')
   reverse.value = params.get('sort') === 'desc'
@@ -30,12 +39,12 @@ onMounted(() => {
   if (Number.isInteger(requested) && requested > 0) page.value = Math.min(requested, pageCount.value)
 })
 
-watch([search, category, selected, reverse], () => { page.value = 1 }, { flush: 'sync' })
-watch([search, category, selected, reverse, page], () => {
+watch([search, category, selected, collection, reverse], () => { page.value = 1 }, { flush: 'sync' })
+watch([search, category, selected, collection, reverse, page], () => {
   const url = new URL(location.href)
   url.searchParams.delete('platform')
   for (const os of selected.value) url.searchParams.append('platform', os)
-  for (const [key, value] of Object.entries({ q: search.value, category: category.value, sort: reverse.value ? 'desc' : '' })) {
+  for (const [key, value] of Object.entries({ q: search.value, category: category.value, collection: collection.value === 'all' ? '' : collection.value, sort: reverse.value ? 'desc' : '' })) {
     if (value) url.searchParams.set(key, value)
     else url.searchParams.delete(key)
   }
@@ -46,7 +55,7 @@ watch([search, category, selected, reverse, page], () => {
 
 const matches = computed(() => {
   const query = search.value.trim().toLowerCase()
-  return packages.filter(item => selected.value.every(os => item.platforms.includes(os)) &&
+  return packages.filter(item => collections[collection.value][1](item) && selected.value.every(os => item.platforms.includes(os)) &&
     `${item.name} ${item.title} ${item.description} ${item.category}`.toLowerCase().includes(query))
 })
 const results = computed(() => {
@@ -63,11 +72,11 @@ async function showPage(number) {
   directory.value.scrollIntoView({ block: 'start' })
 }
 
-async function copy(name) {
+async function copy({ name, slug }) {
   clearTimeout(timer)
   copied.value = fallback.value = ''
   try {
-    await navigator.clipboard.writeText(`composer require ${name}`)
+    await navigator.clipboard.writeText(`surface plugin add ${slug}`)
     copied.value = name
     timer = setTimeout(() => copied.value = '', 1800)
   } catch {
@@ -104,12 +113,13 @@ function submit(event) {
   <div class="surface">
     <main class="catalog">
       <h1>Plugin <em>catalog.</em></h1>
+      <p>SurfacePHP 1.0.0 · 84 plugins in the <a href="/guide/plugins#main-catalog">full SDK kit</a> and 16 in the <a href="/guide/plugins#extra-catalog">extra catalog</a>.</p>
       <button class="submit-plugin" aria-haspopup="dialog" @click="submission.showModal()">
         <Plus :size="17" /> Submit a plugin
       </button>
       <dialog ref="submission" aria-labelledby="submit-title" closedby="any" @click.self="dismissBackdrop">
         <div class="dialog-heading">
-          <h1 id="submit-title">Submit a plugin</h1>
+          <h2 id="submit-title">Submit a plugin</h2>
           <button type="button" aria-label="Close" @click="submission.close()"><X :size="20" /></button>
         </div>
         <form @submit.prevent="submit">
@@ -135,11 +145,16 @@ function submit(event) {
             </button>
           </div>
           <div class="resources">
-            <a href="/plugins">Installation guide <ArrowUpRight :size="16" /></a>
+            <a href="/guide/plugins">Installation guide <ArrowUpRight :size="16" /></a>
             <a href="/plugin-platforms">Platform support <ArrowUpRight :size="16" /></a>
           </div>
         </aside>
         <section aria-label="Plugins">
+          <div class="collections" role="group" aria-label="Plugin collection">
+            <button v-for="([label, test], key) in collections" :key="key" :aria-pressed="collection === key" @click="collection = key">
+              {{ label }} <small>{{ packages.filter(test).length }}</small>
+            </button>
+          </div>
           <div class="filters">
             <div class="query">
               <Search :size="19" />
@@ -158,7 +173,7 @@ function submit(event) {
           </fieldset>
           <div class="count">
             <span role="status">{{ results.length }} {{ results.length === 1 ? 'plugin' : 'plugins' }}<template v-if="pageCount > 1"> · Page {{ page }} of {{ pageCount }}</template></span>
-            <button v-if="search || category || selected.length" @click="search = ''; category = ''; selected = []">Reset filters</button>
+            <button v-if="search || category || selected.length || collection !== 'all'" @click="search = ''; category = ''; selected = []; collection = 'all'">Reset filters</button>
           </div>
           <ul>
             <li v-for="item in visible" :key="item.slug">
@@ -170,16 +185,15 @@ function submit(event) {
                 <h2><a :href="`/plugins/${item.slug}`">{{ item.title }} <ArrowUpRight :size="18" /></a></h2>
                 <PluginPublisher :name="item.name" />
                 <p>{{ item.description }}</p>
-                <PluginPlatforms :targets="item.platforms" :preview="!item.version" />
+                <PluginPlatforms :targets="item.platforms" />
                 <div class="meta">
-                  <span>{{ item.category }}</span>
-                  <span v-if="!item.version">Details →</span>
-                  <button v-else :aria-label="`Copy install command for ${item.title}`" :title="`composer require ${item.name}`" @click="copy(item.name)">
+                  <span>{{ item.category }} · {{ item.source === 'extra' ? 'Extra' : item.source === 'sdk' ? 'SDK' : 'Main' }}</span>
+                  <button :aria-label="`Copy install command for ${item.title}`" :title="`surface plugin add ${item.slug}`" @click="copy(item)">
                     <Check v-if="copied === item.name" :size="15" /><Copy v-else :size="15" />
                     <span aria-live="polite">{{ copied === item.name ? 'Copied' : 'Install' }}</span>
                   </button>
                 </div>
-                <code v-if="fallback === item.name">composer require {{ item.name }}</code>
+                <code v-if="fallback === item.name">surface plugin add {{ item.slug }}</code>
               </article>
             </li>
           </ul>
@@ -204,13 +218,14 @@ p a, li a:hover { color: var(--accent) }
 .submit-plugin { margin: 24px 0 36px }
 @media (min-width: 740px) {
   .submit-plugin { position: absolute; top: 82px; right: 0; margin: 0 }
-  .catalog > h1 { margin-bottom: 36px }
+  .catalog > h1 { margin-bottom: 12px }
+  .catalog > p { margin-bottom: 36px }
 }
 dialog { margin: auto; width: min(500px, 92vw); max-height: 90dvh; padding: clamp(18px, 4vw, 28px); color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 18px 60px #0003 }
 dialog:modal { overscroll-behavior: contain }
 dialog::backdrop { background: #0008; overflow: hidden; overscroll-behavior: contain }
 .dialog-heading { display: flex; align-items: center; justify-content: space-between }
-.dialog-heading h1 { margin: 0; font-size: 26px; letter-spacing: -.04em }
+.catalog .dialog-heading h2 { margin: 0; font-size: 26px; letter-spacing: -.04em }
 .dialog-heading button { display: grid; place-items: center; width: 40px; height: 40px; margin: -6px; border-radius: 8px }
 .dialog-heading button:hover { background: var(--vp-c-bg-alt) }
 dialog p { margin-top: 10px; font-size: 14px; line-height: 1.5 }
@@ -235,6 +250,10 @@ aside { align-self: start; position: sticky; top: 24px; font-size: 15px }
 .resources a { padding-block: 7px }
 .resources a:hover, .count button, .meta button:hover { color: var(--accent) }
 .filters { display: grid; grid-template-columns: minmax(0, 1fr) 140px; gap: 12px }
+.collections { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px }
+.collections button { font-size: 14px; padding: 8px 11px; border-radius: 8px; color: var(--muted); border: 1px solid var(--line) }
+.collections small { margin-left: 3px; font-variant-numeric: tabular-nums }
+.collections button:hover, .collections button[aria-pressed=true] { color: var(--accent); background: var(--vp-c-brand-soft); border-color: var(--accent) }
 .query { position: relative }
 .query svg { position: absolute; top: 16px; left: 16px; color: var(--muted) }
 .query input { padding-left: 46px }

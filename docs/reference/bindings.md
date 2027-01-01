@@ -4,7 +4,7 @@ editLink: false
 
 # Modules & classes
 
-Linux SDK 0.4.0 · `surface --nsh-api`. An exported name does not guarantee support on every target.
+Linux SDK 1.0.0 · `surface --nsh-api`. An exported name does not guarantee support on every target.
 
 Use `Nsh::module()` for module calls and `NshClass` for native handles.
 See [calling native code](/wiki/Native-API#nsh-components) for examples.
@@ -17,6 +17,12 @@ A trailing `?` marks an optional argument. Getters appear without parentheses.
 `nsh/base`
 
 - `show(options)` - async
+
+### DiffView
+
+`nsh/base`
+
+- `stats(oldText, newText, options?)` - sync
 
 ### RichEditorApi
 
@@ -81,6 +87,16 @@ A trailing `?` marks an optional argument. Getters appear without parentheses.
 - `link(options?)` - sync
 - `characterCount(options?)` - sync
 - `suggestion(options?)` - sync
+- `search(options?)` - sync
+- `setSearchState(query, range?)` - sync
+- `findNext()` - sync
+- `findNextNoWrap()` - sync
+- `findPrev()` - sync
+- `findPrevNoWrap()` - sync
+- `replaceNext()` - sync
+- `replaceNextNoWrap()` - sync
+- `replaceCurrent()` - sync
+- `replaceAll()` - sync
 - `withMention(schema, options?)` - sync
 - `setLink(attrs)` - sync
 - `toggleLink(attrs?)` - sync
@@ -169,6 +185,7 @@ A trailing `?` marks an optional argument. Getters appear without parentheses.
 - `presentLimitedPicker()` - async
 - `pickerViewAvailable()` - sync
 - `loadPicked(id, options?)` - async
+- `pickVideo()` - async
 - `on(event, listener)` - sync
 
 ### Push
@@ -249,6 +266,16 @@ A trailing `?` marks an optional argument. Getters appear without parentheses.
 
 - `dismiss()` - op
 
+### MediaSession
+
+`nsh`
+
+- `metadata` - getter
+- `setMetadata(metadata)` - sync
+- `playbackState` - getter
+- `setPlaybackState(state)` - sync
+- `setActionHandler(action, handler)` - sync
+
 ### Notifications
 
 `nsh`
@@ -306,6 +333,7 @@ A trailing `?` marks an optional argument. Getters appear without parentheses.
 
 `nsh/desktop`
 
+- `launch()` - sync
 - `quit()` - op
 - `setQuitMode(quitMode)` - op
 - `setQuitRequestOptions(options)` - op
@@ -314,6 +342,24 @@ A trailing `?` marks an optional argument. Getters appear without parentheses.
 - `launchAtLogin()` - async
 - `setLaunchAtLogin(enabled)` - async
 - `on(event, listener)` - sync
+
+### DesktopFiles
+
+`nsh/desktop`
+
+- `openPath(path)` - async
+- `revealPath(path)` - async
+- `moveToTrash(path)` - async
+
+### FileDialog
+
+`nsh/desktop`
+
+- `openFile(options?)` - async
+- `openFiles(options?)` - async
+- `openFolder(options?)` - async
+- `openFolders(options?)` - async
+- `saveFile(options?)` - async
 
 ### AppSettings
 
@@ -363,6 +409,7 @@ A trailing `?` marks an optional argument. Getters appear without parentheses.
 - `exit(code?)` - sync
 - `env` - getter
 - `dataDir` - getter
+- `cacheDir` - getter
 - `logFile` - getter
 
 ### WebSocket
@@ -384,6 +431,9 @@ A trailing `?` marks an optional argument. Getters appear without parentheses.
 - `downloadPackage(onProgress?)` - async
 - `restartToPackage()` - async
 - `runningPackage()` - sync
+- `checkForExtension(id, options?)` - async
+- `downloadExtension(available, onProgress?)` - async
+- `installedExtensions()` - sync
 - `shellInfo()` - sync
 
 ### Fs
@@ -530,6 +580,13 @@ A trailing `?` marks an optional argument. Getters appear without parentheses.
 - `configure(options?)` - static
 - `extend(config)` - static
 
+### RichDecorationViewProps
+
+`nsh/base`
+
+- `editor` - getter
+- `getPos()` - method
+
 ### RichEditorPlugin
 
 `nsh/base`
@@ -564,7 +621,7 @@ A trailing `?` marks an optional argument. Getters appear without parentheses.
 - `findParentNode(name, pos?)` - method
 - `nodeAt(pos)` - method
 - `resolve(pos)` - method
-- `coordsAtPos(pos)` - method
+- `coordsAtPos(pos, side?)` - method
 - `posAtCoords(coords)` - method
 - `pageCoordsAtPos(pos)` - method
 - `nodeRect(pos)` - method
@@ -597,6 +654,8 @@ A trailing `?` marks an optional argument. Getters appear without parentheses.
 - `characters(mode?)` - method
 - `words()` - method
 - `characterLimit` - getter
+- `getSearchState()` - method
+- `getMatchHighlights()` - method
 
 ### RichExtension
 

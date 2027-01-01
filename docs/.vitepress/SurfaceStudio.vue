@@ -5,8 +5,8 @@ import InstallCommand from './InstallCommand.vue'
 import ProductTitle from './ProductTitle.vue'
 import { data as snapshot } from './studio.data.js'
 
-const repo = 'https://github.com/SurfacePHP/studio'
-const release = ref(snapshot)
+const repo = 'https://github.com/SurfacePHP/studio/tree/v1.0.0'
+const release = ref(snapshot || { tag: 'v1.0.0', files: ['SHA256SUMS'] })
 const releases = 'https://github.com/SurfacePHP/surface/releases'
 const notes = computed(() => release.value ? `${releases}/tag/${release.value.tag}` : releases)
 const base = computed(() => `${releases}/download/${release.value?.tag}`)
@@ -59,7 +59,7 @@ onMounted(() => {
 })
 const screens = [
   { name: 'Overview', icon: LayoutDashboard, alt: 'Atlas project with a successful desktop build and project check', text: 'Open a project, run it locally and see how the last build went.' },
-  { name: 'Builds', icon: Hammer, alt: 'Build settings for a Linux ZIP on this computer', text: 'Build local changes on your computer or a pushed branch on GitHub Actions.' },
+  { name: 'Builds', icon: Hammer, alt: 'Build settings for a Linux ZIP on this computer', text: 'Choose the package format and build on your computer.' },
   { name: 'MCP', icon: Plug, alt: 'MCP setup for Claude Code with checks and builds disabled', text: 'Let a coding agent inspect logs. Checks and builds require your permission.' }
 ]
 const active = ref(screens[0])
@@ -75,7 +75,7 @@ const active = ref(screens[0])
         <a class="start" href="#install"><Download :size="18" /> {{ os ? `Get Studio for ${os}` : 'Get Studio' }}</a>
         <InstallCommand command="surface studio" label="Copy launch command" />
       </div>
-      <div class="meta">Included in the SDK · Free and <a :href="repo">open source</a> · <a :href="notes">Release notes ↗︎</a></div>
+      <div class="meta">Studio 1.0.0 · Included in the SDK · <a :href="repo">Open source</a> · <a href="https://github.com/SurfacePHP/studio/releases/tag/v1.0.0">Release notes ↗︎</a></div>
     </section>
 
     <div class="gallery">
@@ -99,7 +99,7 @@ const active = ref(screens[0])
     <section id="install" aria-labelledby="install-title">
       <div>
         <h2 id="install-title">Get Surface Studio</h2>
-        <p><strong v-if="release?.prerelease">Preview release. </strong>Each download includes Studio, the SurfacePHP SDK and PHP. No account, Composer or Bun required.</p>
+        <p>Each download includes Studio, the SurfacePHP SDK and PHP. For plugin management, <a href="/guide/install#choose-a-build">download the full kit with 84 plugins →</a></p>
         <div class="release-links">
           <a href="/wiki/Surface-Studio">Studio guide →</a>
           <a :href="notes">All downloads <ArrowUpRight :size="16" /></a>
@@ -141,9 +141,9 @@ const active = ref(screens[0])
       </article>
       <article>
         <Hammer />
-        <h3>Build for another OS</h3>
-        <p>Need a Windows ZIP from Linux? Push your branch, choose Windows in Builds and let GitHub Actions run the job. GitHub’s usage limits apply.</p>
-        <a href="/wiki/Surface-Studio#build-on-github-actions">Set up GitHub Actions →</a>
+        <h3>Build locally</h3>
+        <p>Choose This computer in Builds. Remote builds require a signed checksum manifest unavailable for 1.0.0.</p>
+        <a href="/wiki/Surface-Studio#build-a-desktop-zip">Export a desktop ZIP →</a>
       </article>
       <article>
         <Plug />

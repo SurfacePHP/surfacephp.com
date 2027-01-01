@@ -1,32 +1,13 @@
-<p align="center">
-  <a href="https://github.com/SurfacePHP/surface"><img src="docs/banner.svg" alt="SurfacePHP Shortcuts" width="100%"></a>
-</p>
-
-<p align="center"><strong>Put frequent actions on the Android launcher.</strong></p>
-
-<p align="center">
-  <a href="https://packagist.org/packages/surfacephp/shortcuts"><img alt="Packagist downloads" src="https://img.shields.io/packagist/dt/surfacephp/shortcuts?style=flat-square&amp;logo=packagist"></a>
-</p>
-
-<p align="center">
-  <a href="#installation">Installation</a> ·
-  <a href="#usage">Usage</a> ·
-  <a href="src/Shortcuts.php">PHP API</a> ·
-  <a href="https://github.com/SurfacePHP/surface/blob/main/docs/plugins.md">Plugin guide</a> ·
-  <a href="LICENSE">MIT</a> ·
-  <a href="#sponsors">Sponsors</a>
-</p>
-
-## Installation
-
-```sh
-composer require surfacephp/shortcuts
-```
+# Shortcuts
 
 Rebuild your Android app (API 33+).
 
 On iOS the development backend provides up to four dynamic Home Screen
 quick actions. `take()` consumes the launch or resume action. `pin()` returns false.
+`set()` returns `false` when all four slots are used by other IDs. Handle a
+rejection if the system fails to apply a change. The SDK's
+`tests/apple-callbacks.php --package shortcuts` exercises the scene delegate,
+replacement, removal and repeated consumption.
 
 ## Usage
 
@@ -51,6 +32,17 @@ Dynamic launcher shortcuts. set adds or updates one shortcut. take returns the l
 
 </details>
 
-## Sponsors
+## Desktop support
 
-**Sponsored by [Layeron](https://layeron.dev) and [Farlook](https://farlook.dev).** · [Open Collective](https://opencollective.com/surfacephp) · [Become a sponsor](https://github.com/SurfacePHP/surface#sponsors)
+Packaged desktop apps: `set()` creates an XDG launcher, Windows Start Menu
+link or macOS `.command` under `~/Applications`. Use a unique `SURFACE_APP_ID`.
+IDs use up to 64 ASCII letters, digits, `_` or `-`. `take()` reads the
+process launch once. Desktop `pin()` returns `false`.
+
+## Migration to 1.0.0
+
+Keep IDs stable and recreate desktop launchers after moving an application.
+Blank identifiers or labels fail in PHP. Handle missing launcher support,
+OS limits and rejected requests before showing a success message. The SDK's
+`tests/android-actions.php` updates an existing shortcut, cancels and accepts
+pin requests, launches the icon and checks one-time ID consumption.

@@ -15,58 +15,34 @@ The launcher does not copy your project files or assets to the phone.
 
 ## Android quick start
 
-[Download the signed APK](/dev-client) for Android 13 or newer. Install
-it on your phone and [pair your device](#pair-your-device). Run `surface dev .`
-or `surface go .` in the project directory. The public APK includes a QR
-scanner for pairing and disables remote plugin calls. No Composer setup
-is required on your phone.
+Download the [development-signed Android APK](/dev-client) for Android 13+
+and [pair your device](#pair-your-device). The 1.0.0 example includes
+Device, Force Update and QR Scanner. Use a trusted network.
 
 ## iOS Simulator quick start
 
-1. [Download the iOS Simulator ZIP](/dev-client) on an Apple silicon Mac.
-   Extract `DevClient.app` and open an iPhone simulator running iOS 17 or later in Xcode.
-2. Drag `DevClient.app` onto the simulator or run `xcrun simctl install booted DevClient.app`.
-3. Start `surface dev .` or `surface go .` on your Mac. Open Surface Dev Client,
-   choose **Enter server manually**, enter `http://127.0.0.1:8765` and the
-   token from the terminal, then tap **Connect**.
-
-This ZIP runs only in Simulator. It uses manual pairing and has no remote
-plugin operations. For a physical iPhone or custom plugins, follow the steps below.
+For a ready-made Simulator ZIP, use [Surface Go](/go). For a custom client,
+install the package below, then [build on macOS](#ios-on-macos).
+The Dev Client 1.0.0 release provides a prebuilt APK for Android only.
 
 ## Requirements
 
-- A native [SurfacePHP project](./Getting-Started.md) with `app.php`, PHP
-  8.4.1 or newer and Composer.
-- An SDK with [launcher icon support](https://github.com/SurfacePHP/surface/commit/13922365a6837b5e73d3cf68af901b1c4f65ee7f).
-  Older builders may silently use their bundled launcher. Check the SDK
-  revision before building, even if `--dev` is available.
-- Linux with the [Android toolchain](https://github.com/SurfacePHP/surface/tree/6f2c314e5e13ea2a14bc5827a6873e774ccc3be2/platform/android)
-  or a Mac with [Xcode and the Apple toolchain](https://github.com/SurfacePHP/surface/tree/6f2c314e5e13ea2a14bc5827a6873e774ccc3be2/platform/apple).
+- A native [SurfacePHP project](./Getting-Started.md) and the [full SDK kit](/guide/install).
+- Linux with the [Android toolchain](https://github.com/SurfacePHP/surface/tree/v1.0.0/platform/android)
+  or macOS with [Xcode and the Apple toolchain](https://github.com/SurfacePHP/surface/tree/v1.0.0/platform/apple).
   Windows can host the preview server.
-
-Get the [latest release](https://github.com/SurfacePHP/dev-client/releases/latest)
-or install the [Composer package](https://packagist.org/packages/surfacephp/dev-client).
-For the standard plugin catalog, use [Surface Go](/go).
 
 ## Install in your project
 
-Run these commands in the folder containing `app.php`:
+In the folder containing `app.php`, install the launcher and optional QR scanner:
 
 ```sh
-composer require --dev surfacephp/dev-client
+surface plugin add dev-client qr-scanner
 ```
 
-Keep development dependencies installed during the build. The builder copies
-the launcher from the package. Add your [native plugins](/catalog) and finish
-their platform configuration before building. For optional QR pairing, run:
-
-```sh
-composer require surfacephp/qr-scanner
-```
-
-Use a separate development ID, signing key and test account. Register the
-development ID and debug certificate with any providers that require them.
-An app with the same ID and signing key can access existing app data.
+Add the [plugins](/catalog) your project needs and complete their platform
+configuration. Use a separate development ID, signing key and test account.
+Register the development ID and certificate with any providers you use.
 
 ## Android on Linux
 

@@ -4,7 +4,7 @@ editLink: false
 
 # Text & data
 
-[All components](./components) · Linux SDK 0.4.0 · `surface --nsh-api`. An exported name does not guarantee support on every target.
+[All components](./components) · Linux SDK 1.0.0 · `surface --nsh-api`. An exported name does not guarantee support on every target.
 
 Properties are optional unless marked required. Pass event names as keys in `handlers`.
 
@@ -40,33 +40,33 @@ Properties are optional unless marked required. Pass event names as keys in `han
 
 **Render callbacks:** `renderCell`, `renderHeaderCell`
 
-**Events:** `selectionChange`, `rowPress`, `columnPress`, `doublePress`, `rowActivate`, `contextMenu`, `sortChange`, `columnResize`, `columnMove`, `visibleRowsChange`, `visibleColumnsChange`, `loadMore`
+**Events:** `selectionChange`, `rowPress`, `columnPress`, `doublePress`, `rowActivate`, `contextMenu`, `sortChange`, `columnResize`, `columnMove`, `visibleRowsChange`, `visibleColumnsChange`, `loadMore`, `scroll`
 
-**Methods:** `scrollToRow(row, animated?)`, `scrollToColumn(key, animated?)`, `selection()`, `select(selection?)`, `visibleRows()`, `visibleColumns()`, `columnWidths()`, `setColumnWidth(key, width)`, `fitColumn(key)`, `dump(start?, end?)`, `copy()`, `focus()`, `menuTarget()`, `clearMenuTarget()`, `blur()`
+**Methods:** `scrollOffset()`, `scrollToOffset(offset, animated?)`, `scrollToRow(row, animated?)`, `scrollToColumn(key, animated?)`, `selection()`, `select(selection?)`, `visibleRows()`, `visibleColumns()`, `columnWidths()`, `setColumnWidth(key, width)`, `fitColumn(key)`, `dump(start?, end?)`, `copy()`, `focus()`, `menuTarget()`, `clearMenuTarget()`, `blur()`
 
 ## DiffView
 
 `nsh-base`
 
-**Props:** `oldValue`, `newValue`, `patch`, `language`, `ignoreWhitespace`, `layout`, `inline`, `indicators`, `contextLines`, `expandAll`, `lineNumbers`, `background`, `fontFamily`, `fontSize`, `lineHeight`, `classes`, `styles`, `softWrap`, `contentInset`, `selectLineOnPress`, `annotations`
+**Props:** `oldValue`, `newValue`, `patch`, `language`, `ignoreWhitespace`, `layout`, `inline`, `indicators`, `contextLines`, `expandAll`, `lineNumbers`, `background`, `fontFamily`, `fontSize`, `lineHeight`, `classes`, `styles`, `softWrap`, `contentInset`, `selectLineOnPress`, `annotations`, `decorations`, `highlighting`
 
 **Render callbacks:** `renderSeparator`, `renderHunkActions`, `renderAnnotation`, `renderAddAnnotation`, `renderFileHeader`
 
-**Events:** `change`, `lineNumberPress`, `statsChange`, `lineSelectionChange`, `fileToggle`, `scroll`, `hunkBoundsChange`
+**Events:** `change`, `lineNumberPress`, `statsChange`, `lineSelectionChange`, `fileToggle`, `scroll`, `hunkBoundsChange`, `visibleRangeChange`
 
-**Methods:** `hunks()`, `stats()`, `goToHunk(index)`, `revertHunk(index)`, `acceptHunk(index)`, `expand(gap, direction?, lines?)`, `expandAll()`, `collapseAll()`, `selectedLines()`, `setSelectedLines(range?)`, `selectedText()`, `nextHunk()`, `previousHunk()`, `currentHunk()`, `files()`, `scrollToFile(path)`, `collapseFile(path)`, `expandFile(path)`, `toggleFile(path)`, `hunkBounds()`, `scrollOffset()`, `setScrollOffset(offset)`
+**Methods:** `hunks()`, `stats()`, `goToHunk(index)`, `revealLine(side, line, options?)`, `revertHunk(index)`, `acceptHunk(index)`, `expand(gap, direction?, lines?)`, `expandAll()`, `collapseAll()`, `lineInfo(side, line)`, `selectedLines()`, `setSelectedLines(range?)`, `selectedText()`, `nextHunk()`, `previousHunk()`, `currentHunk()`, `files()`, `scrollToFile(path)`, `collapseFile(path)`, `expandFile(path)`, `toggleFile(path)`, `hunkBounds()`, `visibleRange()`, `scrollOffset()`, `setScrollOffset(offset)`
 
 ## Editor
 
 `nsh-base`
 
-**Props:** `value`, `defaultValue`, `language`, `placeholder`, `readOnly`, `autoFocus`, `lineNumbers`, `softWrap`, `tabSize`, `hardTabs`, `folding`, `autoClose`, `autoIndent`, `activeLine`, `indentGuides`, `scrollBeyondLastLine`, `scrollbarInset`, `fontFamily`, `fontSize`, `lineHeight`, `search`, `diagnostics`, `decorations`, `blocks`, `gutterDecorationsWidth`, `classes`, `styles`, `accessibilityLabel`, `showWhitespaces`, `rulers`, `minRows`, `maxRows`, `cursorSurroundingLines`, `foldRanges`, `highlighting`, `completion`, `completionTriggerCharacters`, `inlineCompletionDelay`
+**Props:** `value`, `defaultValue`, `language`, `placeholder`, `readOnly`, `autoFocus`, `lineNumbers`, `softWrap`, `tabSize`, `hardTabs`, `folding`, `autoClose`, `autoIndent`, `activeLine`, `indentGuides`, `scrollBeyondLastLine`, `scrollbarInset`, `fontFamily`, `fontSize`, `lineHeight`, `search`, `diagnostics`, `decorations`, `blocks`, `gutterDecorationsWidth`, `classes`, `styles`, `accessibilityLabel`, `showWhitespaces`, `rulers`, `minRows`, `maxRows`, `cursorSurroundingLines`, `foldRanges`, `highlighting`, `completion`, `completionTriggerCharacters`, `inlineCompletionDelay`, `pasteBehavior`
 
 **Render callbacks:** `renderBlock`
 
-**Events:** `change`, `selectionChange`, `focus`, `blur`, `searchChange`, `lineNumberPress`, `contextMenu`, `hover`, `hoverEnd`, `textPress`, `findWithSelection`, `foldChange`, `completionRequest`, `completionAccept`, `inlineCompletionRequest`, `definitionRequest`, `codeActionRequest`, `scroll`
+**Events:** `change`, `selectionChange`, `focus`, `blur`, `searchChange`, `lineNumberPress`, `contextMenu`, `hover`, `hoverEnd`, `textPress`, `findWithSelection`, `foldChange`, `completionRequest`, `completionAccept`, `inlineCompletionRequest`, `definitionRequest`, `codeActionRequest`, `scroll`, `paste`
 
-**Methods:** `focus()`, `blur()`, `value()`, `setValue(value)`, `edit(edits)`, `insert(text)`, `selections()`, `setSelections(selections)`, `run(command)`, `replace(text)`, `replaceAll(text)`, `fold(line)`, `unfold(line)`, `scrollToLine(line)`, `canUndo()`, `canRedo()`, `caretBounds()`, `rangeBounds(range)`, `scrollOffset()`, `setScrollOffset(offset)`, `visibleRange()`, `selectedText()`, `offsetToPosition(offset)`, `positionToOffset(position)`, `revealPosition(position, center)`, `goToLine(line)`, `foldRecursive(line)`, `unfoldRecursive(line)`, `foldLevel(level)`, `foldRange(range)`, `folds()`, `setFolds(folds)`, `showCompletions()`, `presentCompletions(id, items, incomplete?)`, `hideCompletions()`, `presentInlineCompletion(id, text)`, `hideInlineCompletion()`, `presentDefinitionLink(id, range)`, `hideDefinitionLink()`
+**Methods:** `focus()`, `blur()`, `value()`, `setValue(value)`, `edit(edits)`, `insert(text)`, `selections()`, `setSelections(selections)`, `run(command)`, `replace(text)`, `replaceAll(text)`, `fold(line)`, `unfold(line)`, `scrollToLine(line)`, `revealLineAtTop(line)`, `canUndo()`, `canRedo()`, `caretBounds()`, `rangeBounds(range)`, `offsetAt(point)`, `scrollOffset()`, `setScrollOffset(offset)`, `visibleRange()`, `selectedText()`, `offsetToPosition(offset)`, `positionToOffset(position)`, `revealPosition(position, center)`, `goToLine(line)`, `foldRecursive(line)`, `unfoldRecursive(line)`, `foldLevel(level)`, `foldRange(range)`, `folds()`, `setFolds(folds)`, `showCompletions()`, `presentCompletions(id, items, incomplete?)`, `hideCompletions()`, `presentInlineCompletion(id, text)`, `hideInlineCompletion()`, `presentDefinitionLink(id, range)`, `hideDefinitionLink()`
 
 ## Pagination
 
@@ -146,7 +146,7 @@ Properties are optional unless marked required. Pass event names as keys in `han
 
 `nsh-base`
 
-**Props:** `scrollback`, `fontFamily`, `fontSize`, `lineHeight`, `accessibilityLabel`, `cursorClass`, `cursorStyle`, `sendComposing`
+**Props:** `scrollback`, `fontFamily`, `fontSize`, `lineHeight`, `accessibilityLabel`, `cursorBlink`, `cursorClass`, `cursorStyle`, `sendComposing`, `readOnly`, `palette`
 
 **Events:** `data`, `resize`, `titleChange`, `bell`
 
@@ -156,15 +156,15 @@ Properties are optional unless marked required. Pass event names as keys in `han
 
 `core-primitive`
 
-**Props:** `text`, `value`, `style`, `testID`, `disabled`, `focusable`, `animations`, `accessible`, `accessibilityLabel`, `accessibilityHint`, `accessibilityElementsHidden`, `accessibilityRole`, `accessibilityState`, `accessibilityLiveRegion`, `accessibilityDescription`
+**Props:** `accessibilityActions`, `accessibilityActiveDescendant`, `accessibilityControls`, `accessibilityDescribedBy`, `accessibilityDescription`, `accessibilityElementsHidden`, `accessibilityHint`, `accessibilityLabel`, `accessibilityLevel`, `accessibilityLiveRegion`, `accessibilityRole`, `accessibilityState`, `accessibilityValue`, `accessible`, `activeStyle`, `adjustsFontSizeToFit`, `allowFontScaling`, `animations`, `backdrop`, `backdropMaterial`, `canDrop`, `captureKeys`, `checkedStyle`, `claimTouches`, `class`, `classList`, `copyText`, `delayLongPress`, `disabled`, `disabledStyle`, `dragPreview`, `dragValue`, `element`, `elevation`, `expandedStyle`, `focusStyle`, `focusVisibleStyle`, `focusWithinStyle`, `focusable`, `hitSlop`, `hoverStyle`, `importantForAccessibility`, `indeterminateStyle`, `keepTouches`, `maxFontSizeMultiplier`, `minimumFontScale`, `nativeID`, `pan`, `panActivation`, `pinch`, `pressedStyle`, `ripple`, `role`, `rotation`, `scrollEdgeElement`, `selectedStyle`, `sharedBounds`, `sharedElement`, `sharedResize`, `sharedScope`, `sharedTransition`, `style`, `testID`, `text`, `tooltip`, `value`, `windowControl`, `windowDrag`, `windowResize`
 
-**Events:** `press`, `pressDown`, `pressUp`, `focus`, `blur`
+**Events:** `accessibilityAction`, `auxClick`, `blur`, `contextMenu`, `dragEnter`, `dragLeave`, `dragOver`, `drop`, `fileDragEnter`, `fileDragLeave`, `fileDragOver`, `fileDrop`, `focus`, `focusIn`, `focusOut`, `keyDown`, `keyUp`, `layout`, `longPress`, `mouseEnter`, `mouseLeave`, `mouseMove`, `mouseUp`, `panEnd`, `panStart`, `pinch`, `pinchEnd`, `pinchStart`, `press`, `pressDown`, `pressUp`, `responderEnd`, `responderGrant`, `responderMove`, `responderReject`, `responderRelease`, `responderStart`, `responderTerminate`, `rotationEnd`, `rotationStart`, `textDrop`, `textLayout`, `touch`, `wheel`
 
 ## TextView
 
 `nsh-base`
 
-**Props:** `markdown`, `html`, `document`, `options`, `extensions`, `classes`, `styles`, `selectable`, `links`, `contextMenu`, `codeBlockScrollbar`, `codeBlockLanguageLabel`, `tableScrollbar`, `codeBlockActions`
+**Props:** `markdown`, `html`, `document`, `options`, `extensions`, `classes`, `styles`, `selectable`, `searchMatches`, `currentSearchMatch`, `links`, `contextMenu`, `codeBlockScrollbar`, `codeBlockLanguageLabel`, `tableScrollbar`, `codeBlockActions`
 
 **Slots:** `streamingCaret`
 
@@ -172,7 +172,7 @@ Properties are optional unless marked required. Pass event names as keys in `han
 
 **Events:** `linkPress`, `imagePress`, `taskPress`, `codeBlockAction`, `selectionChange`, `contextMenuSelect`
 
-**Methods:** `selectedText(options?)`
+**Methods:** `selectedText(options?)`, `revealRange(range)`
 
 ## Tree
 
@@ -184,6 +184,6 @@ Properties are optional unless marked required. Pass event names as keys in `han
 
 **Render callbacks:** `renderItem`
 
-**Events:** `expandedChange`, `selectedChange`, `expand`, `collapse`, `action`
+**Events:** `expandedChange`, `selectedChange`, `expand`, `collapse`, `action`, `itemPress`
 
 **Methods:** `focus()`, `revealItem(id)`

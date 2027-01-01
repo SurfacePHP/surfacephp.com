@@ -4,7 +4,7 @@ editLink: false
 
 # Inputs & controls
 
-[All components](./components) · Linux SDK 0.4.0 · `surface --nsh-api`. An exported name does not guarantee support on every target.
+[All components](./components) · Linux SDK 1.0.0 · `surface --nsh-api`. An exported name does not guarantee support on every target.
 
 Properties are optional unless marked required. Pass event names as keys in `handlers`.
 
@@ -12,7 +12,7 @@ Properties are optional unless marked required. Pass event names as keys in `han
 
 `nsh-base`
 
-**Props:** `disabled`, `selected`, `selectedStyle`, `busy`, `expanded`, `hasPopup`, `accessibilityLabel`, `accessibilityHint`, `role`, `hitSlop`
+**Props:** `disabled`, `selected`, `selectedStyle`, `busy`, `expanded`, `hasPopup`, `accessibilityLabel`, `accessibilityHint`, `role`, `accessibilityState`, `hitSlop`
 
 **Children:** `children`
 
@@ -92,19 +92,21 @@ Properties are optional unless marked required. Pass event names as keys in `han
 
 `nsh-base`
 
-**Props:** `items`, `multiple`, `value`, `defaultValue`, `open`, `defaultOpen`, `placeholder`, `query`, `defaultQuery`, `cleanable`, `disabled`, `accessibilityLabel`, `accessibilityDescribedBy`, `placement`, `align`, `offset`, `margin`, `popupClass`, `popupStyle`, `popupStartingClass`, `popupStartingStyle`, `popupEndingClass`, `popupEndingStyle`, `backdropClass`, `backdropStyle`, `listClass`, `listStyle`, `itemClass`, `itemStyle`, `groupClass`, `groupStyle`, `inputClass`, `inputStyle`, `inputTestID`, `footerClass`, `footerStyle`, `clearButtonClass`, `clearButtonStyle`, `clearButtonAccessibilityLabel`
+**Props:** `items`, `multiple`, `value`, `defaultValue`, `open`, `defaultOpen`, `placeholder`, `query`, `defaultQuery`, `filterable`, `loading`, `cleanable`, `disabled`, `accessibilityLabel`, `accessibilityDescribedBy`, `presentation`, `placement`, `align`, `offset`, `margin`, `popupClass`, `popupStyle`, `popupMacos`, `popupWindows`, `popupStartingClass`, `popupStartingStyle`, `popupEndingClass`, `popupEndingStyle`, `backdropClass`, `backdropStyle`, `listClass`, `listStyle`, `itemClass`, `itemStyle`, `groupClass`, `groupStyle`, `inputClass`, `inputStyle`, `inputTestID`, `autoFocus`, `footerClass`, `footerStyle`, `clearButtonClass`, `clearButtonStyle`, `clearButtonAccessibilityLabel`
 
-**Slots:** `clearButton`, `triggerButton`, `prefix`, `suffix`, `empty`, `footer`
+**Slots:** `clearButton`, `triggerButton`, `prefix`, `suffix`, `header`, `empty`, `footer`
 
 **Render callbacks:** `renderItem`, `renderGroup`
 
-**Events:** `change`, `confirm`, `queryChange`, `openChange`, `open`, `close`, `cancel`
+**Events:** `change`, `confirm`, `queryChange`, `openChange`, `open`, `close`, `cancel`, `position`
+
+**Methods:** `focus()`
 
 ## DatePicker
 
 `nsh-base`
 
-**Props:** `value`, `defaultValue`, `range`, `open`, `defaultOpen`, `disabled`, `accessibilityLabel`, `accessibilityDescribedBy`, `dateFormat`, `timePrecision`, `hourCycle`, `defaultTime`, `defaultMonth`, `cleanable`, `presets`, `numberOfMonths`, `firstDayOfWeek`, `disabledMatcher`, `yearRange`, `placement`, `align`, `offset`, `margin`, `popupClass`, `popupStyle`, `popupStartingClass`, `popupStartingStyle`, `popupEndingClass`, `popupEndingStyle`, `backdropClass`, `backdropStyle`, `contentClass`, `contentStyle`, `presetsClass`, `presetsStyle`, `presetClass`, `presetStyle`, `presetDescriptionClass`, `presetDescriptionStyle`, `calendarClass`, `calendarStyle`, `previousAccessibilityLabel`, `nextAccessibilityLabel`, `headerClass`, `headerStyle`, `bodyClass`, `bodyStyle`, `monthClass`, `monthStyle`, `rowClass`, `rowStyle`, `itemClass`, `itemStyle`, `timeClass`, `timeStyle`, `timeFieldClass`, `timeFieldStyle`, `timeAccessibilityLabel`, `segmentClass`, `segmentStyle`, `separatorClass`, `separatorStyle`, `clearButtonClass`, `clearButtonStyle`, `clearButtonAccessibilityLabel`
+**Props:** `value`, `defaultValue`, `range`, `open`, `defaultOpen`, `disabled`, `accessibilityLabel`, `accessibilityDescribedBy`, `dateFormat`, `timePrecision`, `hourCycle`, `defaultTime`, `defaultMonth`, `cleanable`, `presets`, `numberOfMonths`, `firstDayOfWeek`, `disabledMatcher`, `yearRange`, `presentation`, `placement`, `align`, `offset`, `margin`, `popupClass`, `popupStyle`, `popupMacos`, `popupWindows`, `popupStartingClass`, `popupStartingStyle`, `popupEndingClass`, `popupEndingStyle`, `backdropClass`, `backdropStyle`, `contentClass`, `contentStyle`, `presetsClass`, `presetsStyle`, `presetClass`, `presetStyle`, `presetDescriptionClass`, `presetDescriptionStyle`, `calendarClass`, `calendarStyle`, `previousAccessibilityLabel`, `nextAccessibilityLabel`, `headerClass`, `headerStyle`, `bodyClass`, `bodyStyle`, `monthClass`, `monthStyle`, `rowClass`, `rowStyle`, `itemClass`, `itemStyle`, `timeClass`, `timeStyle`, `timeFieldClass`, `timeFieldStyle`, `timeAccessibilityLabel`, `segmentClass`, `segmentStyle`, `separatorClass`, `separatorStyle`, `clearButtonClass`, `clearButtonStyle`, `clearButtonAccessibilityLabel`
 
 **Slots:** `timeLabel`, `clearButton`, `trigger`, `header`, `footer`
 
@@ -130,17 +132,17 @@ Properties are optional unless marked required. Pass event names as keys in `han
 
 `core-primitive`
 
-**Props:** `value`, `placeholder`, `masked`, `multiline`, `readonly`, `autoFocus`, `selectTextOnFocus`, `caret`, `autoCapitalize`, `autoCorrect`, `autoFill`, `keyboardType`, `returnKeyType`, `submitBehavior`, `style`, `testID`, `disabled`, `focusable`, `animations`, `accessible`, `accessibilityLabel`, `accessibilityHint`, `accessibilityElementsHidden`, `accessibilityRole`, `accessibilityState`, `accessibilityLiveRegion`, `accessibilityDescription`
+**Props:** `accessibilityActions`, `accessibilityActiveDescendant`, `accessibilityControls`, `accessibilityDescribedBy`, `accessibilityDescription`, `accessibilityElementsHidden`, `accessibilityHint`, `accessibilityLabel`, `accessibilityLevel`, `accessibilityLiveRegion`, `accessibilityRole`, `accessibilityState`, `accessibilityValue`, `accessible`, `activeStyle`, `allowFontScaling`, `animations`, `autoCapitalize`, `autoComplete`, `autoCorrect`, `autoFill`, `autoFocus`, `backdrop`, `backdropMaterial`, `canDrop`, `captureKeys`, `caret`, `caretColor`, `checkedStyle`, `claimTouches`, `class`, `classList`, `copyText`, `defaultValue`, `delayLongPress`, `disabled`, `disabledStyle`, `dragPreview`, `dragValue`, `element`, `elevation`, `expandedStyle`, `focusStyle`, `focusVisibleStyle`, `focusWithinStyle`, `focusable`, `hitSlop`, `hoverStyle`, `importantForAccessibility`, `indeterminateStyle`, `inputAccessoryViewID`, `keepTouches`, `keyboardAppearance`, `keyboardType`, `masked`, `maxFontSizeMultiplier`, `maxLength`, `multiline`, `nativeID`, `pan`, `panActivation`, `pasteBehavior`, `pasteMaxSize`, `pinch`, `placeholder`, `placeholderColor`, `pressedStyle`, `readonly`, `returnKeyType`, `ripple`, `role`, `rotation`, `scrollEdgeElement`, `scrollbar`, `selectTextOnFocus`, `selectedRange`, `selectedStyle`, `selectionColor`, `sharedBounds`, `sharedElement`, `sharedResize`, `sharedScope`, `sharedTransition`, `spellCheck`, `style`, `submitBehavior`, `testID`, `textContentType`, `tooltip`, `value`, `windowControl`, `windowDrag`, `windowResize`
 
-**Events:** `change`, `submit`, `press`, `pressDown`, `pressUp`, `focus`, `blur`
+**Events:** `accessibilityAction`, `auxClick`, `blur`, `caretMove`, `change`, `compositionChange`, `contentSizeChange`, `contextMenu`, `dragEnter`, `dragLeave`, `dragOver`, `drop`, `fileDragEnter`, `fileDragLeave`, `fileDragOver`, `fileDrop`, `focus`, `focusIn`, `focusOut`, `keyDown`, `keyPress`, `keyUp`, `layout`, `longPress`, `mouseEnter`, `mouseLeave`, `mouseMove`, `mouseUp`, `panEnd`, `panStart`, `paste`, `pinch`, `pinchEnd`, `pinchStart`, `press`, `pressDown`, `pressUp`, `responderEnd`, `responderGrant`, `responderMove`, `responderReject`, `responderRelease`, `responderStart`, `responderTerminate`, `rotationEnd`, `rotationStart`, `selectionChange`, `submit`, `textDrop`, `touch`, `wheel`
 
 ## InputAccessoryView
 
 `core-primitive`
 
-**Props:** `nativeId`, `native_id`, `style`, `testID`, `disabled`, `focusable`, `animations`, `accessible`, `accessibilityLabel`, `accessibilityHint`, `accessibilityElementsHidden`, `accessibilityRole`, `accessibilityState`, `accessibilityLiveRegion`, `accessibilityDescription`
+**Props:** `accessibilityActions`, `accessibilityActiveDescendant`, `accessibilityControls`, `accessibilityDescribedBy`, `accessibilityDescription`, `accessibilityElementsHidden`, `accessibilityHint`, `accessibilityLabel`, `accessibilityLevel`, `accessibilityLiveRegion`, `accessibilityRole`, `accessibilityState`, `accessibilityValue`, `accessible`, `activeStyle`, `animations`, `backdrop`, `backdropMaterial`, `canDrop`, `captureKeys`, `checkedStyle`, `claimTouches`, `class`, `classList`, `copyText`, `delayLongPress`, `disabled`, `disabledStyle`, `dragPreview`, `dragValue`, `element`, `elevation`, `expandedStyle`, `focusStyle`, `focusVisibleStyle`, `focusWithinStyle`, `focusable`, `hitSlop`, `hoverStyle`, `importantForAccessibility`, `indeterminateStyle`, `keepTouches`, `nativeID`, `nativeId`, `native_id`, `pan`, `panActivation`, `pinch`, `pressedStyle`, `ripple`, `role`, `rotation`, `scrollEdgeElement`, `selectedStyle`, `sharedBounds`, `sharedElement`, `sharedResize`, `sharedScope`, `sharedTransition`, `style`, `testID`, `tooltip`, `windowControl`, `windowDrag`, `windowResize`
 
-**Events:** `press`, `pressDown`, `pressUp`, `focus`, `blur`
+**Events:** `accessibilityAction`, `auxClick`, `blur`, `contextMenu`, `dragEnter`, `dragLeave`, `dragOver`, `drop`, `fileDragEnter`, `fileDragLeave`, `fileDragOver`, `fileDrop`, `focus`, `focusIn`, `focusOut`, `keyDown`, `keyUp`, `layout`, `longPress`, `mouseEnter`, `mouseLeave`, `mouseMove`, `mouseUp`, `panEnd`, `panStart`, `pinch`, `pinchEnd`, `pinchStart`, `press`, `pressDown`, `pressUp`, `responderEnd`, `responderGrant`, `responderMove`, `responderReject`, `responderRelease`, `responderStart`, `responderTerminate`, `rotationEnd`, `rotationStart`, `textDrop`, `touch`, `wheel`
 
 ## NumberInput
 
@@ -186,7 +188,7 @@ Properties are optional unless marked required. Pass event names as keys in `han
 
 `nsh-base`
 
-**Props:** `checked`, `disabled`, `checkedStyle`, `accessibilityLabel`, `hitSlop`
+**Props:** `checked`, `disabled`, `checkedStyle`, `accessibilityLabel`, `invalid`, `hitSlop`
 
 **Children:** `children`
 
@@ -196,7 +198,7 @@ Properties are optional unless marked required. Pass event names as keys in `han
 
 `nsh-base`
 
-**Props:** `axis`, `accessibilityLabel`, `accessibilityDescribedBy`
+**Props:** `axis`, `accessibilityLabel`, `accessibilityDescribedBy`, `invalid`
 
 **Children:** `children`
 
@@ -204,13 +206,13 @@ Properties are optional unless marked required. Pass event names as keys in `han
 
 `nsh-base`
 
-**Props:** `items`, `value`, `defaultValue`, `open`, `defaultOpen`, `placeholder`, `searchable`, `searchPlaceholder`, `searchAccessibilityLabel`, `searchTestID`, `query`, `defaultQuery`, `cleanable`, `disabled`, `accessibilityLabel`, `accessibilityDescribedBy`, `placement`, `align`, `offset`, `margin`, `cover`, `popupClass`, `popupStyle`, `popupStartingClass`, `popupStartingStyle`, `popupEndingClass`, `popupEndingStyle`, `backdropClass`, `backdropStyle`, `listClass`, `listStyle`, `itemClass`, `itemStyle`, `groupClass`, `groupStyle`, `searchClass`, `searchStyle`, `clearButtonClass`, `clearButtonStyle`, `clearButtonAccessibilityLabel`
+**Props:** `items`, `value`, `defaultValue`, `open`, `defaultOpen`, `placeholder`, `searchable`, `searchPlaceholder`, `searchAccessibilityLabel`, `searchTestID`, `query`, `defaultQuery`, `cleanable`, `disabled`, `accessibilityLabel`, `accessibilityDescribedBy`, `presentation`, `placement`, `align`, `offset`, `margin`, `cover`, `popupClass`, `popupStyle`, `popupMacos`, `popupWindows`, `popupStartingClass`, `popupStartingStyle`, `popupEndingClass`, `popupEndingStyle`, `backdropClass`, `backdropStyle`, `listClass`, `listStyle`, `itemClass`, `itemStyle`, `groupClass`, `groupStyle`, `searchClass`, `searchStyle`, `clearButtonClass`, `clearButtonStyle`, `clearButtonAccessibilityLabel`
 
-**Slots:** `clearButton`, `trigger`, `empty`
+**Slots:** `clearButton`, `trigger`, `header`, `empty`
 
 **Render callbacks:** `renderItem`, `renderGroup`
 
-**Events:** `change`, `queryChange`, `openChange`, `open`, `close`, `cancel`
+**Events:** `change`, `queryChange`, `openChange`, `open`, `close`, `cancel`, `position`
 
 ## Slider
 
@@ -224,13 +226,17 @@ Properties are optional unless marked required. Pass event names as keys in `han
 
 **Events:** `change`, `changeEnd`
 
+**Methods:** `focus(thumb?)`
+
 ## Switch
 
 `nsh-base`
 
-**Props:** `checked`, `disabled`, `checkedStyle`, `accessibilityLabel`, `accessibilityHint`, `accessibilityDescribedBy`, `hitSlop`, `trackClass`, `trackStyle`, `thumbClass`, `thumbStyle`
+**Props:** `checked`, `disabled`, `checkedStyle`, `accessibilityLabel`, `accessibilityHint`, `invalid`, `accessibilityDescribedBy`, `hitSlop`, `trackClass`, `trackStyle`, `thumbClass`, `thumbStyle`
 
 **Children:** `children`
+
+**Slots:** `thumb`
 
 **Events:** `change`
 

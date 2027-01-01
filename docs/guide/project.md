@@ -1,16 +1,8 @@
 # Project structure
 
-Run `surface init hello --native` in an empty parent directory. The Linux
-0.4.0 SDK creates a project like this:
-
-```text
-hello/
-├── app.php
-├── composer.json
-├── .gitignore
-└── .surface/
-    └── packages/
-```
+Run `surface new hello` in an empty parent directory. Start with `app.php`
+and `composer.json`. After adding a plugin, the managed project also contains
+`composer.lock`, `vendor/` and `.surface/local/`.
 
 ## Entry point and autoloading
 
@@ -32,12 +24,10 @@ assets bundled with the app, and [Storage](/guide/storage) for files the user ch
 ## Composer and the SDK
 
 The generated `composer.json` advertises the embedded SDK through `provide`.
-Its path repository points to `.surface/packages/*`. For this layout Composer
-can resolve the local [plugin catalog](/catalog) without installing a second SDK.
-
-Commit `app.php`, `composer.json`, the app's `composer.lock` and your source
-files. On a fresh checkout, restore missing path repositories from the matching
-SDK's `packages/` before `composer install`. Do not commit the whole SDK.
+Use `surface plugin add` to select packages from the [catalog](/catalog).
+Commit `app.php`, `composer.json`, `composer.lock` and your sources.
+On a fresh checkout, [configure the matching catalogs](/guide/plugins) and
+run `surface plugin sync` to recreate managed dependencies.
 
 ## Split a screen into files
 

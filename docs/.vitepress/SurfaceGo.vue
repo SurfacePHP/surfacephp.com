@@ -21,7 +21,7 @@ const usb = ref(true)
             <a class="start" :href="downloads.android"><Download :size="18" /> Android APK</a>
             <a :href="downloads.ios"><Download :size="18" /> iOS Simulator ZIP</a>
           </div>
-          <a class="releases" href="https://github.com/SurfacePHP/go/releases">All releases and checksums ↗︎</a>
+          <a class="releases" href="https://github.com/SurfacePHP/go/releases/tag/v1.0.0">Go 1.0.0 · Development-signed APK · Checksums ↗︎</a>
         </div>
         <div class="preview">
           <div class="device" aria-hidden="true">
@@ -58,7 +58,7 @@ const usb = ref(true)
             <RefreshCw />
             <h3>Edit and save</h3>
             <p>PHP runs on your computer. Your phone renders the native interface and sends taps back to PHP. Compatible signal values survive a reload.</p>
-            <a href="/catalog">Browse plugins →</a>
+            <a href="/catalog?collection=go">Browse the 33 included plugins →</a>
             <p>Need a native plugin outside Surface Go? <a href="/dev-client">Use Dev Client →</a></p>
           </article>
         </div>

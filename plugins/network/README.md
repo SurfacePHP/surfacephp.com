@@ -1,29 +1,6 @@
-<p align="center">
-  <a href="https://github.com/SurfacePHP/surface"><img src="docs/banner.svg" alt="SurfacePHP Network" width="100%"></a>
-</p>
+# Network
 
-<p align="center"><strong>Check the active connection before starting a transfer.</strong></p>
-
-<p align="center">
-  <a href="https://packagist.org/packages/surfacephp/network"><img alt="Packagist downloads" src="https://img.shields.io/packagist/dt/surfacephp/network?style=flat-square&amp;logo=packagist"></a>
-</p>
-
-<p align="center">
-  <a href="#installation">Installation</a> ·
-  <a href="#usage">Usage</a> ·
-  <a href="src/Network.php">PHP API</a> ·
-  <a href="https://github.com/SurfacePHP/surface/blob/main/docs/plugins.md">Plugin guide</a> ·
-  <a href="LICENSE">MIT</a> ·
-  <a href="#sponsors">Sponsors</a>
-</p>
-
-## Installation
-
-```sh
-composer require surfacephp/network
-```
-
-Rebuild your app. [Platform support](https://github.com/SurfacePHP/surface/blob/main/docs/plugin-platforms.md)
+Rebuild your app. [Platform support](/plugin-platforms)
 
 ## Usage
 
@@ -44,6 +21,16 @@ Returns a `Surface\NativeRequest` resolving to `connected` (active network capab
 
 </details>
 
-## Sponsors
+## Platforms and migration
 
-**Sponsored by [Layeron](https://layeron.dev) and [Farlook](https://farlook.dev).** · [Open Collective](https://opencollective.com/surfacephp) · [Become a sponsor](https://github.com/SurfacePHP/surface#sponsors)
+Keep the `status()` call when upgrading to 1.0.0. Treat unknown values
+as unknown: iOS and macOS report path connectivity and an `expensive` flag,
+with `internet`, `validated` and `metered` set to `null`. Earlier macOS
+builds inferred internet access from a default route. Use `connected`
+to test the route and handle endpoint failures separately. Each Apple
+monitor stops at the first update, on shutdown or after five seconds.
+Windows uses the
+connection profile. Linux needs NetworkManager and `nmcli`; the request
+rejects when the service is unavailable. Always handle the actual network
+operation's errors separately. The SDK's `tests/android-actions.php` verifies
+an offline snapshot before and after backgrounding.

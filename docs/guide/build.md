@@ -1,8 +1,18 @@
 # Build & distribute
 
-For a graphical workflow, [build a ZIP locally](/wiki/Surface-Studio#build-a-desktop-zip)
-or [build for another OS on GitHub Actions](/wiki/Surface-Studio#build-on-github-actions)
-from Surface Studio.
+With Studio 1.0.0, [build locally](/wiki/Surface-Studio#build-a-desktop-zip).
+The [remote workflow](/wiki/Surface-Studio#build-on-github-actions) requires a signed channel.
+
+| Target | Build host | Formats |
+| --- | --- | --- |
+| Linux | Linux x64 | Bundle, AppImage, Flatpak, Pacman, DEB, RPM |
+| Windows | Windows x64 | Bundle, EXE, MSI, MSIX |
+| macOS | macOS | APP, DMG, PKG |
+| Android | Linux with Android SDK | APK, AAB with `--release` |
+| iOS | macOS with Xcode | APP, IPA with `--release` |
+
+See [packaging and signing](https://github.com/SurfacePHP/surface/blob/v1.0.0/docs/migration-1.0.md#packaging-an-existing-project-with-rc3)
+for platform tools and required credentials.
 
 The commands below use the Linux x64 SDK. Start in the directory containing
 the [counter project](/wiki/Getting-Started). Install any locked Composer
@@ -51,9 +61,8 @@ plain bundle first to separate app failures from missing packaging tools.
 ## Build for Android
 
 For a quick preview use [Surface Go](/wiki/Surface-Go). For an independent
-APK you need an SDK with the Android template or a configured
-[source build](https://github.com/SurfacePHP/surface/tree/main/platform/android).
-The Linux x64 0.4.0 ZIP alone does not include that template.
+APK use the Linux 1.0.0 SDK with the Android template or a configured
+[source build](https://github.com/SurfacePHP/surface/tree/v1.0.0/platform/android).
 
 With the template, JDK 21 and Android SDK 36 configured:
 

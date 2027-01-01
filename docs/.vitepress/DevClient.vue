@@ -19,10 +19,10 @@ const screen = ref('Home')
         <p>Preview your PHP app on Android or in the iOS Simulator. Connect to your local server and see changes as you save.</p>
         <div class="actions">
           <a class="start" :href="downloads.android"><Download :size="18" /> Android APK</a>
-          <a class="simulator" :href="downloads.ios"><Download :size="18" /> iOS Simulator ZIP</a>
+          <a class="simulator" href="/wiki/Dev-Client#ios-simulator-quick-start">Build for iOS →</a>
         </div>
-        <small>Android 13+ · iOS 17+ Simulator on Apple silicon</small>
-        <small><a href="#pair">Pair your device →</a> · <a :href="`${repo}/releases/latest`">Releases and checksums ↗︎</a></small>
+        <small>1.0.0 · Development-signed APK for Android 13+ · iOS 17+ Simulator via Xcode</small>
+        <small><a href="#pair">Pair your device →</a> · <a :href="`${repo}/releases/tag/v1.0.0`">Release and checksum ↗︎</a></small>
       </div>
       <div class="stage-demo">
         <div class="handset" role="group" aria-label="Interactive Dev Client example">
@@ -38,10 +38,12 @@ const screen = ref('Home')
                 <button class="scan" @click="screen = 'Scan QR code'"><ScanQrCode :size="19" /> Scan QR code</button>
                 <button @click="screen = 'Enter server manually'">Enter server manually</button>
               </div>
-              <button @click="screen = 'Native plugins'">Native plugins · 1 <ChevronRight :size="16" /></button>
+              <button @click="screen = 'Native plugins'">Native plugins · 3 <ChevronRight :size="16" /></button>
               <button class="outline" @click="screen = 'Wi-Fi and USB setup'">Wi-Fi and USB setup</button>
             </template>
             <template v-else-if="screen === 'Native plugins'">
+              <a href="/plugins/device">device ↗︎</a>
+              <a href="/plugins/force-update">force_update ↗︎</a>
               <a href="/plugins/qr-scanner">qr_scanner ↗︎</a>
             </template>
             <template v-else>
@@ -69,7 +71,7 @@ const screen = ref('Home')
     <section class="compare">
       <h2>Surface Go or Dev Client?</h2>
       <div><Blocks /><h3>Surface Go</h3><p>Start with a ready-made app. Choose Go when the plugins you need are already included.</p><a href="/go">Get Surface Go →</a></div>
-      <div><Smartphone /><h3>Dev Client</h3><p>The public APK includes the QR scanner for pairing. Custom native plugins, permissions and app IDs require a project-specific client.</p><a href="/wiki/Dev-Client#requirements">Custom client guide →</a></div>
+      <div><Smartphone /><h3>Dev Client</h3><p>The APK includes Device, Force Update and QR Scanner. Build your own client to change native plugins, permissions or app IDs.</p><a href="/wiki/Dev-Client#requirements">Custom client guide →</a></div>
     </section>
 
   </main>

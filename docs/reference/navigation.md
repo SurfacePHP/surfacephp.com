@@ -4,7 +4,7 @@ editLink: false
 
 # Navigation & overlays
 
-[All components](./components) · Linux SDK 0.4.0 · `surface --nsh-api`. An exported name does not guarantee support on every target.
+[All components](./components) · Linux SDK 1.0.0 · `surface --nsh-api`. An exported name does not guarantee support on every target.
 
 Properties are optional unless marked required. Pass event names as keys in `handlers`.
 
@@ -134,11 +134,11 @@ Properties are optional unless marked required. Pass event names as keys in `han
 
 `nsh-base`
 
-**Props:** `open`, `disabled`, `presentation`, `offset`, `margin`, `popupClass`, `popupStyle`, `popupStartingClass`, `popupStartingStyle`, `popupEndingClass`, `popupEndingStyle`, `backdropClass`, `backdropStyle`, `grabber`, `grabberClass`, `grabberStyle`, `grabberAccessibilityLabel`, `items`, `title`
+**Props:** `open`, `disabled`, `presentation`, `offset`, `margin`, `closeOnPressOutside`, `popupClass`, `popupStyle`, `popupMacos`, `popupWindows`, `popupStartingClass`, `popupStartingStyle`, `popupEndingClass`, `popupEndingStyle`, `backdropClass`, `backdropStyle`, `grabber`, `grabberClass`, `grabberStyle`, `grabberAccessibilityLabel`, `items`, `title`
 
 **Children:** `children`
 
-**Slots:** `grabberContent`, `trigger`, `preview`
+**Slots:** `grabberContent`, `header`, `trigger`, `preview`
 
 **Events:** `openChange`, `open`, `close`, `cancel`, `position`, `select`, `previewPress`
 
@@ -146,15 +146,15 @@ Properties are optional unless marked required. Pass event names as keys in `han
 
 `core-primitive`
 
-**Props:** `open`, `animation`, `presentation`, `closeOnEscape`, `closeOnBackdropPress`, `autoFocus`, `supportedOrientations`, `statusBar`, `style`, `testID`, `disabled`, `focusable`, `animations`, `accessible`, `accessibilityLabel`, `accessibilityHint`, `accessibilityElementsHidden`, `accessibilityRole`, `accessibilityState`, `accessibilityLiveRegion`, `accessibilityDescription`
+**Props:** `accessibilityActions`, `accessibilityActiveDescendant`, `accessibilityControls`, `accessibilityDescribedBy`, `accessibilityDescription`, `accessibilityElementsHidden`, `accessibilityHint`, `accessibilityLabel`, `accessibilityLevel`, `accessibilityLiveRegion`, `accessibilityRole`, `accessibilityState`, `accessibilityValue`, `accessible`, `activeStyle`, `animation`, `animations`, `autoFocus`, `backdrop`, `backdropMaterial`, `canDrop`, `captureKeys`, `checkedStyle`, `claimTouches`, `class`, `classList`, `closeOnBackdropPress`, `closeOnEscape`, `closeOnSwipe`, `copyText`, `defaultDetent`, `delayLongPress`, `detent`, `detents`, `disabled`, `disabledStyle`, `dragPreview`, `dragValue`, `element`, `elevation`, `expandedStyle`, `focusStyle`, `focusVisibleStyle`, `focusWithinStyle`, `focusable`, `grabber`, `hitSlop`, `hoverStyle`, `importantForAccessibility`, `indeterminateStyle`, `keepTouches`, `largestUndimmedDetent`, `nativeID`, `open`, `pan`, `panActivation`, `pinch`, `presentation`, `pressedStyle`, `ripple`, `role`, `rotation`, `scrollEdgeElement`, `selectedStyle`, `sharedBounds`, `sharedElement`, `sharedResize`, `sharedScope`, `sharedTransition`, `statusBar`, `statusBarTranslucent`, `style`, `supportedOrientations`, `testID`, `tooltip`, `transitionShader`, `windowControl`, `windowDrag`, `windowResize`
 
-**Events:** `cancel`, `press`, `pressDown`, `pressUp`, `focus`, `blur`
+**Events:** `accessibilityAction`, `auxClick`, `blur`, `cancel`, `close`, `contextMenu`, `detentChange`, `dragEnter`, `dragLeave`, `dragOver`, `drop`, `fileDragEnter`, `fileDragLeave`, `fileDragOver`, `fileDrop`, `focus`, `focusIn`, `focusOut`, `keyDown`, `keyUp`, `layout`, `longPress`, `mouseEnter`, `mouseLeave`, `mouseMove`, `mouseUp`, `open`, `panEnd`, `panStart`, `pinch`, `pinchEnd`, `pinchStart`, `press`, `pressDown`, `pressUp`, `responderEnd`, `responderGrant`, `responderMove`, `responderReject`, `responderRelease`, `responderStart`, `responderTerminate`, `rotationEnd`, `rotationStart`, `textDrop`, `touch`, `wheel`
 
 ## HoverCard
 
 `nsh-base`
 
-**Props:** `open`, `defaultOpen`, `openDelay`, `closeDelay`, `placement`, `align`, `offset`, `margin`, `popupClass`, `popupStyle`, `popupStartingClass`, `popupStartingStyle`, `popupEndingClass`, `popupEndingStyle`
+**Props:** `open`, `defaultOpen`, `openDelay`, `closeDelay`, `placement`, `align`, `offset`, `margin`, `popupClass`, `popupStyle`, `popupMacos`, `popupWindows`, `popupStartingClass`, `popupStartingStyle`, `popupEndingClass`, `popupEndingStyle`
 
 **Children:** `children`
 
@@ -176,11 +176,11 @@ Properties are optional unless marked required. Pass event names as keys in `han
 
 `nsh-base`
 
-**Props:** `open`, `defaultOpen`, `presentation`, `placement`, `align`, `offset`, `margin`, `popupClass`, `popupStyle`, `popupStartingClass`, `popupStartingStyle`, `popupEndingClass`, `popupEndingStyle`, `backdropClass`, `backdropStyle`, `grabber`, `grabberClass`, `grabberStyle`, `grabberAccessibilityLabel`
+**Props:** `open`, `defaultOpen`, `presentation`, `placement`, `align`, `offset`, `margin`, `closeOnPressOutside`, `popupClass`, `popupStyle`, `popupMacos`, `popupWindows`, `popupStartingClass`, `popupStartingStyle`, `popupEndingClass`, `popupEndingStyle`, `backdropClass`, `backdropStyle`, `grabber`, `grabberClass`, `grabberStyle`, `grabberAccessibilityLabel`
 
 **Children:** `children`
 
-**Slots:** `grabberContent`, `trigger`
+**Slots:** `grabberContent`, `header`, `trigger`
 
 **Events:** `openChange`, `open`, `close`, `cancel`, `position`
 
@@ -220,29 +220,45 @@ Properties are optional unless marked required. Pass event names as keys in `han
 
 `core-primitive`
 
-**Props:** `title`, `headerVisible`, `headerLargeTitle`, `headerTransparent`, `supportedOrientations`, `statusBar`, `popOnBack`, `popOnSwipe`, `style`, `testID`, `disabled`, `focusable`, `animations`, `accessible`, `accessibilityLabel`, `accessibilityHint`, `accessibilityElementsHidden`, `accessibilityRole`, `accessibilityState`, `accessibilityLiveRegion`, `accessibilityDescription`
+**Props:** `accessibilityActions`, `accessibilityActiveDescendant`, `accessibilityControls`, `accessibilityDescribedBy`, `accessibilityDescription`, `accessibilityElementsHidden`, `accessibilityHint`, `accessibilityLabel`, `accessibilityLevel`, `accessibilityLiveRegion`, `accessibilityRole`, `accessibilityState`, `accessibilityValue`, `accessible`, `activeStyle`, `animation`, `animations`, `backdrop`, `backdropMaterial`, `canDrop`, `captureKeys`, `checkedStyle`, `claimTouches`, `class`, `classList`, `contentBackground`, `copyText`, `delayLongPress`, `disabled`, `disabledStyle`, `dragPreview`, `dragValue`, `element`, `elevation`, `expandedStyle`, `focusStyle`, `focusVisibleStyle`, `focusWithinStyle`, `focusable`, `headerBackTitle`, `headerBackVisible`, `headerBackgroundOnScroll`, `headerClass`, `headerLargeTitle`, `headerLeftItems`, `headerLeftSymbol`, `headerLeftSystemItem`, `headerRightItems`, `headerRightSymbol`, `headerRightSystemItem`, `headerShadowVisible`, `headerStyle`, `headerTitleAlign`, `headerTransparent`, `headerVisible`, `hidesBottomBarWhenPushed`, `hitSlop`, `hoverStyle`, `importantForAccessibility`, `indeterminateStyle`, `keepTouches`, `nativeID`, `pan`, `panActivation`, `pinch`, `popOnBack`, `popOnSwipe`, `pressedStyle`, `ripple`, `role`, `rotation`, `scrollEdgeElement`, `selectedStyle`, `sharedBounds`, `sharedElement`, `sharedResize`, `sharedScope`, `sharedTransition`, `statusBar`, `style`, `supportedOrientations`, `testID`, `title`, `tooltip`, `transitionShader`, `windowControl`, `windowDrag`, `windowResize`, `zoomTransition`
 
-**Events:** `backPress`, `dismiss`, `press`, `pressDown`, `pressUp`, `focus`, `blur`
+**Events:** `accessibilityAction`, `auxClick`, `backPress`, `blur`, `contextMenu`, `dismiss`, `dragEnter`, `dragLeave`, `dragOver`, `drop`, `fileDragEnter`, `fileDragLeave`, `fileDragOver`, `fileDrop`, `focus`, `focusIn`, `focusOut`, `gestureCancel`, `keyDown`, `keyUp`, `layout`, `longPress`, `mouseEnter`, `mouseLeave`, `mouseMove`, `mouseUp`, `panEnd`, `panStart`, `pinch`, `pinchEnd`, `pinchStart`, `press`, `pressDown`, `pressUp`, `responderEnd`, `responderGrant`, `responderMove`, `responderReject`, `responderRelease`, `responderStart`, `responderTerminate`, `rotationEnd`, `rotationStart`, `textDrop`, `touch`, `transitionEnd`, `transitionStart`, `wheel`
 
 ## NavStack
 
 `core-primitive`
 
-**Props:** `style`, `testID`, `disabled`, `focusable`, `animations`, `accessible`, `accessibilityLabel`, `accessibilityHint`, `accessibilityElementsHidden`, `accessibilityRole`, `accessibilityState`, `accessibilityLiveRegion`, `accessibilityDescription`
+**Props:** `accessibilityActions`, `accessibilityActiveDescendant`, `accessibilityControls`, `accessibilityDescribedBy`, `accessibilityDescription`, `accessibilityElementsHidden`, `accessibilityHint`, `accessibilityLabel`, `accessibilityLevel`, `accessibilityLiveRegion`, `accessibilityRole`, `accessibilityState`, `accessibilityValue`, `accessible`, `activeStyle`, `animations`, `backdrop`, `backdropMaterial`, `canDrop`, `captureKeys`, `checkedStyle`, `claimTouches`, `class`, `classList`, `copyText`, `delayLongPress`, `disabled`, `disabledStyle`, `dragPreview`, `dragValue`, `element`, `elevation`, `expandedStyle`, `focusStyle`, `focusVisibleStyle`, `focusWithinStyle`, `focusable`, `hitSlop`, `hoverStyle`, `importantForAccessibility`, `indeterminateStyle`, `keepTouches`, `nativeID`, `pan`, `panActivation`, `pinch`, `pressedStyle`, `ripple`, `role`, `rotation`, `scrollEdgeElement`, `selectedStyle`, `sharedBounds`, `sharedElement`, `sharedResize`, `sharedScope`, `sharedTransition`, `style`, `testID`, `tooltip`, `windowControl`, `windowDrag`, `windowResize`
 
-**Events:** `press`, `pressDown`, `pressUp`, `focus`, `blur`
+**Events:** `accessibilityAction`, `auxClick`, `blur`, `contextMenu`, `dragEnter`, `dragLeave`, `dragOver`, `drop`, `fileDragEnter`, `fileDragLeave`, `fileDragOver`, `fileDrop`, `focus`, `focusIn`, `focusOut`, `keyDown`, `keyUp`, `layout`, `longPress`, `mouseEnter`, `mouseLeave`, `mouseMove`, `mouseUp`, `panEnd`, `panStart`, `pinch`, `pinchEnd`, `pinchStart`, `press`, `pressDown`, `pressUp`, `responderEnd`, `responderGrant`, `responderMove`, `responderReject`, `responderRelease`, `responderStart`, `responderTerminate`, `rotationEnd`, `rotationStart`, `textDrop`, `touch`, `wheel`
 
 ## Popover
 
 `nsh-base`
 
-**Props:** `open`, `defaultOpen`, `placement`, `align`, `offset`, `margin`, `closeOnEscape`, `closeOnPressOutside`, `popupClass`, `popupStyle`, `anchor`, `popupStartingClass`, `popupStartingStyle`, `popupEndingClass`, `popupEndingStyle`
+**Props:** `open`, `defaultOpen`, `placement`, `align`, `offset`, `margin`, `closeOnEscape`, `closeOnPressOutside`, `popupClass`, `popupStyle`, `popupMacos`, `popupWindows`, `anchor`, `popupStartingClass`, `popupStartingStyle`, `popupEndingClass`, `popupEndingStyle`
 
 **Children:** `children`
 
 **Slots:** `trigger`
 
 **Events:** `openChange`, `open`, `close`, `cancel`, `position`
+
+## ScreenEffect
+
+`core-primitive`
+
+**Props:** `accessibilityActions`, `accessibilityActiveDescendant`, `accessibilityControls`, `accessibilityDescribedBy`, `accessibilityDescription`, `accessibilityElementsHidden`, `accessibilityHint`, `accessibilityLabel`, `accessibilityLevel`, `accessibilityLiveRegion`, `accessibilityRole`, `accessibilityState`, `accessibilityValue`, `accessible`, `activeStyle`, `animations`, `backdrop`, `backdropMaterial`, `canDrop`, `captureKeys`, `checkedStyle`, `claimTouches`, `class`, `classList`, `copyText`, `delayLongPress`, `disabled`, `disabledStyle`, `dragPreview`, `dragValue`, `element`, `elevation`, `expandedStyle`, `focusStyle`, `focusVisibleStyle`, `focusWithinStyle`, `focusable`, `hitSlop`, `hoverStyle`, `importantForAccessibility`, `indeterminateStyle`, `keepTouches`, `maxSampleOffset`, `nativeID`, `pan`, `panActivation`, `paused`, `pinch`, `pressedStyle`, `progress`, `ripple`, `role`, `rotation`, `scrollEdgeElement`, `selectedStyle`, `shader`, `sharedBounds`, `sharedElement`, `sharedResize`, `sharedScope`, `sharedTransition`, `source`, `style`, `testID`, `tooltip`, `uniforms`, `windowControl`, `windowDrag`, `windowResize`
+
+**Events:** `accessibilityAction`, `auxClick`, `blur`, `contextMenu`, `dragEnter`, `dragLeave`, `dragOver`, `drop`, `fileDragEnter`, `fileDragLeave`, `fileDragOver`, `fileDrop`, `focus`, `focusIn`, `focusOut`, `keyDown`, `keyUp`, `layout`, `longPress`, `mouseEnter`, `mouseLeave`, `mouseMove`, `mouseUp`, `panEnd`, `panStart`, `pinch`, `pinchEnd`, `pinchStart`, `press`, `pressDown`, `pressUp`, `responderEnd`, `responderGrant`, `responderMove`, `responderReject`, `responderRelease`, `responderStart`, `responderTerminate`, `rotationEnd`, `rotationStart`, `textDrop`, `touch`, `wheel`
+
+## ScreenTransition
+
+`core-primitive`
+
+**Props:** `accessibilityActions`, `accessibilityActiveDescendant`, `accessibilityControls`, `accessibilityDescribedBy`, `accessibilityDescription`, `accessibilityElementsHidden`, `accessibilityHint`, `accessibilityLabel`, `accessibilityLevel`, `accessibilityLiveRegion`, `accessibilityRole`, `accessibilityState`, `accessibilityValue`, `accessible`, `activeStyle`, `animations`, `backdrop`, `backdropMaterial`, `canDrop`, `captureKeys`, `checkedStyle`, `claimTouches`, `class`, `classList`, `copyText`, `delayLongPress`, `disabled`, `disabledStyle`, `dragPreview`, `dragValue`, `duration`, `element`, `elevation`, `expandedStyle`, `fallback`, `focusStyle`, `focusVisibleStyle`, `focusWithinStyle`, `focusable`, `hitSlop`, `hoverStyle`, `importantForAccessibility`, `indeterminateStyle`, `keepTouches`, `maxSampleOffset`, `nativeID`, `pan`, `panActivation`, `paused`, `pinch`, `pressedStyle`, `ripple`, `role`, `rotation`, `scrollEdgeElement`, `selectedStyle`, `shader`, `sharedBounds`, `sharedElement`, `sharedResize`, `sharedScope`, `sharedTransition`, `source`, `style`, `testID`, `tooltip`, `uniforms`, `value`, `windowControl`, `windowDrag`, `windowResize`
+
+**Events:** `accessibilityAction`, `auxClick`, `blur`, `contextMenu`, `dragEnter`, `dragLeave`, `dragOver`, `drop`, `fileDragEnter`, `fileDragLeave`, `fileDragOver`, `fileDrop`, `focus`, `focusIn`, `focusOut`, `keyDown`, `keyUp`, `layout`, `longPress`, `mouseEnter`, `mouseLeave`, `mouseMove`, `mouseUp`, `panEnd`, `panStart`, `pinch`, `pinchEnd`, `pinchStart`, `press`, `pressDown`, `pressUp`, `responderEnd`, `responderGrant`, `responderMove`, `responderReject`, `responderRelease`, `responderStart`, `responderTerminate`, `rotationEnd`, `rotationStart`, `textDrop`, `touch`, `wheel`
 
 ## Sheet
 
@@ -255,6 +271,14 @@ Properties are optional unless marked required. Pass event names as keys in `han
 **Slots:** `grabberContent`, `footer`
 
 **Events:** `openChange`, `open`, `close`, `cancel`, `detentChange`
+
+## ShortcutInput
+
+`nsh-base`
+
+**Props:** `value`, `defaultValue`, `placeholder`, `disabled`, `accessibilityLabel`
+
+**Events:** `change`, `focus`, `blur`
 
 ## Submenu
 
@@ -282,7 +306,7 @@ Properties are optional unless marked required. Pass event names as keys in `han
 
 `nsh-mobile`
 
-**Props:** `items`, `selectedIndex`, `hidden`
+**Props:** `items`, `selectedIndex`, `hidden`, `labelVisibility`
 
 **Events:** `change`
 
@@ -298,7 +322,7 @@ Properties are optional unless marked required. Pass event names as keys in `han
 
 `nsh-base`
 
-**Props:** `transitionStatus`, `startingClass`, `endingClass`, `swipingClass`, `swipeDirection`, `swipeThreshold`, `accessibilityLabel`
+**Props:** `transitionStatus`, `startingClass`, `endingClass`, `swipingClass`, `swipeDirection`, `swipeThreshold`, `accessibilityLabel`, `role`
 
 **Children:** `children`
 

@@ -75,5 +75,5 @@
   <path d="M6 34L74 0L118 22L86 38L68 29L36 45V53L68 69L50 78L6 56Z"/>
   <path transform="rotate(180 60 60)" d="M6 34L74 0L118 22L86 38L68 29L36 45V53L68 69L50 78L6 56Z"/>
 </g>
-<text x="76" y="207" fill="#fff" font-family="Arial, Helvetica, sans-serif" font-size="86" font-weight="700" letter-spacing="-3">AdMob</text>
+<text x="78" y="207" font-family="Inter,Arial,sans-serif" font-size="80" font-weight="700" letter-spacing="-2" fill="#fff">AdMob</text>
 </svg>

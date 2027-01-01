@@ -29,10 +29,9 @@ and selected branches. See [GitHub Actions setup](/wiki/Surface-Studio#build-on-
 
 - **`Surface\App`**: run `surface run .` from the project, not `php app.php`.
   Check the `SURFACE_AUTOLOAD` line in the [bootstrap](/guide/project).
-- **Plugin class**: run `composer show` inside the project. Restore dependencies
-  with `composer install` and load `vendor/autoload.php` after the SDK.
-- **Missing path repository**: restore `.surface/packages` from the matching
-  SDK. A lock file records package versions, not the contents of local paths.
+- **Plugin class**: in a managed project, configure the [matching catalogs](/guide/plugins)
+  and run `surface plugin sync`. In an existing Composer project, restore
+  dependencies with `composer install`. Load `vendor/autoload.php` after the SDK.
 
 ## A button stops working
 

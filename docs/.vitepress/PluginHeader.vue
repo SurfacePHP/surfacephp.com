@@ -6,7 +6,11 @@ import PluginPublisher from './PluginPublisher.vue'
 import PluginBadges from './PluginBadges.vue'
 import { platforms } from './platforms.js'
 const { params, frontmatter } = useData()
-const repo = computed(() => `https://github.com/SurfacePHP/${params.value.slug}`)
+const repo = computed(() => {
+  const { source, slug, version } = params.value
+  const path = source === 'sdk' ? `surface/tree/v1.0.0/packages/${slug}` : `${slug}/tree/v${version}`
+  return `https://github.com/SurfacePHP/${path}`
+})
 </script>
 
 <template>
@@ -21,11 +25,10 @@ const repo = computed(() => `https://github.com/SurfacePHP/${params.value.slug}`
     <div class="links">
       <PluginBadges :name="params.name" :version="params.version" />
       <a href="/plugin-platforms">Compare plugins</a>
-      <template v-if="params.version">
+      <a :href="params.source === 'extra' ? '/guide/plugins#extra-catalog' : '/guide/plugins#main-catalog'">{{ params.source === 'extra' ? 'Extra catalog' : 'Main catalog' }}</a>
       <a :href="repo">GitHub ↗︎</a>
-      <a :href="`${repo}/blob/HEAD/${params.api}`">PHP API ↗︎</a>
-      <a :href="`${repo}/blob/HEAD/LICENSE`">MIT License ↗︎</a>
-      </template>
+      <a :href="`${repo}/src`">PHP API ↗︎</a>
+      <a :href="`${repo.replace('/tree/', '/blob/')}/LICENSE`">MIT License ↗︎</a>
     </div>
     <table class="support" aria-label="Platform support">
       <thead><tr><th scope="col">Platform</th><th scope="col">Support</th></tr></thead>
@@ -33,9 +36,8 @@ const repo = computed(() => `https://github.com/SurfacePHP/${params.value.slug}`
         <tr v-for="os in platforms" :key="os">
           <th scope="row"><a :href="`/catalog?platform=${os}`">{{ os }}</a></th>
           <td>
-            <span v-if="!params.platforms.includes(os)">Unavailable</span>
-            <span v-else-if="!params.version">In development</span>
-            <strong v-else>Supported</strong>
+            <span v-if="!params.platforms.includes(os)">—</span>
+            <strong v-else>Implemented</strong>
           </td>
         </tr>
       </tbody>

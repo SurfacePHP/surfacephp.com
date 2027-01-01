@@ -1,27 +1,4 @@
-<p align="center">
-  <a href="https://github.com/SurfacePHP/surface"><img src="docs/banner.svg" alt="SurfacePHP Calendar" width="100%"></a>
-</p>
-
-<p align="center"><strong>Open the system calendar with a new event ready for review.</strong></p>
-
-<p align="center">
-  <a href="https://packagist.org/packages/surfacephp/calendar"><img alt="Packagist downloads" src="https://img.shields.io/packagist/dt/surfacephp/calendar?style=flat-square&amp;logo=packagist"></a>
-</p>
-
-<p align="center">
-  <a href="#installation">Installation</a> ·
-  <a href="#usage">Usage</a> ·
-  <a href="src/Calendar.php">PHP API</a> ·
-  <a href="https://github.com/SurfacePHP/surface/blob/main/docs/plugins.md">Plugin guide</a> ·
-  <a href="LICENSE">MIT</a> ·
-  <a href="#sponsors">Sponsors</a>
-</p>
-
-## Installation
-
-```sh
-composer require surfacephp/calendar
-```
+# Calendar
 
 Rebuild your Android app (API 33+).
 
@@ -53,6 +30,23 @@ cancellation and calendar apps that do not report saves. `show` opens the date o
 
 </details>
 
-## Sponsors
+## Migration to 1.0.0
 
-**Sponsored by [Layeron](https://layeron.dev) and [Farlook](https://farlook.dev).** · [Open Collective](https://opencollective.com/surfacephp) · [Become a sponsor](https://github.com/SurfacePHP/surface#sponsors)
+Rebuild to use the Android editor deadline. With `waitForResult: true` a
+missing result rejects after 240 seconds. The user may still have saved the
+event. Check the calendar before retrying. Handle a missing calendar app
+through the request's error callback. Invalid intervals fail in PHP before
+handoff. The SDK's `tests/android-providers.php` uses a local calendar and
+checks the saved start and end times.
+
+On iOS the editor also has a 240-second deadline. With `waitForResult: true`
+the EventKit save action returns `saved`. Cancelling or leaving the app
+returns `unconfirmed`. A timeout rejects the request. An open draft stays
+editable after either interruption. Check the calendar before retrying.
+`show()` accepts whole Unix seconds in years 1–9999, returns the system
+handoff result and rejects after 15 seconds without a reply. Use the SDK's
+`tests/apple-callbacks.php --package calendar` for simulated editor replies.
+
+## Desktop support
+
+Linux, Windows and macOS: add opens a temporary UTF-8 iCalendar file in your default handler. Save is not confirmed. show opens the requested local day in Google Calendar, passing only the date. Temporary exports are retained for up to five minutes while the app runs; clean the OS temp folder after abnormal exits.

@@ -3,8 +3,7 @@
 Start with [layout and styling](/guide/layout) for the PHP wrappers. For the
 lower-level `Nsh` node, look up exact [component props and events](/reference/components),
 [service names](/reference/services) or [module and class methods](/reference/bindings).
-The reference is generated from the **0.4.0 Linux x64** runtime. Newer development
-features below may not exist in your installed build.
+The reference is generated from the **1.0.0 Linux x64** runtime. Availability varies by platform.
 
 ## Mobile safe area
 
@@ -170,7 +169,7 @@ regular `Node`s; handlers receive the event JSON value. The runtime's
 events. See `docs/architecture.md` for the remaining restrictions on
 native handles and component-specific imperative methods.
 
-SurfacePHP targets NSH 0.9.0. Native navigation uses `NavStack`, `NavPage`
+SurfacePHP 1.0.0 targets NSH 0.12.0. Native navigation uses `NavStack`, `NavPage`
 and `Dialog`; virtualized collections use `List`. NSH Tailwind
 container queries, design-token arbitrary values and font smoothing
 are available through native classes.
@@ -178,11 +177,10 @@ are available through native classes.
 Use `sharedElement` or `sharedBounds` on native `View` nodes to identify
 matching views across commits. `Dialog` supports the `autoFocus` attribute.
 
-The development runtime registers 118 components and 187 native service methods,
-plus 120 component-specific methods exposed through component references.
-The catalog also enumerates 50 native classes (212 members) and 35 modules
-(211 functions). All 39 Base render callback properties
-accept PHP closures. Use `surface --nsh-api` to inspect the API catalog.
+The Linux 1.0.0 catalog lists 123 components, 256 service names, 51 classes
+and 39 modules. Use `surface --nsh-api` to inspect your installed runtime.
+See the [NSH 0.12 migration notes](https://github.com/SurfacePHP/surface/blob/v1.0.0/docs/wiki/Native-API.md#moving-from-nsh-0111-to-0120).
+
 Services are asynchronous:
 
 ```php

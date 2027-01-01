@@ -70,6 +70,19 @@ surface build hello hello.apk --platform android
 The first command produces a Linux directory. Use `--format` to choose a
 [Linux package](/guide/build#choose-a-linux-package). The second targets Android.
 
+## Manage plugins
+
+Run these inside a project with [the catalogs configured](/guide/plugins).
+
+| Command | Purpose |
+| --- | --- |
+| `surface plugin list` | List packages in the active catalogs |
+| `surface plugin add device clipboard` | Install selected packages |
+| `surface plugin remove clipboard` | Remove a managed dependency |
+| `surface plugin sync` | Restore packages from the lock file |
+| `surface plugin update --dry-run` | Review version changes |
+| `surface plugin update` | Apply updates after backing up the project |
+
 ## Manage the SDK
 
 | Command | Purpose |
